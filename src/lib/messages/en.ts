@@ -464,6 +464,7 @@ const en: typeof vi = {
   "story.characterStories": "Character Stories",
   "story.unused": "Unused Scripts",
   "story.unusedNote": "In the game data, but no stage opens them. Some share lines with the current story, so they are probably an earlier version.",
+  "story.event.spring": "Spring Festival Event",
   "story.arc": "Another version of the story",
   "story.arcPart": "Part {part}",
   "story.arcNote": "In this version the Sisyphus is caught in a storm and lands in Atlas, where Zero and Ipharos face a Disaster Incarnate. No stage of the beta opens these scripts, so they are probably an earlier version. The titles are ours.",

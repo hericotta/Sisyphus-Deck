@@ -5,6 +5,7 @@ import path from 'node:path';
 import { table } from './support/tables.mjs';
 import { register } from 'node:module';
 import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.ts';
+import { readStoryFiles } from '../scripts/lib/story-files.ts';
 import { storyScriptReader } from '../scripts/lib/story-scripts.ts';
 import { correctedLines, renamedLines } from '../scripts/lib/story-speakers.ts';
 import { editLines } from '../scripts/archive/story-edits.ts';
@@ -44,7 +45,8 @@ test('a script is read into speakers, scenes, music and its place in the game', 
             { label: null, type: 'OP', text: 'nine {Player}' }
           ]
         }
-      ]
+      ],
+      extraChapters: []
     },
     characters: [hero],
     stages: [{ id: 1002, path: '/stages/1002', stageIndex: '1-2', name: text('stage'), chapter: { id: 7 }, avgIds: ['1002bb'] }],
@@ -82,12 +84,23 @@ test('a script is read into speakers, scenes, music and its place in the game', 
   assert.deepEqual(readScript('JiaHobbyLevel1').lines, [], 'a script without an overlay has no lines');
 });
 
+/** Scripts whose first scene is not among the pictures of the game that the bucket has. */
+const SCENE_WITHOUT_PICTURE = new Set([
+  '1002ab', 'LuWuyuanHobbyLevel0', 'LuWuyuanHobbyLevel1',
+  'A1N03ps', 'A1N04ps', 'A1N06ps', 'A1N07ps', 'A1N09ps', 'A1N10ps', 'A1N13ps', 'A1N15ps'
+]);
+
 test('every script has lines, translated speakers and a scene', () => {
-  assert.equal(scripts.length, 119);
-  for (const { path: at, lines, script, bgSrc } of scripts) {
+  // 18 are new in the package of 2026-12-31: 9 of the spring event, 9 of characters.
+  assert.equal(scripts.length, 137);
+  for (const { path: at, subtitle, lines, script, bgSrc } of scripts) {
     assert.ok(lines.length, `${at}: no lines`);
-    // The other version's scenes on land have no picture on the bucket; the tutorial's play over the town itself.
-    assert.ok(bgSrc || script.arc || ['/story/avg-10030010', '/story/avg-10030020'].includes(at), `${at}: no scene`);
+    // The other version's scenes on land have no picture on the bucket, and neither have the new ones of
+    // 2026-12-31 (SCENE_WITHOUT_PICTURE); the tutorial's play over the town itself, and avg-1 on a black screen.
+    const noPicture = SCENE_WITHOUT_PICTURE.has(subtitle);
+    assert.ok(bgSrc || script.arc || noPicture || ['/story/avg-1', '/story/avg-10030010', '/story/avg-10030020'].includes(at), `${at}: no scene`);
+    assert.ok(!lines.some((line) => /AVG_SCENE_021/.test(line.sceneSrc ?? '')), `${at}: the plain black screen is no picture`);
+    assert.ok(!(bgSrc && noPicture), `${at}: its picture is there now, drop it from the list`);
     for (const { name } of script.cast) {
       // Names in Latin letters (AXE, KPW-3) are the same in every language.
       for (const shown of [name.vi ?? name.zh, name.en ?? name.zh]) assert.ok(shown && !HAN.test(shown), `${at}: speaker ${name.zh}`);
@@ -97,14 +110,15 @@ test('every script has lines, translated speakers and a scene', () => {
 });
 
 test('the reader reaches every script once, and the main story reads on from start to end', () => {
-  const { chapters, characters, arcs, unused } = getStoryContents();
+  const { chapters, characters, events, arcs, unused } = getStoryContents();
   const main = chapters.flatMap((chapter) => chapter.scripts);
   const own = characters.flatMap((group) => group.scripts);
+  const spring = events.flatMap((group) => group.scripts);
   const other = arcs.flatMap((group) => group.scripts);
-  assert.deepEqual([chapters.length, main.length, own.length, other.length, unused.length], [4, 33, 41, 27, 18]);
-  assert.deepEqual([...main, ...own, ...other, ...unused].map((script) => script.path).sort(), [...byPath.keys()].sort());
+  assert.deepEqual([chapters.length, main.length, own.length, spring.length, other.length, unused.length], [4, 33, 50, 9, 27, 18]);
+  assert.deepEqual([...main, ...own, ...spring, ...other, ...unused].map((script) => script.path).sort(), [...byPath.keys()].sort());
 
-  for (const version of [main, other]) {
+  for (const version of [main, spring, other]) {
     const walked = [];
     for (let at = version[0]; at; at = getScriptGroup(byPath.get(at.path)).next) {
       assert.equal(getScriptGroup(byPath.get(at.path)).previous?.path, walked.at(-1));
@@ -122,15 +136,18 @@ test('the reader reaches every script once, and the main story reads on from sta
 
 test('the stories of a character are read with him, titled, and the old addresses lead to them', () => {
   const own = scripts.filter((entry) => entry.script.affinity);
-  assert.equal(new Set(own.map((entry) => entry.script.affinity.heroId)).size, 17);
+  const heroes = new Set(own.map((entry) => entry.script.affinity.heroId));
+  assert.equal(heroes.size, 21);
+  // Their stories came with the package of 2026-12-31, their messages did not.
+  const withoutMessages = new Set([3008, 4009, 5009, 5010]);
   // Messages and a story from the first affinity level on. The newest game files
   // removed level 1 for some characters and moved their first story to a higher
   // level, so the first level that still has scripts is the one checked.
-  for (const heroId of new Set(own.map((entry) => entry.script.affinity.heroId))) {
+  for (const heroId of heroes) {
     const all = getCharacterScripts(heroId).own;
     const firstLevel = Math.min(...all.map((script) => script.level));
     const first = all.filter((script) => script.level === firstLevel);
-    assert.deepEqual(first.map((script) => script.part), ['chat', 'story'], `${heroId}: level ${firstLevel}`);
+    assert.deepEqual(first.map((script) => script.part), withoutMessages.has(heroId) ? ['story'] : ['chat', 'story'], `${heroId}: level ${firstLevel}`);
   }
   for (const entry of own) {
     assert.ok(getCharacterScripts(entry.script.affinity.heroId).own.some((script) => script.path === entry.path), entry.path);
@@ -165,7 +182,7 @@ test('stages and characters link to their scripts', () => {
 });
 
 test('a line without a name never shows the portrait of somebody else', () => {
-  const { chapters, extraChapters } = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+  const { chapters, extraChapters } = readStoryFiles('.');
   const source = new Map([...chapters, ...extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
   for (const { fileName, line } of correctedLines) {
     assert.match(source.get(fileName)?.[line]?.label ?? '', /^[？?]+/, `${fileName} ${line}: not a hidden line any more`);
@@ -183,7 +200,7 @@ test('a line without a name never shows the portrait of somebody else', () => {
 });
 
 test('a line under the wrong name goes to the one who says it, with his portrait', () => {
-  const { chapters, extraChapters } = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+  const { chapters, extraChapters } = readStoryFiles('.');
   const source = new Map([...chapters, ...extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
   assert.ok(renamedLines.length > 0);
   for (const { fileName, line, speaker } of renamedLines) {
@@ -215,12 +232,11 @@ test('the player finds the first-aid kit, and Joshua waits for it', () => {
   assert.equal(at('我已经等困了').name.en, 'Joshua');
 });
 
-test('in stage 0-1 the one without a name is the player, then Paracel', () => {
+test('in stage 0-1 the one without a name is the player, and the voice from elsewhere is nobody on screen', () => {
   const { lines, script } = scripts.find((entry) => entry.subtitle === '1001ps');
   const at = (zh) => script.cast[lines.find((line) => line.text === zh).who];
-  assert.deepEqual([at('我是……谁？').player, at('我是……谁？').name.zh], [true, '？？？']);
-  assert.match(at('起航？你就这么自信，这次能通过考核？').iconSrc, /Scorpion/);
-  assert.equal(at('这是你的使命。接受它。').iconSrc, null, 'the voice from elsewhere is nobody on screen');
+  assert.deepEqual([at('所以……你是谁？').player, at('所以……你是谁？').name.zh], [true, '？？？']);
+  assert.deepEqual([at('该启航了。').player, at('该启航了。').iconSrc], [undefined, null]);
 });
 
 test('grouping lines by speaker loses none of them', () => {
@@ -281,10 +297,11 @@ test('the scripts say what the files of the game say, with every option of a cho
   assert.throws(() => editLines('x', lines, { lines: [{ at: 0, remove: ['z'], add: [] }] }), /line 0 is "a", not "z"/);
   assert.throws(() => editLines('x', lines, { lines: [], branches: { 0: [1] } }), /line 0 is not an option/);
 
-  const { chapters, extraChapters } = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+  const { chapters, extraChapters } = readStoryFiles('.');
   const source = new Map([...chapters, ...extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
   const { scripts: edited } = JSON.parse(fs.readFileSync('data/archive-overlay/story-edits.json', 'utf8'));
-  assert.equal(Object.keys(edited).length, 47);
+  // 47 until 2026-12-31, when the game's own files replaced ten of these scripts (story-game.json).
+  assert.equal(Object.keys(edited).length, 37);
   for (const [fileName, { lines: changes, branches = {} }] of Object.entries(edited)) {
     let shift = 0;
     for (const { at, remove, add } of changes) {

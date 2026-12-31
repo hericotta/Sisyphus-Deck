@@ -217,7 +217,8 @@ expectCount('buffs', buffs.length, 9);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
 // One voice line of 977 is withheld since 2026-12-31 (scripts/lib/withheld.ts).
-expectCount('story', story.length, 976);
+// 18 scripts of the package of 2026-12-31 are new: 994.
+expectCount('story', story.length, 994);
 expectCount('search documents', searchIndex.length, meta.counts.searchDocs);
 
 assert(meta.counts.characters === characters.length, 'meta character count mismatch');

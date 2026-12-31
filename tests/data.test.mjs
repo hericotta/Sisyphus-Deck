@@ -50,7 +50,8 @@ test('module counts match metadata', () => {
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
   // 977 lines until 2026-12-31, when one voice line was withheld (scripts/lib/withheld.ts).
-  assert.equal(story.length, 976);
+  // 18 scripts of that day's package are new: 994.
+  assert.equal(story.length, 994);
   assert.equal(search.length, meta.counts.searchDocs);
   assert.equal(meta.counts.tableRecords, 15266);
   assert.equal(meta.counts.tidemarks, tidemarks.length);

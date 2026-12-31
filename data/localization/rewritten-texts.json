@@ -10555,6 +10555,186 @@
    "zh": "尤里",
    "vi": "Yuri",
    "en": "Yuri"
+  },
+  "AvgTitle.A1N01ps": {
+   "zh": "福启云中",
+   "vi": "Phúc Mở Từ Vân Phúc",
+   "en": "Fortune Begins in the Clouds"
+  },
+  "AvgTitle.A1N03ps": {
+   "zh": "愿来新友",
+   "vi": "Mong Có Bạn Mới",
+   "en": "Hoping for New Friends"
+  },
+  "AvgTitle.A1N04ps": {
+   "zh": "春饰此栈",
+   "vi": "Sắc Xuân Trong Quán Trọ",
+   "en": "Spring Comes to the Inn"
+  },
+  "AvgTitle.A1N06ps": {
+   "zh": "气显行迹",
+   "vi": "Dấu Vết Của Khí",
+   "en": "The Trail of Qi"
+  },
+  "AvgTitle.A1N07ps": {
+   "zh": "好味寻彩",
+   "vi": "Tìm Giải Ở Quán Vị Ngon",
+   "en": "The Missing Grand Prize"
+  },
+  "AvgTitle.A1N09ps": {
+   "zh": "伏祟密阵",
+   "vi": "Mật Trận Phục Tà",
+   "en": "A Secret Formation"
+  },
+  "AvgTitle.A1N10ps": {
+   "zh": "向福循心",
+   "vi": "Hướng Về Phúc, Lần Theo Tâm",
+   "en": "Follow Fortune, Follow the Heart"
+  },
+  "AvgTitle.A1N13ps": {
+   "zh": "除夕除祸",
+   "vi": "Đêm Giao Thừa Trừ Họa",
+   "en": "New Year's Eve Showdown"
+  },
+  "AvgTitle.A1N15ps": {
+   "zh": "结系离情",
+   "vi": "Nút Thắt Ly Biệt",
+   "en": "A Knot for Farewell"
+  },
+  "AvgSummary.A1N01ps": {
+   "zh": "被流烽带回的云梦酥糕惊艳，你们决定前往云福街共度新春。正欣赏街道中热闹的节日氛围时，却撞见一名少年正遭围堵……",
+   "vi": "Kinh ngạc trước món bánh Yunmeng mà Liufeng mang về, các bạn quyết định đến phố Yunfu cùng đón xuân mới. Đang ngắm không khí lễ hội rộn ràng trên phố thì các bạn bắt gặp một thiếu niên bị vây chặn…",
+   "en": "Amazed by the Yunmeng pastries Liufeng brought back, you all decide to spend the New Year on Yunfu Street. You are enjoying the festive bustle of the street when you come across a boy who has been surrounded…"
+  },
+  "AvgSummary.A1N03ps": {
+   "zh": "救下的少年叫做洛无愿，在他的说法中，攻击他的灾祸身上已经沾染了人们的「气」，变得更加棘手。为了验证这一点，你们决定用洛无愿所说的方法设下陷阱。",
+   "vi": "Thiếu niên được cứu tên là Luo Wuyuan. Theo lời cậu, Tai Họa tấn công cậu đã nhiễm \"khí\" của con người nên càng khó đối phó hơn. Để kiểm chứng điều đó, các bạn quyết định giăng bẫy theo cách Luo Wuyuan chỉ.",
+   "en": "The boy you saved is called Luo Wuyuan. According to him, the Calamity that attacked him has been tainted by people's \"qi\", which makes it even harder to deal with. To find out if that is true, you decide to set a trap the way Luo Wuyuan describes."
+  },
+  "AvgSummary.A1N04ps": {
+   "zh": "人头攒动的万宝居中，你们终于买齐了布置陷阱要用的道具。回到客栈将房间打扮得充满年味、温馨十足后，灾祸果然如期而至。",
+   "vi": "Giữa tiệm Vạn Báu đông nghịt người, cuối cùng các bạn cũng mua đủ đồ để giăng bẫy. Về khách điếm, trang hoàng căn phòng đậm hương vị Tết và thật ấm cúng xong, quả nhiên Tai Họa đến đúng hẹn.",
+   "en": "In the crowded House of Treasures, you finally buy everything you need for the trap. Back at the inn, once you have filled the room with New Year flavor and warmth, the Calamity shows up right on time."
+  },
+  "AvgSummary.A1N06ps": {
+   "zh": "利用阵器，洛无愿让你们看到了「气」的行迹，证明了灾祸与云福街之间的关系，而这些奇怪灾祸的成因，也逐渐浮出水面。正在这时，旁边响起喧哗声……",
+   "vi": "Nhờ trận bàn, Luo Wuyuan cho các bạn thấy dấu vết của \"khí\", chứng minh mối liên hệ giữa Tai Họa và phố Yunfu. Nguyên nhân sinh ra những Tai Họa kỳ lạ này cũng dần lộ rõ. Đúng lúc ấy, bên cạnh vang lên tiếng ồn ào…",
+   "en": "With the formation compass, Luo Wuyuan lets you see the trail of the \"qi\" and proves that the Calamities are connected to Yunfu Street. The cause of these strange Calamities gradually comes to light, too. Just then, a commotion breaks out nearby…"
+  },
+  "AvgSummary.A1N07ps": {
+   "zh": "好味楼头彩不翼而飞，经过询问，你们怀疑是门口的灯笼灾祸作祟。灾祸疑似害怕爆竹的细节引起了你们的注意。正愁无法验证，却有灾祸送上门来。",
+   "vi": "Giải nhất của quán Vị Ngon không cánh mà bay. Hỏi thăm một hồi, các bạn nghi là do Tai Họa đèn lồng ở cửa quấy phá. Chi tiết Tai Họa có vẻ sợ pháo khiến các bạn chú ý. Đang lo không có cách kiểm chứng thì lại có Tai Họa tự dẫn xác tới.",
+   "en": "The grand prize of the House of Flavors has vanished into thin air. After asking around, you suspect the lantern Calamity at the door. You also notice that Calamities seem to be afraid of firecrackers. You are wondering how to test that when one delivers itself right to your doorstep."
+  },
+  "AvgSummary.A1N09ps": {
+   "zh": "成功寻回彩头、证实灾祸惧怕爆竹后，洛无愿提出布下阵法控制灾祸，迎接庆典的终极一战。为此，大家各拿到一份清单，开始筹备。只是这清单上，似乎还有……火锅配菜？",
+   "vi": "Sau khi tìm lại được giải nhất và chứng thực Tai Họa sợ pháo, Luo Wuyuan đề nghị bày trận pháp khống chế Tai Họa để đón trận chiến cuối cùng trong đại lễ. Vì thế, mỗi người nhận một danh sách và bắt tay chuẩn bị. Chỉ là trên danh sách này, hình như còn có… đồ nhúng lẩu?",
+   "en": "Once you have recovered the grand prize and confirmed that the Calamities fear firecrackers, Luo Wuyuan proposes a formation to hold them in check for the final battle at the gala. Everyone gets a list and starts preparing. But does this list also include… ingredients for hotpot?"
+  },
+  "AvgSummary.A1N10ps": {
+   "zh": "除夕前夜，大家上街采购物品、体验春节氛围，一派热闹中，流烽竟然扮作狮头，表演了一出精彩的舞狮好戏。玩闹过后，布置阵法之时，洛无愿却愁眉不展，他似乎颇为焦虑……",
+   "vi": "Đêm trước Giao Thừa, mọi người xuống phố mua sắm và tận hưởng không khí Tết. Giữa khung cảnh náo nhiệt, Liufeng lại đội đầu lân, trình diễn một màn múa lân đặc sắc. Vui đùa xong, đến lúc bày trận pháp, Luo Wuyuan lại ủ rũ mặt mày, dường như cậu đang rất lo lắng…",
+   "en": "On the night before New Year's Eve, everyone goes out shopping and takes in the festive mood. Amid all the bustle, Liufeng even puts on the lion's head and performs a splendid lion dance. After the fun, when it is time to set up the formation, Luo Wuyuan looks troubled. He seems very anxious…"
+  },
+  "AvgSummary.A1N13ps": {
+   "zh": "除夕当夜，绚烂烟火漫天，热腾腾的火锅也已煮上。在灾祸来临前，你们享受着节庆欢闹。可你注意到了反复检查阵法的洛无愿。你告诉他，想保护所有人，也要学会借用别人的力量。正在这时，「气」变了——",
+   "vi": "Đêm Giao Thừa, pháo hoa rực rỡ khắp trời, nồi lẩu nóng hổi cũng đã sôi. Trước khi Tai Họa kéo đến, các bạn tận hưởng niềm vui ngày lễ. Nhưng bạn để ý thấy Luo Wuyuan cứ kiểm tra trận pháp hết lần này đến lần khác. Bạn nói với cậu rằng muốn bảo vệ tất cả mọi người thì cũng phải học cách mượn sức người khác. Đúng lúc ấy, \"khí\" thay đổi —",
+   "en": "On New Year's Eve, brilliant fireworks fill the sky and the hotpot is simmering. Before the Calamities come, you enjoy the festivities. But you notice Luo Wuyuan checking the formation over and over. You tell him that if he wants to protect everyone, he also has to learn to rely on the strength of others. At that very moment, the \"qi\" changes—"
+  },
+  "AvgSummary.A1N15ps": {
+   "zh": "阵法大成，此战告捷，你们终于可以围着火锅共贺新年。倒数声中，你没能听清洛无愿最后说出的话。回到客栈后，你发现了他的不告而别，也发现了那个他终于完成的，歪歪扭扭的平安结。",
+   "vi": "Trận pháp đại thành, trận này toàn thắng, cuối cùng các bạn cũng được quây quần bên nồi lẩu đón năm mới. Trong tiếng đếm ngược, bạn không nghe rõ câu cuối cùng Luo Wuyuan nói. Về đến khách điếm, bạn mới biết cậu đã ra đi không lời từ biệt, và cũng tìm thấy nút thắt bình an xiêu vẹo mà cuối cùng cậu cũng làm xong.",
+   "en": "The formation is a success and the battle is won, and at last you can all gather around the hotpot and celebrate the New Year. During the countdown, you don't quite catch the last thing Luo Wuyuan says. Back at the inn, you find that he has left without a goodbye, and you also find the crooked peace knot he finally finished."
+  },
+  "HobbyStoryTitle.300801": {
+   "zh": "常青藤的悄悄话",
+   "vi": "Lời Thì Thầm Của Thường Xuân",
+   "en": "Whispers of the Ivy"
+  },
+  "HobbyStoryTitle.300804": {
+   "zh": "像你的那棵冷杉",
+   "vi": "Cây Linh Sam Giống Cậu",
+   "en": "A Fir Tree Like You"
+  },
+  "HobbyStoryTitle.400901": {
+   "zh": "决斗前的礼帽",
+   "vi": "Chiếc Mũ Trước Trận Quyết Đấu",
+   "en": "A Hat Before the Duel"
+  },
+  "HobbyStoryTitle.400904": {
+   "zh": "剑尖上的华尔兹",
+   "vi": "Điệu Valse Trên Mũi Kiếm",
+   "en": "Waltz on the Tip of a Sword"
+  },
+  "HobbyStoryTitle.500901": {
+   "zh": "秘制薄荷饮",
+   "vi": "Nước Bạc Hà Bí Truyền",
+   "en": "Secret-Recipe Mint Drink"
+  },
+  "HobbyStoryTitle.500904": {
+   "zh": "随心筑景",
+   "vi": "Dựng Cảnh Theo Ý Mình",
+   "en": "A Place After His Own Heart"
+  },
+  "HobbyStoryTitle.501001": {
+   "zh": "金红色的眼珠",
+   "vi": "Con Ngươi Đỏ Ánh Vàng",
+   "en": "The Golden-Red Eye"
+  },
+  "HobbyStoryTitle.501004": {
+   "zh": "马甲口袋里的糖",
+   "vi": "Viên Kẹo Trong Túi Áo Gi-lê",
+   "en": "The Candy in the Vest Pocket"
+  },
+  "HobbyStoryTitle.501007": {
+   "zh": "沙发后的针脚",
+   "vi": "Mũi Kim Sau Ghế Sofa",
+   "en": "Stitches Behind the Sofa"
+  },
+  "HobbyStoryDes.300801": {
+   "zh": "西西弗斯号难得靠岸，尤里抱着盆栽来到领航者的房间，替它们找合适的位置。他说，只要真心想去理解，就能读懂植物的心情。于是，两人一起凑近了最小的那一盆。",
+   "vi": "Hiếm hoi tàu Sisyphus cập bến, Yuri ôm chậu cây đến phòng của bạn để tìm chỗ thích hợp cho chúng. Cậu nói chỉ cần thật lòng muốn hiểu thì sẽ đọc được tâm trạng của cây cối. Thế là hai người cùng ghé sát lại chậu cây nhỏ nhất.",
+   "en": "The Sisyphus makes a rare stop in port, and Yuri comes to your room with his potted plants to find the right spot for them. He says that if you truly want to understand, you can read how a plant feels. And so the two of you lean in close to the smallest pot."
+  },
+  "HobbyStoryDes.300804": {
+   "zh": "尤里带着领航者走进花园深处，去看刚刚开花的常青藤母体。从开花的意义聊到海底的植物，领航者忽然问他：如果用一种植物来形容自己，会是什么？",
+   "vi": "Yuri dẫn bạn vào sâu trong khu vườn để ngắm cây thường xuân mẹ vừa nở hoa. Từ ý nghĩa của việc nở hoa đến thực vật dưới đáy biển, bạn chợt hỏi cậu: nếu dùng một loài cây để miêu tả bản thân thì sẽ là cây gì?",
+   "en": "Yuri leads you deep into the garden to see the mother ivy, which has just come into bloom. You talk about what it means to flower and about the plants at the bottom of the sea. Then you ask him: if he had to describe himself as a plant, which would it be?"
+  },
+  "HobbyStoryDes.400901": {
+   "zh": "F.带着一身伤在庭院里练剑，领航者拿着药膏找到了他，被请进他的房间。从眼睛、金发聊到时尚，他把帽子扣到领航者头上，又像聊天气一样说起：等下还有一场决斗。",
+   "vi": "F. luyện kiếm trong sân với đầy thương tích trên người. Bạn cầm thuốc mỡ tìm đến và được mời vào phòng anh. Từ đôi mắt, mái tóc vàng rồi đến thời trang, anh úp chiếc mũ lên đầu bạn, rồi nhắc như nói chuyện thời tiết: lát nữa còn một trận quyết đấu.",
+   "en": "F. is practicing his swordsmanship in the courtyard, covered in wounds. You find him, ointment in hand, and he invites you to his room. You talk about eyes, golden hair and fashion. He plops his hat on your head and mentions, as casually as if it were the weather, that he has a duel later."
+  },
+  "HobbyStoryDes.400904": {
+   "zh": "决斗场上，F.三两步就赢下了对手，围观的人却满是恶意。领航者忍不住替他说话，他顺势向理查尔伯爵下了战书，还当众说出一件早就决定好的事——他要离开骑士团。",
+   "vi": "Trên đấu trường, F. chỉ vài đường đã thắng đối thủ, nhưng người xem lại đầy ác ý. Bạn không nhịn được mà lên tiếng bênh anh. Anh liền thuận thế gửi chiến thư cho Bá tước Richal, rồi nói trước mặt mọi người một chuyện đã quyết từ lâu: anh sẽ rời Đoàn Kỵ Sĩ.",
+   "en": "On the dueling ground, F. defeats his opponent in just a few moves, but the onlookers are full of malice. You can't help speaking up for him. He seizes the moment to challenge Earl Richal, and in front of everyone he announces something he decided long ago: he is leaving the Order of Knights."
+  },
+  "HobbyStoryDes.500901": {
+   "zh": "收到了洛无愿的神秘邀请？原来是要帮他复刻出爱喝的薄荷饮的味道。意外的，在一众看似千奇百怪的原料中，他似乎调出了不错的味道……",
+   "vi": "Nhận được lời mời bí ẩn của Luo Wuyuan? Hóa ra là nhờ bạn giúp tái hiện hương vị của món nước bạc hà cậu thích uống. Bất ngờ là từ một đống nguyên liệu trông kỳ quái đủ kiểu, cậu dường như lại pha ra được hương vị khá ngon…",
+   "en": "A mysterious invitation from Luo Wuyuan? It turns out he wants your help recreating the taste of his favorite mint drink. To your surprise, out of all those bizarre ingredients, he seems to have mixed something quite good…"
+  },
+  "HobbyStoryDes.500904": {
+   "zh": "又收到了洛无愿的神秘邀请？这次，他带你来到了一处无人到访的偏僻角落，要在这里修建新的东西。虽然洛无愿竭力想要知道你的喜好，不过其实，你最想看到的，还是他真心的笑颜。所以这个地方，当然还是按照洛无愿自己的喜好来修建最好！",
+   "vi": "Lại nhận được lời mời bí ẩn của Luo Wuyuan? Lần này, cậu dẫn bạn đến một góc hẻo lánh không người lui tới để xây thứ gì đó mới. Tuy Luo Wuyuan cố hết sức muốn biết sở thích của bạn, nhưng thật ra điều bạn muốn thấy nhất vẫn là nụ cười chân thành của cậu. Thế nên nơi này, đương nhiên xây theo sở thích của chính Luo Wuyuan là tốt nhất!",
+   "en": "Another mysterious invitation from Luo Wuyuan? This time he takes you to a remote corner where no one ever goes, to build something new. Luo Wuyuan tries his hardest to find out what you like, but what you want to see most is a genuine smile on his face. So of course it's best to build this place the way he likes it!"
+  },
+  "HobbyStoryDes.501001": {
+   "zh": "领航者撞见科维耶洛在僻静暗巷向店主求购一颗「金红色的眼珠」，一路跟踪本想阻止非法交易，却发现他要找的只是布偶熊西比尔缺失的左眼。误会解开后，领航者答应帮忙寻找材料。",
+   "vi": "Bạn bắt gặp Coviello trong con hẻm tối vắng vẻ đang hỏi mua của chủ tiệm một \"con ngươi đỏ ánh vàng\". Bạn bám theo suốt dọc đường, định ngăn vụ mua bán phi pháp, để rồi phát hiện thứ anh tìm chỉ là con mắt trái bị mất của chú gấu bông Sibyl. Hiểu lầm được gỡ bỏ, bạn nhận lời giúp anh tìm nguyên liệu.",
+   "en": "You come upon Coviello in a quiet, dark alley, asking a shopkeeper for a \"golden-red eye\". You follow him, meaning to stop an illegal deal, only to find that all he wants is the missing left eye of Sibyl, a teddy bear. Once the misunderstanding is cleared up, you promise to help him find the materials."
+  },
+  "HobbyStoryDes.501004": {
+   "zh": "领航者在旧物店偶得一颗与西比尔相称的玻璃珠，送给科维耶洛后，他一眼便认出那正是西比尔原本的左眼。原来它曾被一名贫民窟孩子留糖「借」走为母治病，科维耶洛至今仍留着那颗糖，等着孩子再来看演出。",
+   "vi": "Trong tiệm đồ cũ, bạn tình cờ tìm được một viên bi thủy tinh hợp với Sibyl. Khi được tặng, Coviello thoáng nhìn đã nhận ra đó chính là con mắt trái vốn có của Sibyl. Hóa ra từng có một đứa trẻ ở khu ổ chuột để lại viên kẹo rồi \"mượn\" nó đi chữa bệnh cho mẹ. Đến giờ Coviello vẫn giữ viên kẹo ấy, đợi đứa trẻ quay lại xem diễn.",
+   "en": "In a secondhand shop you happen upon a glass marble that would suit Sibyl. When you give it to Coviello, he recognizes it at a glance: it is Sibyl's original left eye. A child from the slums once left a candy and \"borrowed\" it to pay for his mother's treatment. Coviello still keeps that candy, waiting for the child to come and see another show."
+  },
+  "HobbyStoryDes.501007": {
+   "zh": "领航者受邀来到科维耶洛住着33位布偶家人的房间，帮西比尔装回眼睛。科维耶洛红着耳根躲到半月形沙发后偷偷缝补，却被领航者撞破不擅针线的笨拙模样，最终放心地将西比尔交到领航者手中。",
+   "vi": "Bạn được mời đến căn phòng Coviello sống cùng 33 thành viên gia đình thú bông để giúp gắn lại mắt cho Sibyl. Coviello đỏ cả tai, nấp sau chiếc sofa hình bán nguyệt lén khâu vá, nhưng vẫn bị bạn bắt gặp dáng vẻ vụng về vì không thạo kim chỉ. Cuối cùng, anh yên tâm giao Sibyl vào tay bạn.",
+   "en": "You are invited to the room Coviello shares with his family of 33 dolls, to help put Sibyl's eye back in. With his ears burning red, Coviello hides behind the crescent-shaped sofa to do the sewing in secret, but you catch him being clumsy with a needle. In the end, he entrusts Sibyl to your hands."
   }
  }
 }

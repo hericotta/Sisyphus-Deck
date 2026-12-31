@@ -2,7 +2,7 @@
  * Story scripts (AvgConfig): who speaks and with which portrait, where the scene
  * and the music come from, and which stage or character a script belongs to.
  *
- * The lines come from data/archive-overlay/story-lines.json. Their sprite names
+ * The lines come from data/archive-overlay (scripts/lib/story-files.ts). Their sprite names
  * are the game's own ("Opray", "NPCTeacher"), so a portrait is only shown when
  * the bucket holds a file under that name.
  */
@@ -15,16 +15,33 @@ import { hiddenSpeaker, namedSpeaker, NOBODY, PLAYER } from './story-speakers.ts
 
 /** The scripts put this sailor boy on screen for Lorenzo and for young Severin. */
 const STAND_IN = 'Npcsailor';
+/** The game darkens the screen with this picture, which is plain black: on a page it looks like a broken one. */
+const BLACK_SCREEN = 'AVG_SCENE_021';
 /** "？？？": the script hides who is talking. */
 const UNNAMED = /^[？?]+/;
 
 /**
- * A line as data/archive-overlay/story-lines.json has it: `art` is the sprite lit while it is said,
+ * A line as the files of the overlay have it: `art` is the sprite lit while it is said,
  * `branch` the option it belongs to, where the options of a choice lead to different lines.
  */
 interface ScriptLine { type?: string; label?: string; text: string; art?: string; bg?: string; branch?: number }
-export interface Chapter { fileName: string; id: number; arc?: string; bg?: string; bgm?: string; lines: ScriptLine[] }
-export interface StoryOverlay { chapters?: Chapter[]; extraChapters?: Chapter[] }
+export interface Chapter {
+  fileName: string;
+  id: number;
+  arc?: string;
+  /** The event it is told in. */
+  event?: string;
+  /** Whose affinity story it is, where no table says so yet. */
+  affinity?: { heroId: number; level: number };
+  titleKey?: string;
+  summaryKey?: string;
+  /** The file of the overlay it stands in. */
+  file: string;
+  bg?: string | null;
+  bgm?: string | null;
+  lines: ScriptLine[];
+}
+export interface StoryOverlay { chapters: Chapter[]; extraChapters: Chapter[] }
 
 /** Somebody of the cast: `key` tells them apart, `hidden` stands for a name the script does not give. */
 interface Speaker { key: string; name: Text; iconSrc: Src; path: string | null; player?: boolean; hidden?: boolean; hero?: Character }
@@ -46,7 +63,7 @@ function mostCommon(counts: Iterable<[string, number]>) {
  * other pages use; art: loadArt() of scripts/lib/art.ts.
  */
 export function storyScriptReader({ overlay, characters, stages, affinityRows, localize, lineTranslations = {}, heroBrief, art }: Needs<'characters' | 'stages' | 'heroBrief'> & {
-  overlay: StoryOverlay | null;
+  overlay: StoryOverlay;
   affinityRows: GameTables['HobbyLevel'];
   localize: (zh: string) => GameText | null;
   lineTranslations?: Record<string, { vi?: string; en?: string }>;
@@ -54,7 +71,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
 }) {
   const heroByName = new Map(characters.filter((hero) => hero.name?.zh).map((hero) => [hero.name.zh!, hero]));
   const heroByArt = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
-  const chapters = new Map([...(overlay?.chapters ?? []), ...(overlay?.extraChapters ?? [])].map((chapter) => [chapter.fileName, chapter]));
+  const chapters = new Map([...overlay.chapters, ...overlay.extraChapters].map((chapter) => [chapter.fileName, chapter]));
 
   // A speaker keeps one portrait: the sprite lit most often for that name, in this script if it is
   // lit there at all (a "crew member" is not the same person in every script).
@@ -71,7 +88,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
   }
   const spritesAnywhere = spritesOf(chapters.values());
   const portraitOf = (sprite: string | null | undefined) => (sprite ? heroByArt.get(sprite)?.assets?.avatarSrc ?? art.mediaSrc('head', sprite) ?? art.avatarSrc(sprite) ?? art.castSrc(sprite) : null);
-  const sceneOf = (name: string) => art.mediaSrc('scenes', name) ?? art.mediaSrc('cg', name);
+  const sceneOf = (name: string) => (name === BLACK_SCREEN ? null : art.mediaSrc('scenes', name) ?? art.mediaSrc('cg', name));
 
   const stageOf = new Map<string | undefined, Stage>();
   for (const stage of stages) for (const file of stage.avgIds) stageOf.set(file, stage);
@@ -99,7 +116,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
     if (hero) return { key: hero.path, name: hero.name, iconSrc: hero.assets?.avatarSrc ?? null, path: hero.path, hero };
     // "研究员,齐零科技" is a name with its title.
     const name = textOf(line.label);
-    return { key: line.label, name: { ...name, zh: line.label.replace(',', ' · ') }, iconSrc: portraitOf(mostCommon(sprites.get(line.label) ?? spritesAnywhere.get(line.label) ?? [])), path: null };
+    return { key: line.label, name: { ...name, zh: name.zh!.replace(',', ' · ') }, iconSrc: portraitOf(mostCommon(sprites.get(line.label) ?? spritesAnywhere.get(line.label) ?? [])), path: null };
   }
 
   return function read(fileName: string) {
@@ -132,7 +149,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
     const people = [...cast.values()];
     return {
       lines,
-      bgSrc: chapter?.bg ? sceneOf(chapter.bg) : lines.find((line) => line.sceneSrc)?.sceneSrc ?? null,
+      bgSrc: (chapter?.bg ? sceneOf(chapter.bg) : null) ?? lines.find((line) => line.sceneSrc)?.sceneSrc ?? null,
       heroes: people.filter((speaker) => speaker.hero).map((speaker) => heroBrief(speaker.hero!)!),
       script: {
         cast: people.map(({ name, iconSrc, path, player, hidden }) => ({ name, iconSrc, path, ...(player ? { player } : {}), ...(hidden ? { hidden } : {}) })),
@@ -140,8 +157,9 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
         bgmSrc: art.mediaSrc('bgm', String(chapter?.bgm ?? '').replace(/^\([^)]*\)/, '')),
         part: partOf(fileName),
         stage: stage ? { id: stage.id, path: stage.path, index: stage.stageIndex, name: stage.name, chapterId: stage.chapter?.id ?? null } : null,
-        affinity: affinity ? { heroId: affinity.HeroID, level: affinity.Level } : null,
-        ...(chapter?.arc ? { arc: chapter.arc } : {})
+        affinity: affinity ? { heroId: affinity.HeroID, level: affinity.Level } : chapter?.affinity ?? null,
+        ...(chapter?.arc ? { arc: chapter.arc } : {}),
+        ...(chapter?.event ? { event: chapter.event } : {})
       }
     };
   };

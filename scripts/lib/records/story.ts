@@ -6,7 +6,8 @@ import { fillCharacter } from '../placeholders.ts';
 import type { GameTables, Row, TableName } from '../game-tables.ts';
 import { ROOT, readJson } from '../sources.ts';
 import type { Line } from '../conversations.ts';
-import { storyScriptReader, type StoryOverlay } from '../story-scripts.ts';
+import { readStoryFiles } from '../story-files.ts';
+import { storyScriptReader } from '../story-scripts.ts';
 import { collapse, genericTranslations, pickTextTranslation, safeText } from '../textmap.ts';
 import { extraTitle } from '../atlas-arc.ts';
 import type { GameText, Needs, PageRef, Src, Text } from '../types.ts';
@@ -215,8 +216,7 @@ export function buildStory({
 
   // Script lines: TextMap/Crowdin first, then the in-repo literal translations
   // (data/localization/story-literal-translations.json).
-  const storyOverlayPath = path.join(ROOT, 'data', 'archive-overlay', 'story-lines.json');
-  const overlay: StoryOverlay | null = fs.existsSync(storyOverlayPath) ? readJson(storyOverlayPath) : null;
+  const overlay = readStoryFiles(ROOT);
   const readScript = storyScriptReader({
     overlay,
     characters,
@@ -237,13 +237,14 @@ export function buildStory({
       ...readScript(row.FileName)
     });
   });
-  // Scripts that AvgConfig does not list: the other version of the opening and two scenes of a tutorial.
-  for (const { id, fileName, arc } of overlay?.extraChapters ?? []) {
+  // Scripts that AvgConfig does not list: the other version of the opening, two scenes of a tutorial,
+  // and the ones that are new in the game's files; those have a title and a summary in the text map.
+  for (const { id, fileName, arc, titleKey, summaryKey, file } of overlay.extraChapters) {
     addStory('avg', { ID: id }, null, {
-      provenance: { sourceFile: 'data/archive-overlay/story-lines.json', sourceTable: null, originalId: fileName },
-      title: extraTitle({ fileName, arc }),
+      provenance: { sourceFile: file, sourceTable: null, originalId: fileName },
+      title: titleKey ? storyLocalized(titleKey) : extraTitle({ fileName, arc }),
       subtitle: fileName,
-      text: null,
+      text: summaryKey ? storyLocalized(summaryKey) : null,
       section: 'Average / summary',
       ...readScript(fileName)
     });

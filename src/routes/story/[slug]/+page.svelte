@@ -41,12 +41,22 @@
     // Every character has a "Greeting": say whose it is.
     return !script && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
   });
+  /** What the list beside the script is called. */
+  let listTitle = $derived.by(() => {
+    switch (group?.kind) {
+      case 'main': return t(locale, 'story.inChapter');
+      case 'character': return t(locale, 'story.characterStories');
+      case 'event': return t(locale, `story.event.${group.event as 'spring'}`);
+      case 'arc': return t(locale, 'story.arc');
+      default: return t(locale, 'story.unused');
+    }
+  });
   let eyebrow = $derived.by(() => {
     if (data.chapter) return display(data.chapter.number, locale).text ?? '';
     if (!group || script.part === 'chat') return storyKindLabel(locale, entry.kind);
     if (group.chapter) return [display(group.chapter.number, locale).text, display(group.chapter.title, locale).text].filter(Boolean).join(' · ');
     if (group.arc) return `${t(locale, 'story.arc')} · ${tf(locale, 'story.arcPart', { part: group.arc })}`;
-    return t(locale, group.kind === 'character' ? 'story.characterStories' : 'story.unused');
+    return listTitle;
   });
 
   // Somebody whose name the script hides is listed only while no name goes with that portrait.
@@ -162,7 +172,7 @@
   {#if group.scripts.length > 1}
     <section class="panel p-4">
       <h2 class="section-title mb-3">
-        <RubyText text={t(locale, group.kind === 'main' ? 'story.inChapter' : group.kind === 'character' ? 'story.characterStories' : group.kind === 'arc' ? 'story.arc' : 'story.unused')} />
+        <RubyText text={listTitle} />
       </h2>
       <ScriptLinks scripts={group.scripts} {locale} current={page.url.pathname} />
     </section>
