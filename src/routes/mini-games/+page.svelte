@@ -177,7 +177,8 @@
       </article>
 
       <div class="grid gap-3">
-        <article class="panel p-4 sm:p-5">
+        <article class="panel overflow-hidden p-4 sm:p-5">
+          {#if r2Src(spring.tasks?.artSrc)}<img class="card-scene" src={r2Src(spring.tasks?.artSrc)} alt="" width="1920" height="1080" loading="lazy" decoding="async" />{/if}
           <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.tasks?.name)} /></h3>
           {@render rules(lines(spring.rules))}
           {#each [{ id: 'daily', label: t(locale, 'tasks.daily') }, { id: 'challenge', label: t(locale, 'mg.challenge') }] as part (part.id)}

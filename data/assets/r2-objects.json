@@ -6,12 +6,12 @@
     "backfill_0.1.2": {
       "files": 4882,
       "bytes": 1170018266,
-      "used": 180
+      "used": 182
     },
     "clean_0.1.3": {
       "files": 17993,
       "bytes": 4354416623,
-      "used": 904
+      "used": 911
     },
     "resources_0.1.3": {
       "files": 1180,
@@ -8977,6 +8977,26 @@
       "format": "PNG"
     },
     {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/index/Sprite/board_bridge.png",
+      "size": 2867203,
+      "etag": "2f50d479a7e7dffd014f0be9cac8ef15",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:44:03.487Z",
+      "width": 2560,
+      "height": 1090,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/index/Sprite/board_quarters_video.png",
+      "size": 1386351,
+      "etag": "62a04ace158ab9b69b07d31469386613",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:43:38.391Z",
+      "width": 1920,
+      "height": 800,
+      "format": "PNG"
+    },
+    {
       "key": "bgm/Bgm_Avg_Comedy.mp3",
       "size": 1929261,
       "etag": "ca928040944895728231d74163ea880f",
@@ -15541,6 +15561,26 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/prefabs_assets_assets/remote/prefabs/homeland/Sprite/map_place_lounge.png",
+      "size": 646185,
+      "etag": "d087df7f1e51aaf2dacfca86fdc8346c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:18:08.989Z",
+      "width": 1040,
+      "height": 432,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/prefabs_assets_assets/remote/prefabs/homeland/Sprite/map_place_restaurant.png",
+      "size": 667245,
+      "etag": "6f1aa844114c97be6eca145ad2497344",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:18:09.436Z",
+      "width": 1040,
+      "height": 432,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_AXE_1.png",
       "size": 35974,
       "etag": "cdd2a515e000bf182da78f261c70d592",
@@ -16141,6 +16181,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite-herolist_assets_all/Sprite/bg_form_common.png",
+      "size": 331571,
+      "etag": "70d32fa6a961294f5bef2697bb44f48b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:28:22.785Z",
+      "width": 1024,
+      "height": 461,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3008_1.png",
       "size": 321629,
       "etag": "be6e7fb2957a4976c2e8c3840e05d543",
@@ -16361,6 +16411,26 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop/Sprite/shop_rec_art_tegongpeixun.png",
+      "size": 1083731,
+      "etag": "c5039f324866534de46e352522d804e7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:34:17.943Z",
+      "width": 1326,
+      "height": 667,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop/Sprite/shop_rec_art_xinshoulibao.png",
+      "size": 1045216,
+      "etag": "538e2fd6b2f86d0cd3036d7cf7025c88",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:34:18.807Z",
+      "width": 1326,
+      "height": 667,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop/Sprite/shop_rec_art_yueka.png",
       "size": 1242475,
       "etag": "a99162ce03d2c455c099a03891b9b3fa",
@@ -16561,6 +16631,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/pass_icon_yuanyang.png",
+      "size": 36071,
+      "etag": "ae08f5d18e23347c9eba922588f2997d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:03.238Z",
+      "width": 179,
+      "height": 126,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_bg_pipi.png",
       "size": 1126767,
       "etag": "26d11d40b9f58a8b1604a504a9e7601e",
@@ -16607,6 +16687,16 @@
       "contentType": "image/png",
       "lastModified": "2026-12-31T16:37:25.050Z",
       "width": 2561,
+      "height": 1080,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/spring_activity_background.png",
+      "size": 2964067,
+      "etag": "721d3997bf639f235bd0f864fae02d8d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:36.848Z",
+      "width": 1920,
       "height": 1080,
       "format": "PNG"
     },

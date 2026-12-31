@@ -209,6 +209,13 @@ export const devlog: Update[] = [
         ja: 'チャージのページに、月間カード、初回チャージ特典、累計チャージ、チャージ還元の画像を追加しました。',
         ru: 'На странице пополнения появились изображения месячной карты, подарка за первое пополнение, накопительного пополнения и возврата.',
         zh: '充值页面新增月卡、首充谢礼、累充返礼与充值返利的插图。'
+      },
+      {
+        vi: 'Khu ký túc xá trên tàu, các gói tân thủ và nhiệm vụ Tân Xuân cũng có hình. Thêm bốn trang có cảnh đầu trang riêng.',
+        en: 'The quarters aboard, the beginner packs and the Spring Festival missions have pictures too, and four more pages have a scene of their own at the top.',
+        ja: '船内の宿舎エリア、初心者パック、新春イベントの任務にも画像を追加し、さらに4つのページの上部を専用の背景にしました。',
+        ru: 'Изображения появились и у жилого отсека, наборов новичка и заданий Праздника весны, а ещё четыре страницы получили собственную сцену вверху.',
+        zh: '船上的宿舍区、新手礼包与新春活动任务也有了插图，另有四个页面换上了专属的页首场景。'
       }
     ],
     link: { href: '/gacha', label: { vi: 'Xem banner', en: 'Open the banners', ja: 'バナーを見る', ru: 'Открыть баннеры', zh: '查看卡池' } }

@@ -104,16 +104,20 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string; unt
   },
   // Scenes of the event pages (src/lib/page-art.ts).
   { folder: 'window-activity_assets_all', file: /^(?:lemon_entry_card|qh_bg_(?:td|goose|pipi)|keyart)\.png$/, section: 'scenes' },
+  { folder: 'prefabs_assets_assets/remote/prefabs/homeland', file: /^map_place_(?:lounge|restaurant)\.png$/, section: 'scenes' },
+  { folder: 'ui-sprite-herolist_assets_all', file: /^bg_form_common\.png$/, section: 'scenes' },
+  // The bridge and the quarters as the home screen of the game shows them (page-art.ts, cabin-live.ts).
+  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/index', file: /^board_(?:bridge|quarters_video)\.png$/, section: 'scenes' },
   // The game's own picture of each event at play, from its help (events.ts, deck-battle.ts, mini-games.ts).
   { folder: 'window-activity_assets_all', file: /^qh_help_pic_(?:td|goose|lemon|scratch|pipi)\.png$/, section: 'activity' },
   { folder: 'common_assets_assets/remote/prefabs/ui/window/guide', file: /^qh_help_pic_sdeck\.png$/, section: 'activity' },
   // The Spring Festival event and three of its games (mini-games.ts); the top-up events (economy.ts).
   {
     folder: 'window-activity_assets_all',
-    file: /^(?:Kv_Still|spring_minigame_(?:riddle|ringtoss)|stage|shouchong_bg|re_kv_cumulative|chongzhifanli_img_bg)\.png$/,
+    file: /^(?:Kv_Still|spring_minigame_(?:riddle|ringtoss)|spring_activity_background|pass_icon_yuanyang|stage|shouchong_bg|re_kv_cumulative|chongzhifanli_img_bg)\.png$/,
     section: 'activity'
   },
-  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop', file: /^shop_rec_art_yueka\.png$/, section: 'activity' },
+  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop', file: /^shop_rec_art_(?:yueka|xinshoulibao|tegongpeixun)\.png$/, section: 'activity' },
   // Recruitment banners (gacha.ts).
   {
     folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha',

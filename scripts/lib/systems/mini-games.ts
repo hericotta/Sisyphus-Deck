@@ -80,7 +80,7 @@ export function buildMiniGames({ tableData, zhMap, mediaSrc, characterById, enem
         places: ['Place0', 'Place1', 'Place2'].map((key) => spring(`StageMap.${key}`)),
         stages: eventStages
       },
-      tasks: { name: textOrNull('UI.SpringTask.Title'), daily: tasks(101, 110), challenge: tasks(111, 199) },
+      tasks: { artSrc: mediaSrc('activity', 'spring_activity_background'), name: textOrNull('UI.SpringTask.Title'), daily: tasks(101, 110), challenge: tasks(111, 199) },
       world: { name: spring('WorldExplore'), region: spring('World.Region'), views: numbersOf('UI.SpringActivity.WorldView').map((no) => spring(`WorldView${String(no).padStart(2, '0')}`)) },
       guard: {
         name: spring('Guard.Title'),

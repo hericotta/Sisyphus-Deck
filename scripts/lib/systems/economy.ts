@@ -146,6 +146,8 @@ export function buildTopUp({ tableData, zhMap, mediaSrc, items, characters, text
     ...characters.map(({ name, path, assets, rareLevel }) => [name.zh, { name, path, iconSrc: assets?.avatarSrc ?? null, rareLevel }] as const)
   ]);
   const itemPath = (id: number) => items.find((item) => item.id === id)?.path ?? null;
+  // Shop posters that bear the name of a pack: 新手礼包 (three of them) and 失序者特供培训.
+  const PACK_ART: Record<number, string> = { 267: 'shop_rec_art_xinshoulibao', 268: 'shop_rec_art_xinshoulibao', 269: 'shop_rec_art_xinshoulibao', 276: 'shop_rec_art_tegongpeixun' };
   const packs = (first: number, last: number) => Array.from({ length: last - first + 1 }, (_, index) => first + index).flatMap((id) => {
     const contents = /(?:即可获得|后可获得|即刻领取|为你准备的|奖励是)([^。！]*×\d+)/.exec(zhMap.get(`BoxDes.${id}`) ?? '')?.[1];
     if (!contents) return [];
@@ -153,6 +155,7 @@ export function buildTopUp({ tableData, zhMap, mediaSrc, items, characters, text
       id,
       name: textOrNull(`Box.${id}`),
       path: itemPath(id),
+      artSrc: mediaSrc('activity', PACK_ART[id]),
       contents: contents.split('+').flatMap((part) => {
         const [, name, num] = /^(.+?)(?:×(\d+))?$/.exec(part)!;
         const found = byName.get(name);
@@ -189,8 +192,8 @@ export function buildTopUp({ tableData, zhMap, mediaSrc, items, characters, text
       name: textOrNull('UI.Recharge.Rebate.Pass'),
       rules: withoutTags(textOrNull('UI.BattlePass.RuleBody')),
       tiers: [
-        { name: textOrNull('UI.Recharge.Rebate.PassNormal'), path: itemPath(390203) },
-        { name: textOrNull('UI.Recharge.Rebate.PassHigh'), path: itemPath(390204) }
+        { name: textOrNull('UI.Recharge.Rebate.PassNormal'), path: itemPath(390203), iconSrc: mediaSrc('activity', 'pass_icon_yuanyang') },
+        { name: textOrNull('UI.Recharge.Rebate.PassHigh'), path: itemPath(390204), iconSrc: null }
       ]
     },
     firstGift: { artSrc: mediaSrc('activity', 'shouchong_bg'), name: textOrNull('UI.FirstCharge.Title'), text: textOrNull('UI.FirstCharge.BarLocked'), rules: textOrNull('UI.FirstCharge.RuleBody'), days: packs(279, 281) },
