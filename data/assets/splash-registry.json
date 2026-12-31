@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T16:25:20.835Z",
+  "generatedAt": "2026-12-31T17:02:12.159Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -1761,6 +1761,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/aoman/aoman.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/aoman/aoman.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/aoman/aoman.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/aopulei/aopulei.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -1893,6 +1905,30 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/danhen_moto_far/danhen_moto_far.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/danhen_moto_far/danhen_moto_far.skel",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/danhen_moto_far/danhen_moto_far.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/danhen_moto_near/danhen_moto_near.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/danhen_moto_near/danhen_moto_near.skel",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/danhen_moto_near/danhen_moto_near.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/danhen/danhen.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -1917,6 +1953,30 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/denglongguai/denglongguai.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/denglongguai/denglongguai.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/denglongguai/denglongguai.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/ditoushe/ditoushe.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/ditoushe/ditoushe.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/ditoushe/ditoushe.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Doggimairay/Doggimairay.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -1929,6 +1989,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/F/F.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/F/F.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/F/F.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Falcon/Falcon.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -1938,6 +2010,18 @@
     },
     {
       "objectKey": "spine/Falcon/Falcon.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Farrar/Farrar.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Farrar/Farrar.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Farrar/Farrar.webp",
       "reason": "no naming rule"
     },
     {
@@ -1962,6 +2046,18 @@
     },
     {
       "objectKey": "spine/FavorCG_Fang_01/FavorCG_Fang_01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/FavorCG_Farrar_01/FavorCG_Farrar_01.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/FavorCG_Farrar_01/FavorCG_Farrar_01.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/FavorCG_Farrar_01/FavorCG_Farrar_01.webp",
       "reason": "no naming rule"
     },
     {
@@ -2030,6 +2126,18 @@
     },
     {
       "objectKey": "spine/FavorCG_Zero_01/FavorCG_Zero_01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/fennu/fennu.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/fennu/fennu.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/fennu/fennu.webp",
       "reason": "no naming rule"
     },
     {
@@ -2105,6 +2213,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/guishen/guishen.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/guishen/guishen.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/guishen/guishen.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Guiyi/Guiyi.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2114,6 +2234,18 @@
     },
     {
       "objectKey": "spine/Guiyi/Guiyi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/guoluguai/guoluguai.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/guoluguai/guoluguai.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/guoluguai/guoluguai.webp",
       "reason": "no naming rule"
     },
     {
@@ -2165,6 +2297,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/heibangdashu/heibangdashu.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/heibangdashu/heibangdashu.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/heibangdashu/heibangdashu.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/heibanglaoda/heibanglaoda.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2201,6 +2345,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/heixintanfan/heixintanfan.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/heixintanfan/heixintanfan.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/heixintanfan/heixintanfan.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/huoyanren/huoyanren.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2222,6 +2378,30 @@
     },
     {
       "objectKey": "spine/Igna/Igna.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/jianghupianzi/jianghupianzi.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/jianghupianzi/jianghupianzi.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/jianghupianzi/jianghupianzi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/jinchan/jinchan.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/jinchan/jinchan.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/jinchan/jinchan.webp",
       "reason": "no naming rule"
     },
     {
@@ -2309,6 +2489,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/landuo/landuo.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/landuo/landuo.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/landuo/landuo.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/lazhuguai/lazhuguai.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2330,6 +2522,18 @@
     },
     {
       "objectKey": "spine/lichi/lichi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/liexi/liexi.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/liexi/liexi.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/liexi/liexi.webp",
       "reason": "no naming rule"
     },
     {
@@ -2381,6 +2585,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/MikololoNpc/MikololoNpc.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/MikololoNpc/MikololoNpc.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/MikololoNpc/MikololoNpc.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/MimirockHermit/MimirockHermit.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2405,6 +2621,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Navigator/Navigator.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Navigator/Navigator.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Navigator/Navigator.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Octopus/Octopus.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2426,6 +2654,18 @@
     },
     {
       "objectKey": "spine/Oday/Oday.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Pathfinder/Pathfinder.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Pathfinder/Pathfinder.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Pathfinder/Pathfinder.webp",
       "reason": "no naming rule"
     },
     {
@@ -2566,6 +2806,42 @@
     },
     {
       "objectKey": "spine/sewaer/sewaer.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/shitouxiaoguai/shitouxiaoguai.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/shitouxiaoguai/shitouxiaoguai.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/shitouxiaoguai/shitouxiaoguai.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/snake/snake.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/snake/snake.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/snake/snake.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/SpringFestivalActivities/SpringFestivalActivities.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/SpringFestivalActivities/SpringFestivalActivities.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/SpringFestivalActivities/SpringFestivalActivities.webp",
       "reason": "no naming rule"
     },
     {
@@ -2725,6 +3001,22 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachie_F/Tachie_F_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_F/Tachie_F.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_F/Tachie_F.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_F/Tachie_F.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachie_Fang/Tachie_Fang.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2746,6 +3038,22 @@
     },
     {
       "objectKey": "spine/Tachie_FangSub1/Tachie_FangSub1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_Farrar/Tachie_Farrar_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_Farrar/Tachie_Farrar.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_Farrar/Tachie_Farrar.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_Farrar/Tachie_Farrar.webp",
       "reason": "no naming rule"
     },
     {
@@ -3053,6 +3361,22 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachie_NPCSeverinYoung/Tachie_NPCSeverinYoung_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_NPCSeverinYoung/Tachie_NPCSeverinYoung.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_NPCSeverinYoung/Tachie_NPCSeverinYoung.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_NPCSeverinYoung/Tachie_NPCSeverinYoung.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachie_Oday/Tachie_Oday.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3110,6 +3434,22 @@
     },
     {
       "objectKey": "spine/Tachie_Pathfinder/Tachie_Pathfinder.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_PathfinderHalf/Tachie_PathfinderHalf_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_PathfinderHalf/Tachie_PathfinderHalf.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_PathfinderHalf/Tachie_PathfinderHalf.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_PathfinderHalf/Tachie_PathfinderHalf.webp",
       "reason": "no naming rule"
     },
     {
@@ -3489,6 +3829,22 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachie_Yuri/Tachie_Yuri_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_Yuri/Tachie_Yuri.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_Yuri/Tachie_Yuri.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_Yuri/Tachie_Yuri.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachie_Zero/Tachie_Zero.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3525,6 +3881,82 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachine_NPCKing/Tachine_NPCKing_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCKing/Tachine_NPCKing.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCKing/Tachine_NPCKing.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCKing/Tachine_NPCKing.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCLorenzo/Tachine_NPCLorenzo_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCLorenzo/Tachine_NPCLorenzo.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCLorenzo/Tachine_NPCLorenzo.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCLorenzo/Tachine_NPCLorenzo.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoble/Tachine_NPCNoble_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoble/Tachine_NPCNoble.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoble/Tachine_NPCNoble.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoble/Tachine_NPCNoble.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NpcNormalman/Tachine_NpcNormalman.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NpcNormalman/Tachine_NpcNormalman.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NpcNormalman/Tachine_NpcNormalman.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachine_NPCOld/Tachine_NPCOld.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3534,6 +3966,22 @@
     },
     {
       "objectKey": "spine/Tachine_NPCOld/Tachine_NPCOld.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCPasserby/Tachine_NPCPasserby_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCPasserby/Tachine_NPCPasserby.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCPasserby/Tachine_NPCPasserby.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCPasserby/Tachine_NPCPasserby.webp",
       "reason": "no naming rule"
     },
     {
@@ -3549,6 +3997,50 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachine_NPCRogueA/Tachine_NPCRogueA.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueA/Tachine_NPCRogueA.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueA/Tachine_NPCRogueA.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueB/Tachine_NPCRogueB_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueB/Tachine_NPCRogueB.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueB/Tachine_NPCRogueB.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueB/Tachine_NPCRogueB.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueE/Tachine_NPCRogueE_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueE/Tachine_NPCRogueE.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueE/Tachine_NPCRogueE.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCRogueE/Tachine_NPCRogueE.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachine_NPCSailor/Tachine_NPCSailor.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3558,6 +4050,22 @@
     },
     {
       "objectKey": "spine/Tachine_NPCSailor/Tachine_NPCSailor.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCSoldier/Tachine_NPCSoldier_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCSoldier/Tachine_NPCSoldier.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCSoldier/Tachine_NPCSoldier.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCSoldier/Tachine_NPCSoldier.webp",
       "reason": "no naming rule"
     },
     {
@@ -3573,6 +4081,34 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachine_NPCVendor/Tachine_NPCVendor.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCVendor/Tachine_NPCVendor.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCVendor/Tachine_NPCVendor.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCWaiter/Tachine_NPCWaiter_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCWaiter/Tachine_NPCWaiter.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCWaiter/Tachine_NPCWaiter.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCWaiter/Tachine_NPCWaiter.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachine_NPCWorker/Tachine_NPCWorker.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3585,6 +4121,22 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachine_NPCYoung/Tachine_NPCYoung_AIExt.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCYoung/Tachine_NPCYoung.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCYoung/Tachine_NPCYoung.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachine_NPCYoung/Tachine_NPCYoung.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tenpusnail/Tenpusnail.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3594,6 +4146,18 @@
     },
     {
       "objectKey": "spine/Tenpusnail/Tenpusnail.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/tidengxiaoguai/tidengxiaoguai.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/tidengxiaoguai/tidengxiaoguai.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/tidengxiaoguai/tidengxiaoguai.webp",
       "reason": "no naming rule"
     },
     {
@@ -3681,6 +4245,42 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/wuran/wuran.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/wuran/wuran.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/wuran/wuran.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/WuyuanLuo/WuyuanLuo.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/WuyuanLuo/WuyuanLuo.skel",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/WuyuanLuo/WuyuanLuo.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/wuzhuangyanjiuyuan/wuzhuangyanjiuyuan.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/wuzhuangyanjiuyuan/wuzhuangyanjiuyuan.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/wuzhuangyanjiuyuan/wuzhuangyanjiuyuan.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/xiaoguaituzi/xiaoguaituzi.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3705,6 +4305,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/xinxujunguan/xinxujunguan.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/xinxujunguan/xinxujunguan.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/xinxujunguan/xinxujunguan.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/xiweilin/xiweilin.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3717,6 +4329,30 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/xqyz/xqyz.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/xqyz/xqyz.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/xqyz/xqyz.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Yuri/Yuri.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Yuri/Yuri.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Yuri/Yuri.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/zero/zero.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3726,6 +4362,22 @@
     },
     {
       "objectKey": "spine/zero/zero.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/zeroprologue/zeroprologue_add.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/zeroprologue/zeroprologue.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/zeroprologue/zeroprologue.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/zeroprologue/zeroprologue.webp",
       "reason": "no naming rule"
     },
     {
