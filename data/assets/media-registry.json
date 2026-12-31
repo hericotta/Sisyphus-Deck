@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T17:02:12.159Z",
+  "generatedAt": "2026-12-31T17:25:37.210Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -61,14 +61,14 @@
         "height": 256
       },
       "advanced_attacker_badge": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/advanced_attacker_badge.webp",
-        "bytes": 4756,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/advanced_attacker_badge.png",
+        "bytes": 21104,
         "width": 128,
         "height": 128
       },
       "advanced_defender_badge": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/advanced_defender_badge.webp",
-        "bytes": 13560,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/advanced_defender_badge.png",
+        "bytes": 67091,
         "width": 256,
         "height": 256
       },
@@ -103,8 +103,8 @@
         "height": 212
       },
       "advanced_supporter_badge": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/advanced_supporter_badge.webp",
-        "bytes": 13828,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/advanced_supporter_badge.png",
+        "bytes": 66523,
         "width": 256,
         "height": 256
       },
@@ -205,8 +205,8 @@
         "height": 147
       },
       "basic_attacker_badge": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/basic_attacker_badge.webp",
-        "bytes": 5868,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/basic_attacker_badge.png",
+        "bytes": 21135,
         "width": 128,
         "height": 128
       },
@@ -235,8 +235,8 @@
         "height": 256
       },
       "basic_defender_badge": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/basic_defender_badge.webp",
-        "bytes": 6040,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/basic_defender_badge.png",
+        "bytes": 21009,
         "width": 128,
         "height": 128
       },
@@ -313,8 +313,8 @@
         "height": 213
       },
       "basic_supporter_badge": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/basic_supporter_badge.webp",
-        "bytes": 6084,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/basic_supporter_badge.png",
+        "bytes": 21000,
         "width": 128,
         "height": 128
       },
@@ -2041,64 +2041,64 @@
         "height": 512
       },
       "ie_home_coin": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_home_coin.webp",
-        "bytes": 49834,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_home_coin.png",
+        "bytes": 83780,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220025": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220025.webp",
-        "bytes": 62742,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220025.png",
+        "bytes": 71253,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220026": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220026.webp",
-        "bytes": 44980,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220026.png",
+        "bytes": 76368,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220027": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220027.webp",
-        "bytes": 27374,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220027.png",
+        "bytes": 83152,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220028": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220028.webp",
-        "bytes": 63482,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220028.png",
+        "bytes": 72048,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220029": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220029.webp",
-        "bytes": 54272,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220029.png",
+        "bytes": 46515,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220030": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220030.webp",
-        "bytes": 60168,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220030.png",
+        "bytes": 79942,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220031": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220031.webp",
-        "bytes": 64410,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220031.png",
+        "bytes": 70992,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220032": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220032.webp",
-        "bytes": 43136,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220032.png",
+        "bytes": 43624,
+        "width": 256,
+        "height": 256
       },
       "ie_mid_220033": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_mid_220033.webp",
-        "bytes": 57748,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220033.png",
+        "bytes": 57817,
+        "width": 256,
+        "height": 256
       },
       "ie_pass_voucher_basic": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Sprite/ie_pass_voucher_basic.png",
@@ -2137,10 +2137,10 @@
         "height": 512
       },
       "ie_seed_green": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_seed_green.webp",
-        "bytes": 49384,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_seed_green.png",
+        "bytes": 67261,
+        "width": 256,
+        "height": 256
       },
       "ie_skin_ticket": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Sprite/ie_skin_ticket.png",
@@ -2155,58 +2155,58 @@
         "height": 114
       },
       "ie_talent_11": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_11.webp",
-        "bytes": 30798,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_11.png",
+        "bytes": 61632,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_12": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_12.webp",
-        "bytes": 59338,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_12.png",
+        "bytes": 81193,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_13": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_13.webp",
-        "bytes": 43586,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_13.png",
+        "bytes": 80761,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_21": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_21.webp",
-        "bytes": 30202,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_21.png",
+        "bytes": 62891,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_22": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_22.webp",
-        "bytes": 57638,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_22.png",
+        "bytes": 82072,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_23": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_23.webp",
-        "bytes": 42610,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_23.png",
+        "bytes": 81552,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_31": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_31.webp",
-        "bytes": 29554,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_31.png",
+        "bytes": 61398,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_32": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_32.webp",
-        "bytes": 56908,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_32.png",
+        "bytes": 80701,
+        "width": 256,
+        "height": 256
       },
       "ie_talent_33": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_talent_33.webp",
-        "bytes": 41364,
-        "width": 512,
-        "height": 512
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_33.png",
+        "bytes": 80374,
+        "width": 256,
+        "height": 256
       },
       "ignas_personal_letter": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Sprite/ignas_personal_letter.png",
@@ -9728,6 +9728,12 @@
         "width": 243,
         "height": 512
       },
+      "skin_list_luwuyuan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_LuWuyuan_1.png",
+        "bytes": 174910,
+        "width": 243,
+        "height": 512
+      },
       "skin_list_mikololo_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Mikololo_1.webp",
         "bytes": 21318,
@@ -9969,12 +9975,6 @@
         "bytes": 1847338,
         "width": 2048,
         "height": 2048
-      },
-      "tachie_luwuyuan": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_LuWuyuan.png",
-        "bytes": 686886,
-        "width": 2048,
-        "height": 1024
       },
       "zero": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Zero.webp",
@@ -10743,8 +10743,8 @@
         "height": 140
       },
       "monster_square_head_scarecrow_ai": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Scarecrow_AI.webp",
-        "bytes": 7018,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/spritemonster_assets_assets/remote/sprite/mosterheadicon/Sprite/Monster_Square_Head_Scarecrow_AI.png",
+        "bytes": 22208,
         "width": 140,
         "height": 140
       },
@@ -10941,8 +10941,8 @@
         "height": 312
       },
       "round_role_head_andoni_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Andoni_1.webp",
-        "bytes": 5630,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Andoni_1.png",
+        "bytes": 31899,
         "width": 128,
         "height": 128
       },
@@ -10965,8 +10965,8 @@
         "height": 150
       },
       "round_role_head_axe_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_AXE_1.webp",
-        "bytes": 7474,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_AXE_1.png",
+        "bytes": 35974,
         "width": 128,
         "height": 128
       },
@@ -10989,8 +10989,8 @@
         "height": 150
       },
       "round_role_head_cangqi_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Cangqi_1.webp",
-        "bytes": 6412,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Cangqi_1.png",
+        "bytes": 34348,
         "width": 128,
         "height": 128
       },
@@ -11007,8 +11007,8 @@
         "height": 150
       },
       "round_role_head_coviello_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Coviello_1.webp",
-        "bytes": 6460,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Coviello_1.png",
+        "bytes": 35082,
         "width": 128,
         "height": 128
       },
@@ -11024,9 +11024,15 @@
         "width": 150,
         "height": 150
       },
+      "round_role_head_f_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_F_1.png",
+        "bytes": 34957,
+        "width": 128,
+        "height": 128
+      },
       "round_role_head_fang_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Fang_1.webp",
-        "bytes": 7002,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Fang_1.png",
+        "bytes": 29865,
         "width": 128,
         "height": 128
       },
@@ -11048,9 +11054,15 @@
         "width": 150,
         "height": 150
       },
+      "round_role_head_farrar_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Farrar_1.png",
+        "bytes": 32391,
+        "width": 128,
+        "height": 128
+      },
       "round_role_head_heming_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Heming_1.webp",
-        "bytes": 7894,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Heming_1.png",
+        "bytes": 33072,
         "width": 128,
         "height": 128
       },
@@ -11073,8 +11085,8 @@
         "height": 150
       },
       "round_role_head_igna_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Igna_1.webp",
-        "bytes": 6076,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Igna_1.png",
+        "bytes": 33114,
         "width": 128,
         "height": 128
       },
@@ -11097,8 +11109,8 @@
         "height": 150
       },
       "round_role_head_joshua_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Joshua_1.webp",
-        "bytes": 6126,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Joshua_1.png",
+        "bytes": 33282,
         "width": 128,
         "height": 128
       },
@@ -11121,8 +11133,8 @@
         "height": 150
       },
       "round_role_head_kpw_3_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_KPW-3_1.webp",
-        "bytes": 6698,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_KPW-3_1.png",
+        "bytes": 28699,
         "width": 128,
         "height": 128
       },
@@ -11139,8 +11151,8 @@
         "height": 150
       },
       "round_role_head_laimont_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Laimont_1.webp",
-        "bytes": 8014,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Laimont_1.png",
+        "bytes": 32663,
         "width": 128,
         "height": 128
       },
@@ -11163,8 +11175,8 @@
         "height": 150
       },
       "round_role_head_liufeng_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Liufeng_1.webp",
-        "bytes": 7164,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Liufeng_1.png",
+        "bytes": 34501,
         "width": 128,
         "height": 128
       },
@@ -11187,8 +11199,8 @@
         "height": 150
       },
       "round_role_head_luwuyuan_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_LuWuyuan_1.webp",
-        "bytes": 6366,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_LuWuyuan_1.png",
+        "bytes": 33508,
         "width": 128,
         "height": 128
       },
@@ -11205,8 +11217,8 @@
         "height": 150
       },
       "round_role_head_mikololo_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Mikololo_1.webp",
-        "bytes": 6976,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Mikololo_1.png",
+        "bytes": 34580,
         "width": 128,
         "height": 128
       },
@@ -11223,8 +11235,8 @@
         "height": 150
       },
       "round_role_head_oday_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Oday_1.webp",
-        "bytes": 6356,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Oday_1.png",
+        "bytes": 35082,
         "width": 128,
         "height": 128
       },
@@ -11247,8 +11259,8 @@
         "height": 150
       },
       "round_role_head_opray_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Opray_1.webp",
-        "bytes": 8068,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Opray_1.png",
+        "bytes": 33625,
         "width": 128,
         "height": 128
       },
@@ -11271,8 +11283,8 @@
         "height": 150
       },
       "round_role_head_piece_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Piece_1.webp",
-        "bytes": 7270,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Piece_1.png",
+        "bytes": 32179,
         "width": 128,
         "height": 128
       },
@@ -11295,8 +11307,8 @@
         "height": 150
       },
       "round_role_head_ricochet_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Ricochet_1.webp",
-        "bytes": 8006,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Ricochet_1.png",
+        "bytes": 33942,
         "width": 128,
         "height": 128
       },
@@ -11313,8 +11325,8 @@
         "height": 150
       },
       "round_role_head_rtw_5_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_RTW-5_1.webp",
-        "bytes": 6462,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_RTW-5_1.png",
+        "bytes": 28211,
         "width": 128,
         "height": 128
       },
@@ -11331,8 +11343,8 @@
         "height": 150
       },
       "round_role_head_rydon_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Rydon_1.webp",
-        "bytes": 7368,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Rydon_1.png",
+        "bytes": 32162,
         "width": 128,
         "height": 128
       },
@@ -11355,8 +11367,8 @@
         "height": 150
       },
       "round_role_head_sacador_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Sacador_1.webp",
-        "bytes": 7290,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Sacador_1.png",
+        "bytes": 38134,
         "width": 128,
         "height": 128
       },
@@ -11379,8 +11391,8 @@
         "height": 150
       },
       "round_role_head_scorpion_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Scorpion_1.webp",
-        "bytes": 8020,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Scorpion_1.png",
+        "bytes": 32073,
         "width": 128,
         "height": 128
       },
@@ -11403,8 +11415,8 @@
         "height": 150
       },
       "round_role_head_serval_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Serval_1.webp",
-        "bytes": 8132,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Serval_1.png",
+        "bytes": 32944,
         "width": 128,
         "height": 128
       },
@@ -11427,8 +11439,8 @@
         "height": 150
       },
       "round_role_head_severin_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Severin_1.webp",
-        "bytes": 7624,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Severin_1.png",
+        "bytes": 32512,
         "width": 128,
         "height": 128
       },
@@ -11450,9 +11462,15 @@
         "width": 150,
         "height": 150
       },
+      "round_role_head_yuri_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Yuri_1.png",
+        "bytes": 31267,
+        "width": 128,
+        "height": 128
+      },
       "round_role_head_zero_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Zero_1.webp",
-        "bytes": 7884,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Zero_1.png",
+        "bytes": 33321,
         "width": 128,
         "height": 128
       },
@@ -11747,8 +11765,8 @@
         "height": 219
       },
       "role_list_kpw_3sub1_2": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_KPW-3Sub1_2.webp",
-        "bytes": 35324,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/list2/Sprite/Role_List_KPW-3Sub1_2.png",
+        "bytes": 171233,
         "width": 393,
         "height": 512
       },
@@ -11933,8 +11951,8 @@
         "height": 219
       },
       "role_list_rtw_5sub1_2": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RTW-5Sub1_2.webp",
-        "bytes": 42086,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/list2/Sprite/Role_List_RTW-5Sub1_2.png",
+        "bytes": 146805,
         "width": 393,
         "height": 512
       },
@@ -12281,8 +12299,8 @@
         "height": 256
       },
       "role_list2_luwuyuan_1": {
-        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_LuWuyuan_1.webp",
-        "bytes": 6758,
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_LuWuyuan_1.png",
+        "bytes": 28448,
         "width": 126,
         "height": 126
       },

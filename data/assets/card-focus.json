@@ -13,6 +13,12 @@
       "s": 0.215,
       "manual": true
     },
+    "5009": {
+      "cx": 0.334,
+      "cy": 0.181,
+      "s": 0.112,
+      "manual": true
+    },
     "5012": {
       "cx": 0.468,
       "cy": 0.297,
@@ -221,8 +227,7 @@
     }
   },
   "figures": {
-    "_comment": "Characters without splash art: their story figure Tachie_{name}.png (sheet and box as under \"cast\") and the face box as fractions of the figure, set by eye.",
-    "LuWuyuan": {"sheet": [11392, 6858], "box": [0, 0, 9849, 6858], "cx": 0.472, "cy": 0.235, "s": 0.078}
+    "_comment": "Characters without splash art: their story figure Tachie_{name}.png (sheet and box as under \"cast\") and the face box as fractions of the figure, set by eye."
   },
   "cast": {
     "_comment": "People of the story without a portrait of their own: their figure Tachie_{name}.png, from its .atlas (sheet size and box in the pixels of the original, box turned a quarter to the left where marked; the one the .skel draws, if the sheet holds two) and the square around the head (left, top, side), as fractions of the figure's width, set by eye.",

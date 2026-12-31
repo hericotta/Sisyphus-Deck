@@ -7,14 +7,33 @@
  * into a section of data/assets/media-registry.json: cut-out pictures (Sprite/), or
  * whole textures where `kind` says so. They fill names that have
  * no picture yet; a file in the bucket's own folders (icons/, roles/, ...)
- * always comes first, as those are the same pictures in a lighter format. Of a name that
- * several packages hold, the file of the latest one is taken (packageAge).
+ * comes first, as those are the same pictures in a lighter format, unless the game has drawn the
+ * picture anew since (`redrawn`). Of a name that several packages hold, the file of the latest one
+ * is taken (packageAge).
  */
 const PACKAGE = /^((?:clean|backfill|resources)_[^/]+)\//;
 const PICTURE = /\/(?:bundles|assets_from_serialized)\/(.+)\/(Sprite|Texture2D)\/([^/]+)$/;
 
-/** `until`: date of the last package whose file of this name is the picture meant. */
-const PICKS: { folder: string; file: RegExp; section: string; kind?: string; until?: number }[] = [
+/**
+ * `until`: date of the last package whose file of this name is the picture meant.
+ * `redrawn`: date of the first package with a new picture under an old name; it replaces the one in
+ * the bucket's own folder.
+ */
+const PICKS: { folder: string; file: RegExp; section: string; kind?: string; until?: number; redrawn?: number }[] = [
+  // Drawn anew in the full package of 0.1.3: materials of the classes and talents, two more items,
+  // Luo Wuyuan's portrait, the round heads of the characters (roundHead in src/lib/hero-screen.ts),
+  // the list cards of two Tidemarks and the head of the scarecrow.
+  {
+    folder: 'commonart_assets_assets/remote/sprite/itemicon',
+    file: /^(?:ie_mid_2200(?:2[5-9]|3[0-3])|ie_talent_[1-3][1-3]|(?:basic|advanced)_(?:attacker|defender|supporter)_badge|ie_home_coin|ie_seed_green)\.png$/,
+    section: 'icons',
+    kind: 'Texture2D', // square, as the icons they replace
+    redrawn: 20261231
+  },
+  { folder: 'sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy', file: /^Role_List2_LuWuyuan_1\.png$/, section: 'roles', redrawn: 20261231 },
+  { folder: 'sprite-subcard_assets_assets/remote/sprite/subcardsprite/list2', file: /^Role_List_(?:KPW-3|RTW-5)Sub1_2\.png$/, section: 'roles', redrawn: 20261231 },
+  { folder: 'sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead', file: /^Round_Role_Head_[\w-]+_1\.png$/, section: 'head', redrawn: 20261231 },
+  { folder: 'spritemonster_assets_assets/remote/sprite/mosterheadicon', file: /^Monster_Square_Head_Scarecrow_AI\.png$/, section: 'head', redrawn: 20261231 },
   // Everything the game keeps an icon for: the items of the tables (Goods.Icon, Box.Icon, ...) and
   // those the texts alone name (ITEM_ICON in items.ts).
   { folder: 'commonart_assets_assets/remote/sprite/itemicon', file: /^[\w-]+\.png$/, section: 'icons' },
@@ -38,7 +57,7 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string; unt
     file: /^Monster_Square_Head_(?:Coviello|lazhuguai|Pumpkin|Fennu|Xqyz|(?:Tideng|Pianzi|Guishen|NovaOfficer|Yanjiuyuan|Wuran)_AI|(?:StoneMan|GoldToad|Lantern|HotPot|HeixinTanfan|Ditoushe|Liexi|Aoman|Landuo)_placeholder)\.png$/,
     section: 'head'
   },
-  { folder: 'sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist', file: /^Skin_List_(?:(?:KPW-3|RTW-5|Ricochet)Sub1|F|Yuri|Farrar)_1\.png$/, section: 'skins' },
+  { folder: 'sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist', file: /^Skin_List_(?:(?:KPW-3|RTW-5|Ricochet)Sub1|F|Yuri|Farrar|LuWuyuan)_1\.png$/, section: 'skins' },
   // Backgrounds of the story chapters (AVG_SCENE_… and CG of story-scripts.ts).
   {
     folder: 'ui-sprite_assets_assets/remote/sprite/avg',
@@ -93,8 +112,8 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string; unt
     file: /^farewell_photo_(?:AXE|Andoni|Coviello|Fang|Heming|Joshua|Liufeng|Oday|Opray|Ricochet|Sacador|Scorpion|Serval|Severin|Yuri)\.png$/,
     section: 'photos'
   },
-  // Story figures of two characters (upcoming.ts). Later packages have a sheet of loose parts under the second name.
-  { folder: 'commonart_assets_assets/remote/spineasset/tachiespine', file: /^Tachie_(?:Cangqi|LuWuyuan)\.png$/, section: 'tachie', kind: 'Texture2D', until: 20261204 },
+  // Story figure of a character without splash art (upcoming.ts). Later packages may have a sheet of loose parts under the name.
+  { folder: 'commonart_assets_assets/remote/spineasset/tachiespine', file: /^Tachie_Cangqi\.png$/, section: 'tachie', kind: 'Texture2D', until: 20261204 },
   // Laimont's Kitchen: what goes into the dishes, done to the right point, and the five stations.
   {
     folder: 'window-lemonkitchenai_assets_all',
@@ -113,12 +132,12 @@ export function packageAge(key: string) {
   return Number(key.match(/\/(?:increment|full)_(\d{8})\//)?.[1] ?? 0);
 }
 
-/** Library section and game name of a package file the site uses, or null. */
+/** Library section and game name of a package file the site uses, and whether it replaces an older picture; or null. */
 export function packagePick(key: string) {
   if (!packageOf(key)) return null;
   const [, folder, kind, file] = key.match(PICTURE) ?? [];
-  const pick = folder && PICKS.find((entry) => entry.folder === folder && (entry.kind ?? 'Sprite') === kind && entry.file.test(file!) && packageAge(key) <= (entry.until ?? Infinity));
-  return pick ? { section: pick.section, name: file!.replace(/(?:_-?\d{15,})?\.png$/, '') } : null;
+  const pick = folder && PICKS.find((entry) => entry.folder === folder && (entry.kind ?? 'Sprite') === kind && entry.file.test(file!) && packageAge(key) <= (entry.until ?? Infinity) && packageAge(key) >= (entry.redrawn ?? 0));
+  return pick ? { section: pick.section, name: file!.replace(/(?:_-?\d{15,})?\.png$/, ''), redrawn: Boolean(pick.redrawn) } : null;
 }
 
 /** Reports of the unpacking tool at the top of the bucket: no assets. */

@@ -230,11 +230,14 @@ export function buildLibrary(snapshot: Snapshot) {
     // Sub-folders stay in the key ("voice/zero/zero_greet_day") only where names would collide.
     sections[prefix]![stemKey(rel.includes('/') ? rel.split('/').pop() : rel)] = entry;
   }
-  // The latest package first: its file of a name stays.
+  // The latest package first: its file of a name stays. A picture drawn anew replaces the bucket's own copy.
   for (const object of [...snapshot.objects].sort((a, b) => packageAge(b.key) - packageAge(a.key))) {
     const pick = packagePick(object.key);
     if (!pick || !['PNG', 'WebP'].includes(object.format!)) continue;
-    sections[pick.section]![stemKey(pick.name)] ??= { path: publicUrl(object.key), bytes: object.size, width: object.width, height: object.height };
+    const section = sections[pick.section]!;
+    const name = stemKey(pick.name);
+    if (pick.redrawn && !packageOf(section[name]?.path.slice(snapshot.publicBaseUrl.length + 1) ?? '')) delete section[name];
+    section[name] ??= { path: publicUrl(object.key), bytes: object.size, width: object.width, height: object.height };
   }
   for (const prefix of LIBRARY_PREFIXES) {
     sections[prefix] = Object.fromEntries(Object.entries(sections[prefix]!).sort(([a], [b]) => a.localeCompare(b)));
