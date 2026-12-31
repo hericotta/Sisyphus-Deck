@@ -47,7 +47,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     return byRarity(a, b);
   });
 
-  const page = paginate(filtered, url.searchParams.get('page'), 24);
+  // The whole crew fits on one page: a second one with two cards only hides them.
+  const page = paginate(filtered, url.searchParams.get('page'), 60);
   // Upcoming entries (named in the textmap, not in this beta) close the unfiltered list.
   const upcoming =
     !q && !rarity && !role && !formation && !damage && page.page >= page.totalPages

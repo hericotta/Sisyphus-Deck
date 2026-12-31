@@ -24,13 +24,13 @@ export const listTests = [
     suite: 'modules',
     tags: ['regression', 'smoke'],
     severity: 'P1',
-    preconditions: 'The characters dataset contains 24 records and the upcoming dataset a few more.',
+    preconditions: 'The characters dataset is loaded.',
     steps: [
       'Open /characters.',
       'Assert H1 and one card for every character of the dataset.',
       'Assert every card links to /characters/<id> and the upcoming characters are listed apart.'
     ],
-    expected: 'The character list renders all 24 records with valid detail links, and the upcoming ones in their own section.',
+    expected: 'The character list renders every record on one page with valid detail links, and the upcoming ones in their own section.',
     async run(ctx) {
       await ctx.goto('/characters');
       const heading = await mainHeading(ctx.page);

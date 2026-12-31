@@ -45,10 +45,10 @@
     {#if worth}<span class="chip chip-jade"><RubyText text={worth} /></span>{/if}
   {/snippet}
 
-  {#if description || !item.inGame || !item.sources.length}
+  {#if description || !item.sources.length}
     <section class="panel space-y-2 p-4 text-sm leading-6 sm:p-5">
       {#if description}<p class="max-w-3xl whitespace-pre-wrap text-foam-300"><RubyText text={description.trim()} /></p>{/if}
-      {#if !item.inGame}<p class="text-foam-500">{t(locale, 'items.unused')}</p>
+      {#if !item.inGame && !item.uses.length}<p class="text-foam-500">{t(locale, 'items.unused')}</p>
       {:else if !item.sources.length}<p class="text-foam-500">{t(locale, 'items.noSource')}</p>{/if}
     </section>
   {/if}

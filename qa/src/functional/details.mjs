@@ -205,7 +205,7 @@ export const detailTests = [
     async run(ctx) {
       const items = loadData('items') ?? [];
       const linked = items.find((item) => item.sources.length && item.uses.length);
-      const unused = items.find((item) => !item.inGame);
+      const unused = items.find((item) => !item.inGame && !item.uses.length);
       assert(linked && unused, 'The dataset lacks an item with sources and uses or an unused name');
 
       await ctx.goto(linked.path);

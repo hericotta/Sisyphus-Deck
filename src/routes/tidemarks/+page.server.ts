@@ -38,7 +38,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     return byRarity(a, b);
   });
 
-  const page = paginate(filtered, url.searchParams.get('page'), 24);
+  const page = paginate(filtered, url.searchParams.get('page'), 60);
   // Upcoming entries (named in the textmap, not in this beta) close the unfiltered list.
   const upcoming =
     !q && !rare && !hero && page.page >= page.totalPages
