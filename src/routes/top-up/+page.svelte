@@ -40,6 +40,7 @@
 
 {#snippet gift(pack: any)}
   <div class="tile">
+    {#if r2Src(pack.artSrc)}<img src={r2Src(pack.artSrc)} alt="" width="1326" height="667" loading="lazy" decoding="async" class="mb-2 h-auto w-full rounded-md" />{/if}
     <h4 class="text-sm font-semibold text-foam-100"><a href={pack.path} class="hover:text-crimson-300"><RubyText text={text(pack.name) ?? `#${pack.id}`} /></a></h4>
     <div class="mt-2"><RewardList rewards={pack.contents} {locale} /></div>
   </div>
@@ -102,7 +103,7 @@
             <p class="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-foam-400">
               {t(locale, 'tu.passTiers')}
               {#each card.tiers as tier (tier.path)}
-                <a href={tier.path} class="chip hover:border-crimson-500/50 hover:text-crimson-300"><RubyText text={text(tier.name) ?? ''} /></a>
+                <a href={tier.path} class="chip hover:border-crimson-500/50 hover:text-crimson-300">{#if r2Src(tier.iconSrc)}<img src={r2Src(tier.iconSrc)} alt="" width="179" height="126" loading="lazy" decoding="async" class="mr-1 h-6 w-auto" />{/if}<RubyText text={text(tier.name) ?? ''} /></a>
               {/each}
             </p>
           {/if}

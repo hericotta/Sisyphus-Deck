@@ -275,13 +275,12 @@ test('the pictures of the events, the workshops and the crew that the bucket has
     textBanners: textBanners.filter((banner) => ![23, 25].includes(banner.id)).map((banner) => banner.artSrc),
     eventsAtPlay: [expedition, lemonKitchen, scratchCards, blockGame, sdeck, miniGames.hunt].map((event) => event.screenSrc),
     springFestival: [miniGames.spring, miniGames.spring.riddles, miniGames.spring.rings, miniGames.spring.lion].map((part) => part.artSrc),
-    topUpEvents: [topUp.monthCard, topUp.firstGift, topUp.cumulative, topUp.rebate].map((event) => event.artSrc),
+    topUpEvents: [topUp.monthCard, topUp.firstGift, topUp.cumulative, topUp.rebate, ...topUp.giftPacks.filter((pack) => [267, 268, 269, 276].includes(pack.id))].map((event) => event.artSrc),
     photos: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.assets.photoSrc),
     talents: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.talentArtSrc),
     // The speed bump came with the export of 2026-12-31, which has no picture for it.
     breakthroughs: expedition.breakthroughs.items.filter((item) => item.id !== 'TollStrip').map((item) => item.iconSrc),
-    // The quarters (7) are the one cabin whose picture the bucket does not have.
-    cabins: cabinLive.cabins.filter((cabin) => cabin.id !== 7).map((cabin) => cabin.artSrc),
+    cabins: cabinLive.cabins.map((cabin) => cabin.artSrc),
     stages: readNormalized('stages.json').map((stage) => stage.chapter.artSrc),
     chapters: readNormalized('stages.json').filter((stage) => stage.chapter.number).map((stage) => stage.chapter.iconSrc)
   })) {

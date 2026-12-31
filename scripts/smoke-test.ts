@@ -182,9 +182,9 @@ try {
   assert.match(tideHtml, /data-splash-toggle/, 'Tidemark page with both modes has no animated/still toggle');
   checks.push('/tidemarks/500601 shows the R2 still by default with an animated/still toggle');
 
-  const stillOnlyHtml = await (await expectStatus(origin, '/tidemarks/300301', 200)).text();
+  const stillOnlyHtml = await (await expectStatus(origin, '/tidemarks/501001', 200)).text();
   assert.doesNotMatch(stillOnlyHtml, /data-splash-toggle/, 'Tidemark page with only a still image shows a dead toggle');
-  checks.push('/tidemarks/300301 has no dead toggle');
+  checks.push('/tidemarks/501001 has no dead toggle');
   for (const html of [characterHtml, tideHtml, stillOnlyHtml]) {
     assert.doesNotMatch(html, /src="\/assets\//, 'page references a repository-local image');
   }

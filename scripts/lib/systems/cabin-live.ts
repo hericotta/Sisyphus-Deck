@@ -17,8 +17,8 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, m
       name: textOrNull(row.NameKey),
       plate: row.En || null,
       deck: textOrNull(deckKey[row.Deck]),
-      // The quarters (ShipDorm) have no file on R2.
-      artSrc: mediaSrc('scenes', row.Bg),
+      // The file the table names for the quarters (ShipDorm) is not on R2: the home screen's picture of them.
+      artSrc: mediaSrc('scenes', row.Bg) ?? (row.ID === 7 ? mediaSrc('scenes', 'board_quarters_video') : null),
       nightSrc: mediaSrc('scenes', row.BgNight),
       description: theaterById.has(row.Theater) ? textOrNull(theaterById.get(row.Theater)!.DescKey) : null
     }));
