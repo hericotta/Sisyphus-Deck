@@ -46,7 +46,7 @@ const vi = {
   "gacha.freePick": "Sau {n} lượt, tự chọn một nhân vật 5★",
   "gacha.firstFixed": "Lần quay đầu tiên luôn có",
   "gacha.tenDiscount": "Ưu đãi quay 10 lượt: {n} lần",
-  "gacha.tenOnly": "Chỉ liên lạc 10 lượt một, mỗi lần tốn",
+  "gacha.firstTen": "Lần liên lạc 10 lượt đầu tiên",
   "gacha.lasts": "Đóng lại sau {n} lượt",
   "characters.role": "Vai trò",
   "characters.formation": "Vị trí đội hình đề xuất",

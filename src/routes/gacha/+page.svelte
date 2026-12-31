@@ -105,8 +105,9 @@
     {#if banner.pity5}<span class="pity-ticket ticket-red"><RubyText text={tf(locale, 'gacha.pity5', { n: banner.pity5 })} /></span>{/if}
     {#if banner.pity4}<span class="pity-ticket pity-ticket-gold"><RubyText text={tf(locale, 'gacha.pity4', { n: banner.pity4 })} /></span>{/if}
     {#if banner.costItem}
-      <span class="chip"><RubyText text={t(locale, banner.tenCost ? 'gacha.tenOnly' : 'gacha.cost')} />: <RubyText text={costText(banner.costItem)} />{#if banner.costCrystal}{' / '}<RubyText text={costText(banner.costCrystal)} />{/if}</span>
+      <span class="chip"><RubyText text={t(locale, 'gacha.cost')} />: <RubyText text={costText(banner.costItem)} />{#if banner.costCrystal}{' / '}<RubyText text={costText(banner.costCrystal)} />{/if}</span>
     {/if}
+    {#if banner.firstTen}<span class="chip"><RubyText text={t(locale, 'gacha.firstTen')} />: <RubyText text={costText(banner.firstTen)} /></span>{/if}
     {#if banner.discountedTens}<span class="chip"><RubyText text={tf(locale, 'gacha.tenDiscount', { n: banner.discountedTens })} /></span>{/if}
     {#if banner.lasts}<span class="chip"><RubyText text={tf(locale, 'gacha.lasts', { n: banner.lasts })} /></span>{/if}
     {#if banner.sharedWith}<span class="chip"><RubyText text={tf(locale, 'gacha.sharedPity', { name: display(banner.sharedWith, locale).text ?? '' })} /></span>{/if}

@@ -806,17 +806,13 @@
   ],
   "MSMMain1013_NovaCouncil": [
    {
-    "Flamethrower_data": 2
+    "MimirockHermit_data": 2,
+    "Runppini_data": 2
    },
    {
-    "MimirockHermit_data": 1,
-    "Flamethrower_data": 2,
-    "Rifer_data": 2
-   },
-   {
-    "NovaOfficer_data": 1,
-    "Flamethrower_data": 3,
-    "Rifer_data": 3
+    "Main112Fang_data": 1,
+    "Main112Ricochet_data": 1,
+    "MimirockHermit_data": 2
    }
   ],
   "MSMMain2002_VicStreet3Day": [

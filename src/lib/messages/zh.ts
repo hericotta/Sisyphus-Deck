@@ -46,7 +46,7 @@ const zh: typeof vi = {
   "gacha.freePick": "累计 {n} 抽后，可自选一名 5★ 角色",
   "gacha.firstFixed": "首次抽取固定获得",
   "gacha.tenDiscount": "十连优惠：{n} 次",
-  "gacha.tenOnly": "仅限十连，每次消耗",
+  "gacha.firstTen": "首次十连",
   "gacha.lasts": "满 {n} 抽后关闭",
   "gacha.pool": "{rare}★列表",
   "characters.role": "职业",
