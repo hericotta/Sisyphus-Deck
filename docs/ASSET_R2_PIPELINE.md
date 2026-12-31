@@ -112,10 +112,10 @@ When a slot has both a PNG and a WebP, the PNG is used.
 
 | File | Contents |
 | --- | --- |
-| `r2-objects.json` | Listing snapshot (3,299 objects, 2026-12-31), and under `packages` how many files each unpacked game package has |
-| `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 735 objects no naming rule covers (`unmapped`) |
+| `r2-objects.json` | Listing snapshot (4,281 objects, 2026-12-31), and under `packages` how many files each unpacked game package has |
+| `splash-registry.json` | schemaVersion 2; 81 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 898 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
-| `media-registry.json` | sections: `icons` 327, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 93, `cg` 19, `skins` 49, `tachie` 18, `photos` 23, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 275, `ui` 287 |
+| `media-registry.json` | sections: `icons` 723, `voice` 672, `bgm` 53, `ambient` 5, `audio` 380, `scenes` 108, `cg` 19, `skins` 52, `tachie` 18, `photos` 23, `head` 241, `roles` 146, `role` 22, `other` 120, `activity` 275, `ui` 305 |
 | `card-focus.json` | face boxes the card crops are framed by: heroes 25, tidemarks 16, story figures 1 |
 
 `scripts/build-data.ts` copies registry URLs into each entity's `assets` (R2 URLs
@@ -129,7 +129,7 @@ in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropp
 `clean_0.1.3/` and `backfill_0.1.2/` (10,766 files, uploaded on 2026-12-23) and `resources_0.1.3/`
 (1,180 files, what the installed app carries itself, first listed on 2026-12-29) are whole game
 versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.ts`
-names the 444 pictures the site takes from them: talent icons, Abyss supports, dungeon and
+names the 1,005 pictures the site takes from the packages: talent icons, Abyss supports, dungeon and
 route pictures, currencies, gifts, the portraits and outfits that were missing, the parts of the
 character screen, the signs of the phone, and the pictures of the event pages (breakthroughs, maps,
 kitchen, scratch cards, figures, emotes, banners). A pick
@@ -151,7 +151,8 @@ say its version). 39 more differ from the older files in their bytes only and we
 no sound the bucket lacks. The site uses one of the 71, the photo of Yuri.
 
 Later that day the owner supplied the full package of version 0.1.3 and asked for all of it to be put on
-the bucket. Only what the bucket did not have was added, under `clean_0.1.3/hot_update/full_20261231/`
+the bucket. Only what the bucket did not have was added (12,529 files, 3.1 GB; the bucket has
+27,334 objects, 6.5 GB, since), under `clean_0.1.3/hot_update/full_20261231/`
 (pictures, sounds, and the game's data objects as JSON) and `spine/` (new skeletons with their atlas and
 sheets); nothing was replaced. Left out:
 
@@ -222,7 +223,7 @@ Other asset scripts:
 
 1. **Unused asset families**: `spine/` and `live2d/` need a viewer (their runtimes have
    their own licences); `textures3d/` and `fx/` have no use on the site.
-2. **`unmapped` 735**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
+2. **`unmapped` 898**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
    `Opray_*.wav` files, which are copies of `voice/`.
 3. **No file in the bucket** (every empty picture slot compared with the package of 2026-12-31): the
    splash art of 5009 (a story figure stands in for it); the art of the Tidemarks 500901, 501001 and
