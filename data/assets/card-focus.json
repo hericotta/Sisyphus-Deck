@@ -1,6 +1,12 @@
 {
   "_comment": "Face box per art, as fractions of the source image: centre (cx of width, cy of height) and box width s (of width). Measured with an anime face detector (lbpcascade_animeface) and checked by eye; entries marked \"manual\" were measured by hand. scripts/assets/card-thumbs.py scales every card so the face box is the same width and sits at the same spot.",
   "heroes": {
+    "5012": {
+      "cx": 0.468,
+      "cy": 0.297,
+      "s": 0.117,
+      "manual": true
+    },
     "AXE": {
       "cx": 0.5056,
       "cy": 0.2184,

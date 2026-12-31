@@ -207,7 +207,8 @@ Other asset scripts:
    `Opray_*.wav` files, which are copies of `voice/`.
 3. **No file in the bucket** (all 14,733 objects compared with every empty picture slot on
    2026-12-29): furniture; the splash art of 5009 (a story figure stands in for it) and 5008 (figure
-   only); any picture of 4007, 4008, 4009 and 5012; the splash art of 3008 (his photo, `head/Yuri.webp` and an
+   only); any picture of 4007, 4008 and 4009; of 5012 everything but the full-body art (`5012_FullArt-T.webp`, cut out from
+   the picture with a black background the owner supplied on 2026-12-31); the splash art of 3008 (his photo, `head/Yuri.webp` and an
    unused Live2D model are there); any art of the Tidemarks 300701, 500701, 500801, 500901,
    501001, 501101 and 501201; the skill icons and Reconstruction cuts of 3008, 4009, 5009 and 5012; the icon of
    the speed bump of the tower defense (`TollStrip`); the icons of 18 recipes

@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-31T01:47:50.904Z",
+  "listedAt": "2026-12-31T13:04:49.928Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -159,6 +159,16 @@
       "width": 128,
       "height": 128,
       "format": "PNG"
+    },
+    {
+      "key": "5012_FullArt-T.webp",
+      "size": 651106,
+      "etag": "f6e02480521d2ec69aebaf82801d8218",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-31T13:04:26.855Z",
+      "width": 1005,
+      "height": 1227,
+      "format": "WebP"
     },
     {
       "key": "50_Severin_Attack_1__Summoned__.png",

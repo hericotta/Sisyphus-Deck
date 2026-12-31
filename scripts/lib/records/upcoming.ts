@@ -4,7 +4,6 @@
  */
 import { splashBase } from '../art.ts';
 import type { Needs } from '../types.ts';
-import { WITHHELD } from '../withheld.ts';
 
 /**
  * Their figure in the story, Tachie_{name}. The sheet of Lu Wuyuan holds a second, hornless copy in
@@ -18,8 +17,9 @@ const FIGURE: Record<number, { name: string; w: number; h: number; share: number
 
 /** The name of a character in the keys of the battle texts (Name…_Attack_1, Des…_Ultimate_3). */
 const BATTLE_NAME: Record<number, string> = { 3008: 'Yuri', 4009: 'F', 5009: 'WuyuanLuo', 5012: 'Farrar' };
-/** The name of a character in the files of the pictures, where one is there. */
-const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan' };
+/** The name of a character in the files of the pictures, where one is there; art uploaded before the
+    character has a table row goes by the ID (r2-index.ts). */
+const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan', 5012: '5012' };
 /**
  * Whose Tidemark it is: the banner texts say it of 500901 and 501101 (Gacha.Gacha5StarHeroDes23,
  * …25), the Echoes 265009–265012 of all four, numbered like the Notes of their characters.
@@ -51,7 +51,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
     const subIds = new Set(subCardRows.map((row) => row.ID));
     const placeholderText = (zh: string) => !zh || /^[？?\s]+$/.test(zh) || /描述$|^待(?:文案|补)$/.test(zh.trim());
     const field = (key: string, released: Set<string>) => {
-      if (!zhMap.has(key) || WITHHELD.has(key)) return null;
+      if (!zhMap.has(key)) return null;
       const zh = String(zhMap.get(key));
       if (placeholderText(zh) || released.has(zh)) return null;
       return gameText(key);

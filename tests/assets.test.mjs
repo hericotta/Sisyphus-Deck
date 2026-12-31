@@ -153,8 +153,8 @@ test('the repository ships no game images except the card crops', () => {
     ...readNormalized('characters.json').map((row) => row.assets.cardSrc),
     ...readNormalized('tidemarks.json').map((row) => row.assets.subCardSrc)
   ].filter(Boolean);
-  // The bucket has no picture at all of the characters 4009 and 5012 and of the four Tidemarks without a table row.
-  assert.equal(cards.length, 24 + 20);
+  // The bucket has no picture at all of the character 4009 and of the four Tidemarks without a table row.
+  assert.equal(cards.length, 25 + 20);
   const heads = Object.keys(readAssetJson('card-focus.json').cast).filter((name) => name !== '_comment');
   const known = new Set([
     ...cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]),

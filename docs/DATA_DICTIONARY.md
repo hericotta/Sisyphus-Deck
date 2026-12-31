@@ -145,8 +145,8 @@ The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:
 - **Cooldowns** — `cooldown` of a skill is `Skill.CD`, except where the skill object of the bundle of
   2026-12-31 is newer or the only source (`COOLDOWN` in `scripts/lib/skill-energy.ts`): Mikololo (5/13 s,
   the table 3/9) and the characters without a table row (4/12 s). For everyone else the two agree.
-- **Withheld texts** — `scripts/lib/withheld.ts` names texts of the text map the site does not show at all,
-  in any language, and why.
+- **Voices without a table row** — of the characters only the text map has, F. (4009) and Yuri (3008) show
+  their lines (`voicesOf` in `scripts/lib/records/upcoming.ts`); those of 5009 and 5012 have not been added.
 - **Packs** — what a pack holds is read from the end of its description (`…即刻领取溯光密钥×1+贝里×200000。`,
   `buildTopUp` in `scripts/lib/systems/economy.ts`).
 - **Tidemarks (20)** — `SubCard` records, separate static/dynamic splash slots, linked

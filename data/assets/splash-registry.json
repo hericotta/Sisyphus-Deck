@@ -1,11 +1,27 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T01:47:50.904Z",
+  "generatedAt": "2026-12-31T13:04:49.928Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "policy": "R2 is the only asset source; paths are public R2 URLs.",
   "assets": [
+    {
+      "base": "5012",
+      "scope": "character",
+      "mode": "static",
+      "entityType": "character",
+      "entityId": 5012,
+      "assetRole": "character-static-splash",
+      "source": "r2",
+      "objectKey": "5012_FullArt-T.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/5012_FullArt-T.webp",
+      "md5": "f6e02480521d2ec69aebaf82801d8218",
+      "bytes": 651106,
+      "width": 1005,
+      "height": 1227,
+      "format": "WebP"
+    },
     {
       "base": "Andoni",
       "scope": "character",
