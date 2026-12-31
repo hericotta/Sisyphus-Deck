@@ -50,6 +50,7 @@
     {#if text(lk.slogan)}<p class="mt-2 font-display text-lg leading-7 text-foam-100"><RubyText text={text(lk.slogan)} /></p>{/if}
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div class="space-y-2 text-sm leading-6 text-foam-300">
+        {#if r2Src(lk.screenSrc)}<img class="event-shot" src={r2Src(lk.screenSrc)} alt="" width="512" height="292" loading="lazy" decoding="async" />{/if}
         {#if text(lk.intro)}<p class="text-foam-200"><RubyText text={text(lk.intro)} /></p>{/if}
         {#each lines(lk.rules) as line, index (index)}<p><RubyText text={line} /></p>{/each}
       </div>

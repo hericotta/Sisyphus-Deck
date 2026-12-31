@@ -102,10 +102,24 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string; unt
     file: /^(?:AXE|Andoni|Cangqi|Fang|Heming|Igna|Joshua|KPW-3|Laimont|Liufeng|LuWuyuan|Mikololo|Oday|Opray|Piece|RTW-5|Ricochet|Rydon|Sacador|Scorpion|Serval|Serverin|Zero|Guiyi|heibanglaoda)\.png$/,
     section: 'activity'
   },
-  // Banner of the kitchen (src/lib/page-art.ts).
-  { folder: 'window-activity_assets_all', file: /^lemon_entry_card\.png$/, section: 'scenes' },
+  // Scenes of the event pages (src/lib/page-art.ts).
+  { folder: 'window-activity_assets_all', file: /^(?:lemon_entry_card|qh_bg_(?:td|goose|pipi)|keyart)\.png$/, section: 'scenes' },
+  // The game's own picture of each event at play, from its help (events.ts, deck-battle.ts, mini-games.ts).
+  { folder: 'window-activity_assets_all', file: /^qh_help_pic_(?:td|goose|lemon|scratch|pipi)\.png$/, section: 'activity' },
+  { folder: 'common_assets_assets/remote/prefabs/ui/window/guide', file: /^qh_help_pic_sdeck\.png$/, section: 'activity' },
+  // The Spring Festival event and three of its games (mini-games.ts); the top-up events (economy.ts).
+  {
+    folder: 'window-activity_assets_all',
+    file: /^(?:Kv_Still|spring_minigame_(?:riddle|ringtoss)|stage|shouchong_bg|re_kv_cumulative|chongzhifanli_img_bg)\.png$/,
+    section: 'activity'
+  },
+  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop', file: /^shop_rec_art_yueka\.png$/, section: 'activity' },
   // Recruitment banners (gacha.ts).
-  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha', file: /^img_(?:cktab_1[12]|ckbannerzx0[12])\.png$/, section: 'activity' },
+  {
+    folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha',
+    file: /^(?:img_(?:cktab_1[12]|ckbannerzx0[12])|gacha_(?:banner_(?:xinshoukachi|changuikachi|up24)|img_luowuyuan1))\.png$/,
+    section: 'activity'
+  },
   // The crew photos that photos/ does not have.
   {
     folder: 'ui-sprite-common_assets_all',

@@ -38,7 +38,8 @@
 </fieldset>
 
 {#if ticket.howTo}
-  <section class="panel mb-4 p-4">
+  <section class="panel mb-4 flow-root p-4">
+    {#if r2Src(data.cards.screenSrc)}<img class="event-shot" src={r2Src(data.cards.screenSrc)} alt="" width="512" height="292" loading="lazy" decoding="async" />{/if}
     <h2 class="section-title mb-2">{t(locale, 'scratch.how')}</h2>
     <!-- The Chinese text is broken into lines to fit the card. -->
     <p class="text-sm leading-6 text-foam-100"><RubyText text={text(ticket.howTo).replaceAll('\n', '')} /></p>

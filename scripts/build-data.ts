@@ -134,7 +134,7 @@ function main() {
 
   const { achievementTypes, tasks, checkIn } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
   const gachaBanners = buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
-  const textBanners = buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull });
+  const textBanners = buildTextBanners({ tableData, zhMap, mediaSrc, tidemarks, characters, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, tidemarkById, textOrNull });
   addTeamBonus({ tableData, textOrNull, characters });
   const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, enemyById, textOrNull });
@@ -146,14 +146,14 @@ function main() {
   const lemonKitchen = buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyById, rewardsOf, textOrNull });
   const blockGame = buildBlockGame({ tableData, mediaSrc, characterById, enemyById, upcoming, rewardsOf, textOrNull });
   const scratchCards = buildScratchCards({ tableData, zhMap, mediaSrc, rewardRef, textOrNull });
-  const miniGames = buildMiniGames({ tableData, zhMap, characterById, enemyById, heroBrief, textOrNull });
+  const miniGames = buildMiniGames({ tableData, zhMap, mediaSrc, characterById, enemyById, heroBrief, textOrNull });
   const resDungeons = buildResourceDungeons({
     tableData, mediaSrc, packContents, dropRef, stages, textOrNull
   });
   const { keyShopRow, resourceTotals } = buildResourceTotals({
     tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons, achievementTypes
   });
-  const topUp = buildTopUp({ tableData, zhMap, items, characters, textOrNull, keyShopRow, gachaBanners });
+  const topUp = buildTopUp({ tableData, zhMap, mediaSrc, items, characters, textOrNull, keyShopRow, gachaBanners });
   const gachaOdds = buildGachaOdds({ tableData, gachaBanners, textBanners });
   const shops = buildShops({ tableData, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
   const playerLevel = buildPlayerLevel({ tableData, stages, textOrNull });

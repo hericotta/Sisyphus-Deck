@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display, quoted } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -45,8 +46,9 @@
 
 <div class="parts space-y-8">
   <section id="mg-hunt" class="anchor-target space-y-4">
-    <div class="panel map-card p-4 sm:p-5">
+    <div class="panel map-card flow-root p-4 sm:p-5">
       <ContourLines />
+      {#if r2Src(hunt.screenSrc)}<img class="event-shot" src={r2Src(hunt.screenSrc)} alt="" width="512" height="292" loading="lazy" decoding="async" />{/if}
       <p class="flex flex-wrap items-center gap-2 leading-none">
         <span class="news-tag"><RubyText text={text(hunt.time)} /></span>
         {#each hunt.tags ?? [] as tag, index (index)}<span class="chip text-2xs"><RubyText text={text(tag)} /></span>{/each}
@@ -140,6 +142,7 @@
 
   <section id="mg-spring" class="anchor-target">
     <h2 class="section-title mb-3"><RubyText text={text(spring.name)} /></h2>
+    {#if r2Src(spring.artSrc)}<img class="event-key" src={r2Src(spring.artSrc)} alt="" width="2560" height="1080" loading="lazy" decoding="async" />{/if}
     <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm leading-6 text-foam-300">
       <span class="news-tag"><RubyText text={text(spring.time)} /></span>
       <p class="min-w-0"><RubyText text={lines(spring.intro).join(' · ')} /></p>
@@ -216,7 +219,8 @@
         {@render rules(lines(spring.night?.wards))}
       </article>
 
-      <article class="panel p-4 sm:p-5">
+      <article class="panel overflow-hidden p-4 sm:p-5">
+        {#if r2Src(spring.rings?.artSrc)}<img class="card-scene" src={r2Src(spring.rings?.artSrc)} alt="" width="1024" height="576" loading="lazy" decoding="async" />{/if}
         <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.rings?.name)} /></h3>
         {@render rules(lines(spring.rings?.rules))}
         {@render chips(t(locale, 'mg.tiers'), spring.rings?.tiers ?? [])}
@@ -225,11 +229,13 @@
       </article>
 
       <div class="grid gap-3">
-        <article class="panel p-4 sm:p-5">
+        <article class="panel overflow-hidden p-4 sm:p-5">
+          {#if r2Src(spring.riddles?.artSrc)}<img class="card-scene" src={r2Src(spring.riddles?.artSrc)} alt="" width="1024" height="576" loading="lazy" decoding="async" />{/if}
           <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.riddles?.name)} /></h3>
           {@render rules(lines(spring.riddles?.rules))}
         </article>
-        <article class="panel p-4 sm:p-5">
+        <article class="panel overflow-hidden p-4 sm:p-5">
+          {#if r2Src(spring.lion?.artSrc)}<img class="card-scene" src={r2Src(spring.lion?.artSrc)} alt="" width="1920" height="1080" loading="lazy" decoding="async" />{/if}
           <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.lion?.name)} /></h3>
           <p class="mt-1 text-xs text-brass-300"><RubyText text={text(spring.lion?.tag)} /></p>
           <p class="mt-1 text-sm leading-6 text-foam-200"><RubyText text={text(spring.lion?.slogan)} /></p>
