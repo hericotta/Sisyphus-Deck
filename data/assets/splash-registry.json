@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T17:25:37.210Z",
+  "generatedAt": "2026-12-31T18:41:13.236Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -1769,6 +1769,466 @@
       "reason": "not a readable PNG/WebP (format: audio)"
     },
     {
+      "objectKey": "spine-gif/Dec22_Falar.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_AXE_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Coviello_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Fang_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Farrar_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Mikololo_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Ricochet_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Sacador_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Scorpion_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Severin_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/FavorCG_Zero_01.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Andoni.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_AndoniSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_AXE.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_AXESub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Cangqi.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Chonglan.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Chorus_fa.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Chorus_fb.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Chorus_fc.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Chorus_fd.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Chorus_m.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Coviello.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_CovielloSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_F.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Fang.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_FangSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Farrar.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_FarrarSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Guard_a.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Guard_b.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Guard_c.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Heming.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_HemingSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Hurricane.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Igna.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_IgnaSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Joshua.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_JoshuaSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Katharsis.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_KPW-3.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_KPW-3Sub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Laimont.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_LaimontSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Liufeng.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_LiufengSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_LuWuyuan.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Mechanic.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Merchant.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Mikololo.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_MikololoShop.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_MikololoSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Mysterious.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Npcatlas.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Npcsailor.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_NPCSeverinYoung.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Oday.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_OdaySub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Opray.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_OpraySub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Pathfinder.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_PathfinderHalf.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Piece.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_PieceSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Placeholder.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Player.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Ricochet.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_RicochetSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_RTW-5.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_RTW-5Sub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Rydon.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_RydonSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Sacador.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_SacadorSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Sailor_a.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Sailor_b.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Sailor_c.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Sailor_d.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Scorpion.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_ScorpionSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Serval.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_ServalSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Severin.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_SeverinSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Trophy.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Tyr.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Ululare_a.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Vendor_fa.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Vendor_fb.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Vendor_ma.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Vendor_mb.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Vesperoth.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_WuyuanLuoSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Yphalos.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Yuri.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_Zero.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachie_ZeroSub1.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCKing.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCLorenzo.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCNoble.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCNoblefemale.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NpcNormalman.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCOld.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCPasserby.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCResercher.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCRogueA.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCRogueB.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCRogueE.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCSailor.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCSoldier.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCTeacher.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCVendor.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCWaiter.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCWorker.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine-gif/Tachine_NPCYoung.gif",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
       "objectKey": "spine/Andoni/Andoni.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -1985,6 +2445,26 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Dec22_Falar/Dec22_Falar_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Dec22_Falar/Dec22_Falar_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Dec22_Falar/Dec22_Falar.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Dec22_Falar/Dec22_Falar.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Dec22_Falar/Dec22_Falar.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/denglongguai/denglongguai.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2069,6 +2549,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/FavorCG_Coviello_01/FavorCG_Coviello_01.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/FavorCG_Coviello_01/FavorCG_Coviello_01.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/FavorCG_Coviello_01/FavorCG_Coviello_01.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/FavorCG_Fang_01/FavorCG_Fang_01.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -2099,6 +2591,14 @@
     {
       "objectKey": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.json",
       "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.png",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.webp",
+      "reason": "no naming rule"
     },
     {
       "objectKey": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.atlas",
@@ -3033,6 +3533,18 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachie_CovielloSub1/Tachie_CovielloSub1.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_CovielloSub1/Tachie_CovielloSub1.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_CovielloSub1/Tachie_CovielloSub1.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachie_F/Tachie_F_AIExt.webp",
       "reason": "no naming rule"
     },
@@ -3086,6 +3598,18 @@
     },
     {
       "objectKey": "spine/Tachie_Farrar/Tachie_Farrar.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_FarrarSub1/Tachie_FarrarSub1.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_FarrarSub1/Tachie_FarrarSub1.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_FarrarSub1/Tachie_FarrarSub1.webp",
       "reason": "no naming rule"
     },
     {
@@ -3345,6 +3869,30 @@
       "reason": "no naming rule"
     },
     {
+      "objectKey": "spine/Tachie_MikololoShop/Tachie_Mikololo_legmap.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoShop/Tachie_Mikololo_Shoe.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoShop/Tachie_Mikololo_SkeletonData_runtint.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoShop/Tachie_Mikololo_SkeletonData_skinfix_soft.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoShop/Tachie_Mikololo_SkeletonData_skinfix.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoShop/Tachie_Mikololo_SkeletonData_thintint.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "spine/Tachie_MikololoShop/Tachie_MikololoShop.atlas",
       "reason": "not a readable PNG/WebP (format: data)"
     },
@@ -3354,6 +3902,26 @@
     },
     {
       "objectKey": "spine/Tachie_MikololoShop/Tachie_MikololoShop.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoSub1/Tachie_MikololoSub1_CleanShorts.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoSub1/Tachie_MikololoSub1_Cloth.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoSub1/Tachie_MikololoSub1.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoSub1/Tachie_MikololoSub1.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_MikololoSub1/Tachie_MikololoSub1.webp",
       "reason": "no naming rule"
     },
     {
@@ -3846,6 +4414,22 @@
     },
     {
       "objectKey": "spine/Tachie_Vesperoth/Tachie_Vesperoth.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_WuyuanLuoSub1/Tachie_WuyuanLuoSub1_Ext.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "spine/Tachie_WuyuanLuoSub1/Tachie_WuyuanLuoSub1.atlas",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_WuyuanLuoSub1/Tachie_WuyuanLuoSub1.json",
+      "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "spine/Tachie_WuyuanLuoSub1/Tachie_WuyuanLuoSub1.webp",
       "reason": "no naming rule"
     },
     {
