@@ -175,11 +175,11 @@ export const devlog: Update[] = [
         zh: '深渊秘境已换上新规则，并列出全部12层。限时路线更名为“深渊极危”。'
       },
       {
-        vi: 'Farrar, Yuri, Luo Wuyuan và F. có lời thoại riêng. Trang Hướng dẫn giải thích 39 hiệu ứng trạng thái, Đời sống trên tàu có thêm nội thất mới, Thẻ Bài Boong Tàu có Chế độ băng chuyền.',
-        en: 'Farrar, Yuri, Luo Wuyuan and F. have voice lines of their own. The Guide explains 39 status effects, Life Aboard lists new furniture, and Deck Defense has its Conveyor Mode.',
-        ja: 'ファラー、ユーリ、洛无愿、F.のボイスのセリフを読めます。ガイドでは39種類の状態効果を説明し、船上生活には新しい家具を、甲板防衛戦にはコンベアモードを追加しました。',
-        ru: 'У Фаррара, Юрия, Ло Уюаня и F. появились собственные реплики. В руководстве описаны 39 эффектов состояния, на странице «Жизнь на борту» — новая мебель, а в «Обороне палубы» — режим конвейера.',
-        zh: '法拉尔、尤里、洛无愿与F.有了各自的语音台词。指南页说明了39种状态效果，船上生活新增家具，甲板保卫战新增传送带模式。'
+        vi: 'Yuri và F. có lời thoại riêng. Trang Hướng dẫn giải thích 39 hiệu ứng trạng thái, Đời sống trên tàu có thêm nội thất mới, Thẻ Bài Boong Tàu có Chế độ băng chuyền.',
+        en: 'Yuri and F. have voice lines of their own. The Guide explains 39 status effects, Life Aboard lists new furniture, and Deck Defense has its Conveyor Mode.',
+        ja: 'ユーリとF.のボイスのセリフを読めます。ガイドでは39種類の状態効果を説明し、船上生活には新しい家具を、甲板防衛戦にはコンベアモードを追加しました。',
+        ru: 'У Юрия и F. появились собственные реплики. В руководстве описаны 39 эффектов состояния, на странице «Жизнь на борту» — новая мебель, а в «Обороне палубы» — режим конвейера.',
+        zh: '尤里与F.有了各自的语音台词。指南页说明了39种状态效果，船上生活新增家具，甲板保卫战新增传送带模式。'
       }
     ],
     link: { href: '/mini-games', label: { vi: 'Xem Sự Kiện Tân Xuân', en: 'Open the Spring Festival Event', ja: '新春イベントを見る', ru: 'Открыть Праздник весны', zh: '查看新春活动' } }

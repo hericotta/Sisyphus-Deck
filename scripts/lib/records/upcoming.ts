@@ -80,15 +80,16 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         return text ? [{ id: Number(`${id}${node}`), slot: node % 100, ...text }] : [];
       });
     // Lines and records are numbered as for a released character: HeroStory.{id}_{level}, read at that
-    // level of affinity, and VoiceName / VoiceDes.{id}{01…}. The clips are not there yet.
+    // level of affinity, and VoiceName / VoiceDes.{id}{01…}. The clips are not there yet. The lines of
+    // F. and Yuri are shown; those of Luo Wuyuan (5009) and Farrar (5012) have not been added.
     const chaptersOf = (id: number) =>
       [2, 3, 4, 5, 6].flatMap((level) => {
         const text = texts(`HeroStoryTitle.${level}`, `HeroStory.${id}_${level}`);
         return text ? [{ level, title: text.name, text: text.description }] : [];
       });
     const voicesOf = (id: number) =>
-      Array.from({ length: 99 }, (_, at) => id * 100 + at + 1).flatMap((line) => {
-        const text = WITHHELD.has(`VoiceDes.${line}`) ? null : texts(`VoiceName.${line}`, `VoiceDes.${line}`);
+      Array.from({ length: [4009, 3008].includes(id) ? 99 : 0 }, (_, at) => id * 100 + at + 1).flatMap((line) => {
+        const text = texts(`VoiceName.${line}`, `VoiceDes.${line}`);
         return text ? [{ ID: line, HeroID: id, VoiceName: `VoiceName.${line}`, VoiceDes: `VoiceDes.${line}`, ...text, audioSrc: null }] : [];
       });
     const figureOf = (id: number) => {
