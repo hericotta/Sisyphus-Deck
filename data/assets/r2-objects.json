@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-31T17:02:12.159Z",
+  "listedAt": "2026-12-31T17:25:37.210Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -11,7 +11,7 @@
     "clean_0.1.3": {
       "files": 17993,
       "bytes": 4354416623,
-      "used": 825
+      "used": 882
     },
     "resources_0.1.3": {
       "files": 1180,
@@ -199,6 +199,26 @@
       "width": 128,
       "height": 128,
       "format": "PNG"
+    },
+    {
+      "key": "5009_FullArt-T.webp",
+      "size": 386410,
+      "etag": "8de89d7e3ce01e00304df89276e28237",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-31T17:14:37.928Z",
+      "width": 2020,
+      "height": 1904,
+      "format": "WebP"
+    },
+    {
+      "key": "5009_idle.webp",
+      "size": 11253382,
+      "etag": "607000f3246e3453c18407f937b7c7b5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-31T17:14:37.959Z",
+      "width": 956,
+      "height": 902,
+      "format": "Animated WebP"
     },
     {
       "key": "5012_FullArt-T.webp",
@@ -13331,6 +13351,266 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/advanced_attacker_badge.png",
+      "size": 21104,
+      "etag": "a2a6d42380a7e6bb573b7104e89da10c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:09:06.226Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/advanced_defender_badge.png",
+      "size": 67091,
+      "etag": "7635f67e18a9f6947d971c1eb4679291",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:09:06.374Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/advanced_supporter_badge.png",
+      "size": 66523,
+      "etag": "7b148593f84530e998c12940556b8609",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:09:07.791Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/basic_attacker_badge.png",
+      "size": 21135,
+      "etag": "1e4aa961746d6fb06e437e7bff35ddd2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:09:12.091Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/basic_defender_badge.png",
+      "size": 21009,
+      "etag": "c30214150f01a3f9edf2a254259c36be",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:09:12.191Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/basic_supporter_badge.png",
+      "size": 21000,
+      "etag": "7219c5f830930dfe103036f42b7df1c7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:09:14.000Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_home_coin.png",
+      "size": 83780,
+      "etag": "1f644dba1db4ad9ecf952a40bf976f78",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:19.398Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220025.png",
+      "size": 71253,
+      "etag": "490cb06f0930394445826bfd6b5fbe16",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:19.650Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220026.png",
+      "size": 76368,
+      "etag": "87cfde331ee8c673120ecbd96d88b825",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:20.280Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220027.png",
+      "size": 83152,
+      "etag": "63cd8897b33e86ed13d089bfb6f3a613",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:20.267Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220028.png",
+      "size": 72048,
+      "etag": "d2ea13964501f445ebde95a6a9eb71ad",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:20.470Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220029.png",
+      "size": 46515,
+      "etag": "e18dc376391bd03bbd6a41387177493d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:20.582Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220030.png",
+      "size": 79942,
+      "etag": "f12542249bef12b84d8f942d95cae65f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:21.350Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220031.png",
+      "size": 70992,
+      "etag": "91232c34d25524ced9eae20c13069569",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:21.202Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220032.png",
+      "size": 43624,
+      "etag": "e0f9c2b12c0bc468c9a7a22c63dac982",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:21.574Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_mid_220033.png",
+      "size": 57817,
+      "etag": "0b713cce2e4205c89265081540d2009a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:21.930Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_seed_green.png",
+      "size": 67261,
+      "etag": "95b488f1f38f75d3e11d3af55dffbb18",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:23.410Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_11.png",
+      "size": 61632,
+      "etag": "35025d6d675e22c358d31e24436fd606",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:24.444Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_12.png",
+      "size": 81193,
+      "etag": "2f2e3747920dfff2a0d71a0ce79eb2d8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:24.669Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_13.png",
+      "size": 80761,
+      "etag": "a2d0b0798466b192e75fd6145713459e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:24.778Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_21.png",
+      "size": 62891,
+      "etag": "c903510d0c223c23649c5b83fed0e1ba",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:25.102Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_22.png",
+      "size": 82072,
+      "etag": "c90bc330e564148763293e2036c2f67a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:25.311Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_23.png",
+      "size": 81552,
+      "etag": "3ba8b7624d520251a4203e06f4206e9e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:25.781Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_31.png",
+      "size": 61398,
+      "etag": "349c816e914988a4c0218877118eebd7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:26.220Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_32.png",
+      "size": 80701,
+      "etag": "341b6d131de8ffb646e693a200cd81a7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:26.246Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Texture2D/ie_talent_33.png",
+      "size": 80374,
+      "etag": "cf51fc5ac9955ff455498e7c29671c36",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:10:26.873Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/skill/skillicon/Sprite/AndoniSub1.png",
       "size": 63382,
       "etag": "93731a3fe13f27ed4480ca8dcff9fab9",
@@ -13671,6 +13951,276 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_AXE_1.png",
+      "size": 35974,
+      "etag": "cdd2a515e000bf182da78f261c70d592",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:40.026Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Andoni_1.png",
+      "size": 31899,
+      "etag": "a9615aec2bb820e3daf222b70a614795",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:40.367Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Cangqi_1.png",
+      "size": 34348,
+      "etag": "1c65008c54287fbd841869a61eb60c91",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:39.965Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Coviello_1.png",
+      "size": 35082,
+      "etag": "0bbdd41cb8d4a753572bac2dcc0b2bee",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:41.214Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_F_1.png",
+      "size": 34957,
+      "etag": "003b642620b6c103b3f929fb7fe5efaf",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:40.760Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Fang_1.png",
+      "size": 29865,
+      "etag": "e15bcddadf2dbe18af557ae433ecdfef",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:40.802Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Farrar_1.png",
+      "size": 32391,
+      "etag": "4b504e017b5ca28becf2fbfb70ddb99c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:41.220Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Heming_1.png",
+      "size": 33072,
+      "etag": "0fa62900b7c3f8c467ae496d635c4f6c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:41.416Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Igna_1.png",
+      "size": 33114,
+      "etag": "025c828afecdeaa9d4be9d8b3ffc9d22",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:41.492Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Joshua_1.png",
+      "size": 33282,
+      "etag": "f136d08c791403d1fe65a45b8e4ee01a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:41.930Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_KPW-3_1.png",
+      "size": 28699,
+      "etag": "254a2ba24eef0608b35ca071dffd48b1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:41.953Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Laimont_1.png",
+      "size": 32663,
+      "etag": "faf704347d9219d352a53280440d41c6",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:42.345Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Liufeng_1.png",
+      "size": 34501,
+      "etag": "b8ed7b3e60987b3f1e99cd6609a25581",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:42.635Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_LuWuyuan_1.png",
+      "size": 33508,
+      "etag": "95f8c42946fda9b7c3430c65577b942c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:42.835Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Mikololo_1.png",
+      "size": 34580,
+      "etag": "bf595a8a9d67c408938bfd30985e795c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:43.157Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Oday_1.png",
+      "size": 35082,
+      "etag": "a844e2e0963124297b3960d17a535c0b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:43.903Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Opray_1.png",
+      "size": 33625,
+      "etag": "d449d94fe16930f47332b960ae423d07",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:43.673Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Piece_1.png",
+      "size": 32179,
+      "etag": "366ec5db9e6400a4d33d12d978e0cfb2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:43.916Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_RTW-5_1.png",
+      "size": 28211,
+      "etag": "3509a7a1ab80cecaf6a5c18aae4210d8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:44.042Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Ricochet_1.png",
+      "size": 33942,
+      "etag": "82ebc76a0c28c0a01508fde4829b7e22",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:44.548Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Rydon_1.png",
+      "size": 32162,
+      "etag": "46f7467d0cd2a1d9b52fd1e0c2c75667",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:44.621Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Sacador_1.png",
+      "size": 38134,
+      "etag": "129a5ae112e177d9d1faa0a5b80cda54",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:44.930Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Scorpion_1.png",
+      "size": 32073,
+      "etag": "d4c415b648028cbe6c9d364ae7cc5966",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:45.142Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Serval_1.png",
+      "size": 32944,
+      "etag": "35179f87c0866aa13cf17debaaab0821",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:45.464Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Severin_1.png",
+      "size": 32512,
+      "etag": "19420afa30ce95d34ac758525c64e786",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:45.727Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Yuri_1.png",
+      "size": 31267,
+      "etag": "9bff73865c6614bfbc57423eb70a9905",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:45.864Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite/Round_Role_Head_Zero_1.png",
+      "size": 33321,
+      "etag": "1dbdd58ab1e1542fa869366bd39b3f61",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:25:46.051Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_F_1.png",
       "size": 173245,
       "etag": "373bf708a83978fd1cc7ccab4cd43a00",
@@ -13696,6 +14246,16 @@
       "etag": "5f129575d006a3c02c8f86692c3bf339",
       "contentType": "image/png",
       "lastModified": "2026-12-31T16:21:28.097Z",
+      "width": 243,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_LuWuyuan_1.png",
+      "size": 174910,
+      "etag": "62c064fa3c18791c4268138c38bc8490",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:26:24.387Z",
       "width": 243,
       "height": 512,
       "format": "PNG"
@@ -13751,6 +14311,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_LuWuyuan_1.png",
+      "size": 28448,
+      "etag": "1906a20845b1ef8231c58cf47abf78c9",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:27:13.971Z",
+      "width": 126,
+      "height": 126,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_Yuri_1_-1568596914912417362.png",
       "size": 101411,
       "etag": "fee03cfebeb93d8044e8eed59d009916",
@@ -13758,6 +14328,26 @@
       "lastModified": "2026-12-31T16:21:29.387Z",
       "width": 256,
       "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/list2/Sprite/Role_List_KPW-3Sub1_2.png",
+      "size": 171233,
+      "etag": "88817f1516ff82a5ee54c1d1e911e31b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:27:26.609Z",
+      "width": 393,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/list2/Sprite/Role_List_RTW-5Sub1_2.png",
+      "size": 146805,
+      "etag": "0a396666d14ee8045892c6156fa29922",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:27:28.333Z",
+      "width": 393,
+      "height": 512,
       "format": "PNG"
     },
     {
@@ -13886,6 +14476,16 @@
       "etag": "a29b657c9f01ecccf88ef9152fd0b9d1",
       "contentType": "image/png",
       "lastModified": "2026-12-31T16:21:32.742Z",
+      "width": 140,
+      "height": 140,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/spritemonster_assets_assets/remote/sprite/mosterheadicon/Sprite/Monster_Square_Head_Scarecrow_AI.png",
+      "size": 22208,
+      "etag": "f393ec807db0b5441e9dd432b3ce0f80",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:27:38.877Z",
       "width": 140,
       "height": 140,
       "format": "PNG"
@@ -14398,16 +14998,6 @@
       "lastModified": "2026-12-23T17:01:54.347Z",
       "width": 2048,
       "height": 2048,
-      "format": "PNG"
-    },
-    {
-      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_LuWuyuan.png",
-      "size": 686886,
-      "etag": "9234664d8a2d64ccf9da72eaf80d4d49",
-      "contentType": "image/png",
-      "lastModified": "2026-12-23T17:05:23.558Z",
-      "width": 2048,
-      "height": 1024,
       "format": "PNG"
     },
     {

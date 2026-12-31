@@ -190,6 +190,13 @@ export const devlog: Update[] = [
         zh: '新增F.与尤里的全身立绘。F.、尤里与法拉尔的立绘可切换为动态版本，三人的技能也都有了图标。'
       },
       {
+        vi: 'Luo Wuyuan có tranh toàn thân mới kèm bản động. Ảnh đại diện của các nhân vật và biểu tượng của 26 vật phẩm cũng được thay theo bản game mới.',
+        en: 'Luo Wuyuan has new full-body art with an animation. The round portraits of the characters and the icons of 26 items now match the new game version too.',
+        ja: '洛无愿の全身イラストが新しくなり、動く版も加わりました。キャラクターの丸いアイコンとアイテム26種のアイコンも最新版のものに変わりました。',
+        ru: 'У Ло Уюаня новый рисунок в полный рост и его анимация. Круглые портреты персонажей и значки 26 предметов тоже обновлены по новой версии игры.',
+        zh: '洛无愿换上了全新的全身立绘，并有动态版本。角色的圆形头像与26种道具的图标也已更新为最新版本。'
+      },
+      {
         vi: 'Nghe được 69 câu thoại trước đây chỉ có chữ: toàn bộ lời thoại của F., Yuri, Severin và thêm 11 câu của Mikololo.',
         en: '69 voice lines that were text only can be heard now: every line of F., Yuri and Severin, and 11 more of Mikololo.',
         ja: 'これまで文字だけだった69のボイスを再生できます。F.、ユーリ、セヴェリンは全セリフ、ミコロロは11のセリフが加わりました。',

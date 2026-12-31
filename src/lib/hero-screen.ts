@@ -7,6 +7,7 @@ import { R2_PUBLIC_BASE } from './assets';
 
 const LIST = 'backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite';
 const LATER_LIST = 'clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite-herolist_assets_all/Sprite';
+const HEADS = 'clean_0.1.3/hot_update/full_20261231/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroroundhead/Sprite';
 const TREE = 'clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite';
 const FIGHT = 'clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/stagebattle/Sprite';
 const at = (folder: string, name: string) => `${R2_PUBLIC_BASE}/${folder}/${name}.png`;
@@ -16,9 +17,8 @@ const at = (folder: string, name: string) => `${R2_PUBLIC_BASE}/${folder}/${name
 const PLATE = ['lv', 'lan', 'zi', 'huang', 'hong'];
 /** Round plate in the colour of a rarity (1 to 5). */
 export const rosterPlate = (rarity: number) => at(LIST, `xihen_btn_touxiangdi_${PLATE[Math.min(5, Math.max(1, rarity)) - 1]}`);
-/** The round head goes with the square portrait of the lists; who has only another small picture shows that one. */
-export const roundHead = ({ base, avatarSrc }: { base: string | null; avatarSrc: string | null }) =>
-  avatarSrc?.includes('/roles/') ? `${R2_PUBLIC_BASE}/head/Round_Role_Head_${base}_1.webp` : avatarSrc;
+/** Round head of a character, by the name of the pictures. */
+export const roundHead = ({ base }: { base: string | null }) => (base ? at(HEADS, `Round_Role_Head_${base}_1`) : null);
 
 /* ---- Talent tree ---- */
 

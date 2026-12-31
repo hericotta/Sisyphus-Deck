@@ -112,11 +112,11 @@ When a slot has both a PNG and a WebP, the PNG is used.
 
 | File | Contents |
 | --- | --- |
-| `r2-objects.json` | Listing snapshot (4,281 objects, 2026-12-31), and under `packages` how many files each unpacked game package has |
-| `splash-registry.json` | schemaVersion 2; 81 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 898 objects no naming rule covers (`unmapped`) |
+| `r2-objects.json` | Listing snapshot (4,340 objects, 2026-12-31), and under `packages` how many files each unpacked game package has |
+| `splash-registry.json` | schemaVersion 2; 83 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 898 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
-| `media-registry.json` | sections: `icons` 723, `voice` 672, `bgm` 53, `ambient` 5, `audio` 380, `scenes` 108, `cg` 19, `skins` 52, `tachie` 18, `photos` 23, `head` 241, `roles` 146, `role` 22, `other` 120, `activity` 275, `ui` 305 |
-| `card-focus.json` | face boxes the card crops are framed by: heroes 25, tidemarks 16, story figures 1 |
+| `media-registry.json` | sections: `icons` 723, `voice` 672, `bgm` 53, `ambient` 5, `audio` 380, `scenes` 108, `cg` 19, `skins` 53, `tachie` 17, `photos` 23, `head` 244, `roles` 146, `role` 22, `other` 120, `activity` 275, `ui` 305 |
+| `card-focus.json` | face boxes the card crops are framed by: heroes 26, tidemarks 16, story figures 0 |
 
 `scripts/build-data.ts` copies registry URLs into each entity's `assets` (R2 URLs
 only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` exists,
@@ -129,12 +129,12 @@ in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropp
 `clean_0.1.3/` and `backfill_0.1.2/` (10,766 files, uploaded on 2026-12-23) and `resources_0.1.3/`
 (1,180 files, what the installed app carries itself, first listed on 2026-12-29) are whole game
 versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.ts`
-names the 1,005 pictures the site takes from the packages: talent icons, Abyss supports, dungeon and
+names the 1,062 pictures the site takes from the packages: talent icons, Abyss supports, dungeon and
 route pictures, currencies, gifts, the portraits and outfits that were missing, the parts of the
 character screen, the signs of the phone, and the pictures of the event pages (breakthroughs, maps,
 kitchen, scratch cards, figures, emotes, banners). A pick
 is a cut-out picture (`Sprite/`) unless its `kind` says `Texture2D`. Picks only fill names the
-bucket's own folders do not have. The rest is counted, not listed.
+bucket's own folders do not have, unless the pick is `redrawn`. The rest is counted, not listed.
 
 To find pictures a page still lacks, compare the text columns of the game tables with the file
 names of the bucket: a column such as `ShipCabin.Bg` or `ResDungeon.Background` names its file.
@@ -145,6 +145,11 @@ Where several packages hold a file of one name, the site takes the one of the la
 (`packageAge`, from the date in `increment_YYYYMMDD` or `full_YYYYMMDD`). A pick with `until` stops at
 the package of that day: later ones have something else under the name.
 
+**A new package can hold a new picture under an old name.** The site then keeps showing the copy in the
+bucket's own folder (`icons/`, `roles/`, `head/`, ...) until a pick with `redrawn` (the date of the package)
+replaces it. After an upload, compare the pictures in use with the files of the same name in the new package
+and look at the pairs that differ: most are only cut or compressed in another way.
+
 On 2026-12-31 the owner had the 71 pictures of the game package of that day added which the bucket did not
 have (`clean_0.1.3/hot_update/increment_20261231/`, the folder is named after the day, the package does not
 say its version). 39 more differ from the older files in their bytes only and were left out. The package has
@@ -152,7 +157,7 @@ no sound the bucket lacks. The site uses one of the 71, the photo of Yuri.
 
 Later that day the owner supplied the full package of version 0.1.3 and asked for all of it to be put on
 the bucket. Only what the bucket did not have was added (12,529 files, 3.1 GB; the bucket has
-27,334 objects, 6.5 GB, since), under `clean_0.1.3/hot_update/full_20261231/`
+27,336 objects, 6.5 GB, since), under `clean_0.1.3/hot_update/full_20261231/`
 (pictures, sounds, and the game's data objects as JSON) and `spine/` (new skeletons with their atlas and
 sheets); nothing was replaced. Left out:
 
@@ -163,11 +168,15 @@ sheets); nothing was replaced. Left out:
 - objects the unpacking tool could not read (24).
 
 The package has no server tables, so `data/source/game-tables` is unchanged. The full-body art and the
-animation of F. (`4009_*.webp`) and Yuri (`3008_*.webp`) and the animation of Farrar (`5012_idle.webp`)
-are drawn from their skeletons (`Tachie_F`, `Tachie_Yuri`, `Tachie_Farrar`, animation `idle`).
+animation of F. (`4009_*.webp`), Yuri (`3008_*.webp`) and Luo Wuyuan (`5009_*.webp`) and the animation of
+Farrar (`5012_idle.webp`) are drawn from their skeletons (`Tachie_F`, `Tachie_Yuri`, `Tachie_LuWuyuan`,
+`Tachie_Farrar`, animation `idle`).
 
-Most other pictures there are already on the site in a lighter format (the 2560x1080 scenes
-are 3 MB as PNG and 100 KB as WebP), so nothing in use was replaced.
+The game drew some pictures anew under their old names, and the site takes the new ones (`redrawn` in
+`r2-packages.ts`): Luo Wuyuan's art and portrait, the round heads of the characters, 26 items (materials of
+the classes and talents, Anchor Point, a seed), the list cards of the Tidemarks of KPW-3 and RTW-5, and the
+head of the scarecrow. The other pictures in use are the same as in the package, most of them in a lighter
+format (the 2560x1080 scenes are 3 MB as PNG and 100 KB as WebP), and stay.
 
 ## Refreshing after an upload (by the owner)
 
@@ -226,7 +235,7 @@ Other asset scripts:
 2. **`unmapped` 898**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
    `Opray_*.wav` files, which are copies of `voice/`.
 3. **No file in the bucket** (every empty picture slot compared with the package of 2026-12-31): the
-   splash art of 5009 (a story figure stands in for it); the art of the Tidemarks 500901, 501001 and
+   art of the Tidemarks 500901, 501001 and
    501101, and of 501201 everything but the portrait (left out on purpose, see above); the
    Reconstruction cuts of 5012 (`synergy_5012_*`); the icon of the speed bump of the tower defense
    (`TollStrip`); the icons of 90 items, most of them blueprints and enhancement

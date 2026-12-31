@@ -5,7 +5,7 @@ Sources are public R2 files: the still splash art, else the first frame of the
 animated idle, else the character photo (data/assets/splash-registry.json), else
 the story figure (Tachie_{name}.png; card-focus.json, "figures"). A
 Tidemark without splash art uses the game's own list card
-(roles/Role_List_{Base}Sub1_2, data/assets/media-registry.json).
+(Role_List_{Base}Sub1_2, "roles" in data/assets/media-registry.json).
 
 Cards are framed on the face so every head has the same size and position:
 data/assets/card-focus.json holds one face box per art (centre cx, cy and width
@@ -73,7 +73,7 @@ def art_urls():
         if ('', ART_BY_ID.get(base)) not in out:
             out.setdefault(('', base), [entry['path']])
     for entry in sections['roles'].values():
-        match = re.search(r'/Role_List_([^/]+)Sub1_2\.webp$', entry['path'])
+        match = re.search(r'/Role_List_([^/]+)Sub1_2\.\w+$', entry['path'])
         if match:
             out.setdefault(('tm', match[1]), [entry['path']])
     return out
@@ -140,7 +140,7 @@ def face_card(im, focus):
 def build(job):
     (subdir, base), urls, focus = job
     url, im = load(urls) if urls else (f'/Tachie_{base}.png', story_figure(base, focus))
-    card = list_card(im) if '/roles/' in url else face_card(im, focus)
+    card = list_card(im) if '/Role_List_' in url else face_card(im, focus)
     sizes = []
     for size, folder in ((None, CARDS), (SMALL, os.path.join(CARDS, 'sm'))):
         path = os.path.join(folder, subdir, f'{base}.webp')

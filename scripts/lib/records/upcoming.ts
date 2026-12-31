@@ -7,13 +7,12 @@ import type { Needs } from '../types.ts';
 import { clipOf } from '../voices.ts';
 
 /**
- * Their figure in the story, Tachie_{name}. The sheet of Lu Wuyuan holds a second, hornless copy in
- * its right part and was squeezed to a power of two: w and h are the figure's true size and
- * `share` the part of the sheet's width it takes (from the .atlas beside it on R2).
+ * The figure in the story, Tachie_{name}, of who has no splash art. A sheet can be squeezed to a power
+ * of two and hold a second copy: w and h are the figure's true size and `share` the part of the
+ * sheet's width it takes (from the .atlas beside it on R2).
  */
 const FIGURE: Record<number, { name: string; w: number; h: number; share: number }> = {
-  5008: { name: 'Tachie_Cangqi', w: 1986, h: 2017, share: 1 },
-  5009: { name: 'Tachie_LuWuyuan', w: 9847, h: 6858, share: 9849 / 11392 }
+  5008: { name: 'Tachie_Cangqi', w: 1986, h: 2017, share: 1 }
 };
 
 /** The name of a character in the keys of the battle texts (Name…_Attack_1, Des…_Ultimate_3). */
