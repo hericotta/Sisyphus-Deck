@@ -38,20 +38,20 @@ export const announcements: Update[] = [
     },
     text: [
       {
-        vi: 'Sisyphus xin gửi lời cảm ơn chân thành tới leaker Shacui vì những tư liệu về ZeroERA đã chia sẻ.',
-        en: 'Sisyphus sincerely thanks the leaker Shacui for the ZeroERA material they have shared.',
-        ja: 'ZeroERAの資料を共有してくださったリーカーのShacuiさんに、心より感謝いたします。',
-        ru: 'Sisyphus искренне благодарит инсайдера Shacui за материалы о ZeroERA.',
-        zh: 'Sisyphus 衷心感谢爆料者 Shacui 分享《赤潮：零纪元》的相关资料。'
+        vi: 'Sisyphus xin gửi lời cảm ơn chân thành tới Shacui vì những tư liệu về ZeroERA đã chia sẻ.',
+        en: 'Sisyphus sincerely thanks Shacui for the ZeroERA material they have shared.',
+        ja: 'ZeroERAの資料を共有してくださったShacuiさんに、心より感謝いたします。',
+        ru: 'Sisyphus искренне благодарит Shacui за материалы о ZeroERA.',
+        zh: 'Sisyphus 衷心感谢 Shacui 分享《赤潮：零纪元》的相关资料。'
       }
     ],
     points: [
       {
-        vi: 'Credit tư liệu: leaker Shacui.',
-        en: 'Material credit: Shacui (leaker).',
-        ja: '資料のクレジット：Shacuiさん（リーカー）',
-        ru: 'Источник материалов: Shacui (инсайдер).',
-        zh: '资料来源：爆料者 Shacui'
+        vi: 'Credit tư liệu: Shacui.',
+        en: 'Material credit: Shacui.',
+        ja: '資料のクレジット：Shacuiさん',
+        ru: 'Источник материалов: Shacui.',
+        zh: '资料来源：Shacui'
       }
     ]
   },
