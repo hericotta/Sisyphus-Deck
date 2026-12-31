@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, numberFormat } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
@@ -92,6 +93,7 @@
       {#each cards as card, index (card.label)}
         <div class="panel map-card p-4 sm:p-5">
           <ContourLines />
+          {#if r2Src(card.artSrc)}<img class="card-scene" src={r2Src(card.artSrc)} alt="" width="1326" height="667" loading="lazy" decoding="async" />{/if}
           <span class="map-card-number numeral top-3 h-6 text-[1.5rem] leading-none" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, card.label)}</p>
           <h3 class="mt-1 font-display text-base text-foam-100"><RubyText text={text(card.name) ?? ''} /></h3>
@@ -115,7 +117,8 @@
   <section id="packs" class="anchor-target">
     <h2 class="section-title mb-1">{t(locale, 'tu.giftPacks')}</h2>
     <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'tu.giftNote')} /></p>
-    <div class="panel p-4 sm:p-5">
+    <div class="panel overflow-hidden p-4 sm:p-5">
+      {#if r2Src(tu.firstGift?.artSrc)}<img class="card-scene" src={r2Src(tu.firstGift?.artSrc)} alt="" width="2561" height="1080" loading="lazy" decoding="async" />{/if}
       <h3 class="font-display text-base text-foam-100"><RubyText text={text(tu.firstGift?.name) ?? ''} /></h3>
       <p class="mt-1 text-sm text-foam-300"><RubyText text={text(tu.firstGift?.text) ?? ''} /></p>
       <div class="mt-3 grid gap-3 lg:grid-cols-3">{#each tu.firstGift?.days ?? [] as pack (pack.id)}{@render gift(pack)}{/each}</div>
@@ -128,7 +131,8 @@
     <h2 class="section-title mb-3">{t(locale, 'tu.events')}</h2>
     <div class="grid gap-3 lg:grid-cols-2">
       {#each [tu.cumulative, tu.rebate].filter(Boolean) as event (event.name.key)}
-        <div class="panel p-4 sm:p-5">
+        <div class="panel overflow-hidden p-4 sm:p-5">
+          {#if r2Src(event.artSrc)}<img class="card-scene" src={r2Src(event.artSrc)} alt="" width="2560" height="1080" loading="lazy" decoding="async" />{/if}
           <h3 class="font-display text-base text-foam-100"><RubyText text={text(event.name) ?? ''} /></h3>
           <p class="mt-1 text-sm leading-6 text-foam-200"><RubyText text={text(event.text) ?? ''} /></p>
           <p class="mt-3 whitespace-pre-line text-xs leading-5 text-foam-400"><RubyText text={(text(event.rules) ?? '').replace('{0}', t(locale, 'tu.noPeriod'))} /></p>

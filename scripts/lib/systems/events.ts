@@ -38,6 +38,7 @@ export function buildScratchCards({ tableData, zhMap, mediaSrc, rewardRef, textO
   });
   return {
     name: textOrNull('UI.Function.Scratch'),
+    screenSrc: mediaSrc('activity', 'qh_help_pic_scratch'),
     currency: rewardRef({ Type: 1, ID: 5, Num: 1 }),
     tickets
   };
@@ -85,6 +86,7 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
     levelRules: td('LevelRules'),
     stars: [3, 2].map((stars) => ({ stars, condition: td(`StarCond${stars}`) })),
     artSrc: mediaSrc('ui', 'td_keyart'),
+    screenSrc: mediaSrc('activity', 'qh_help_pic_td'),
     // Level8 is a challenge; the eighth stage of the main route has keys of its own (and no picture yet).
     stages: Array.from({ length: 8 }, (_, i) => {
       const main = i === 7 ? 'Main' : '';
@@ -204,6 +206,7 @@ export function buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyB
   const lemonKitchen = {
     name: lk('Title'),
     slogan: lk('Slogan'),
+    screenSrc: mediaSrc('activity', 'qh_help_pic_lemon'),
     intro: lk('ActIntro'),
     time: lk('ActTime'),
     rules: lk('ActRules'),
@@ -268,6 +271,7 @@ export function buildBlockGame({ tableData, mediaSrc, characterById, enemyById, 
   ].filter((entry) => entry.iconSrc);
   const blockGame = {
     name: gg('ActName'),
+    screenSrc: mediaSrc('activity', 'qh_help_pic_goose'),
     intro: gg('ActIntro'),
     time: gg('ActTime'),
     rules: gg('ActRules'),

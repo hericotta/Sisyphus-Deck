@@ -8,6 +8,11 @@ import type { Needs } from '../types.ts';
  * its two characters; of the others one shows the crew, one a Tidemark.
  */
 const BANNER_ART: Record<number, string> = { 2: 'img_ckbannerzx02', 4: 'img_ckbannerzx01', 11: 'img_cktab_11', 12: 'img_cktab_12' };
+/**
+ * The same of the banners that stand in the text alone: the beginners' and the standard one by name
+ * (新手卡池, 常规卡池), 24 by its number; 22 has the figure of its character.
+ */
+const TEXT_BANNER_ART: Record<number, string> = { 20: 'gacha_banner_xinshoukachi', 21: 'gacha_banner_changuikachi', 22: 'gacha_img_luowuyuan1', 24: 'gacha_banner_up24' };
 
 export function buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull }: Needs<
   'tableData' | 'zhMap' | 'mediaSrc' | 'tidemarks' | 'characterById' | 'rewardRef' | 'textOrNull'
@@ -90,8 +95,8 @@ export function buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterByI
  * the text alone (GachaDescription and the lists of Gacha{5,4,3}StarHeroDes), so every number is
  * read from there: "5★基础概率2.4%，第61抽起每抽+3.0%，第70抽必出5★（综合3.00%）".
  */
-export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull }: Needs<
-  'tableData' | 'zhMap' | 'tidemarks' | 'characters' | 'rewardRef' | 'textOrNull'
+export function buildTextBanners({ tableData, zhMap, mediaSrc, tidemarks, characters, rewardRef, textOrNull }: Needs<
+  'tableData' | 'zhMap' | 'mediaSrc' | 'tidemarks' | 'characters' | 'rewardRef' | 'textOrNull'
 >) {
   const listed = new Set((tableData.Gacha || []).map((row) => row.ID));
   const byName = new Map([
@@ -149,6 +154,7 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
       kind,
       group: kind === 'beginner' ? literal('新手池', 'Kênh tân thủ', 'Beginner banner') : textOrNull(`UI.Gacha.Category.${{ standard: 1, character: 2, tidemark: 3 }[kind]}`),
       name: nameOf(id),
+      artSrc: mediaSrc('activity', TEXT_BANNER_ART[id]),
       description: textOrNull(`Gacha.GachaDescription${id}`),
       ...way,
       rates: common ? { 5: textOrNull(oddsKey(5)), 4: textOrNull(oddsKey(4)), 3: textOrNull(oddsKey(3)) } : null,

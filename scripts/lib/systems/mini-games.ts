@@ -3,7 +3,7 @@ import { literal } from '../textmap.ts';
 import { readWaves } from '../waves.ts';
 import type { Needs } from '../types.ts';
 
-export function buildMiniGames({ tableData, zhMap, characterById, enemyById, heroBrief, textOrNull }: Needs<'tableData' | 'zhMap' | 'characterById' | 'enemyById' | 'heroBrief' | 'textOrNull'>) {
+export function buildMiniGames({ tableData, zhMap, mediaSrc, characterById, enemyById, heroBrief, textOrNull }: Needs<'tableData' | 'zhMap' | 'mediaSrc' | 'characterById' | 'enemyById' | 'heroBrief' | 'textOrNull'>) {
   const { wavesOf } = readWaves(tableData);
   const textsOf = (prefix: string, keys: string[]) => keys.map((key) => textOrNull(`${prefix}.${key}`)).filter(Boolean);
   const numbersOf = (prefix: string) =>
@@ -38,6 +38,7 @@ export function buildMiniGames({ tableData, zhMap, characterById, enemyById, her
   return {
     hunt: {
       name: hunt('Title'),
+      screenSrc: mediaSrc('activity', 'qh_help_pic_pipi'),
       time: hunt('Tag'),
       tags: [page('pipi.Tag1'), hunt('TagMode')].filter(Boolean),
       slogan: textOrNull('UI.ActivityQihang.Slogan.pipi'),
@@ -68,6 +69,7 @@ export function buildMiniGames({ tableData, zhMap, characterById, enemyById, her
     },
     spring: {
       name: page('spring.TabName'),
+      artSrc: mediaSrc('activity', 'Kv_Still'),
       time: page('spring.SoonRule1'),
       intro: [page('spring.SloganFair'), textOrNull('UI.SpringGallery.Excerpt0')].filter(Boolean),
       rules: [page('spring.SoonRule2'), page('spring.SoonRule3'), page('spring.SoonRule4'), textOrNull('UI.SpringMinigames.FreeDaily')].filter(Boolean),
@@ -95,10 +97,12 @@ export function buildMiniGames({ tableData, zhMap, characterById, enemyById, her
       },
       riddles: {
         name: literal('猜灯谜', 'Đoán Đố Đèn', 'Lantern Riddles'),
+        artSrc: mediaSrc('activity', 'spring_minigame_riddle'),
         rules: [textOrNull('UI.SpringGallery.Excerpt1'), textOrNull('UI.LanternRiddle.RulesText'), textOrNull('UI.SpringMinigames.RiddleInfo')].filter(Boolean)
       },
       rings: {
         name: literal('套圈', 'Ném Vòng', 'Ring Toss'),
+        artSrc: mediaSrc('activity', 'spring_minigame_ringtoss'),
         rules: textsOf('UI.RingToss', ['VarietyDesc', 'HoldHint', 'Guide.Caught', 'Guide.Outside', 'Guide.Speed', 'Guide.Round']),
         // Which prize belongs to which tier stands only in the client code.
         tiers: textsOf('UI.RingToss', ['Tier5', 'Tier4', 'Tier3', 'Tier2', 'Tier1']),
@@ -107,6 +111,8 @@ export function buildMiniGames({ tableData, zhMap, characterById, enemyById, her
       },
       lion: {
         name: textOrNull('UI.LionRhythm.Name'),
+        // Kept beside the four lanes of the rhythm game (track).
+        artSrc: mediaSrc('activity', 'stage'),
         tag: textOrNull('UI.LionRhythm.Tag'),
         slogan: textOrNull('UI.LionRhythm.Desc'),
         rules: textsOf('UI.LionRhythm', ['ZoneHow', 'ZoneSwipe', 'Lesson2', 'Lesson6']),

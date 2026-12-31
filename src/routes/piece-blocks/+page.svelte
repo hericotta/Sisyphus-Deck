@@ -27,6 +27,7 @@
     {#if text(game.intro)}<p class="mt-2 font-display text-lg leading-7 text-foam-100"><RubyText text={text(game.intro)} /></p>{/if}
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div>
+        {#if r2Src(game.screenSrc)}<img class="event-shot" src={r2Src(game.screenSrc)} alt="" width="512" height="292" loading="lazy" decoding="async" />{/if}
         <h2 class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'bg.rules')}</h2>
         <div class="mt-1 space-y-2 text-sm leading-6 text-foam-300">
           {#each lines(game.rules) as line, index (index)}<p><RubyText text={line} /></p>{/each}
