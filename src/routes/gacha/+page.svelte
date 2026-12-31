@@ -100,6 +100,10 @@
   </details>
 {/snippet}
 
+{#snippet art(banner: any)}
+  {#if r2Src(banner.artSrc)}<img src={r2Src(banner.artSrc)} alt="" width="310" height="123" loading="lazy" decoding="async" class="mb-3 aspect-[310/123] h-24 w-auto rounded-md bg-hull-800 object-cover object-[50%_8%] sm:float-left sm:mb-2 sm:mr-4" />{/if}
+{/snippet}
+
 {#snippet tickets(banner: any)}
   <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs sm:gap-2">
     {#if banner.pity5}<span class="pity-ticket ticket-red"><RubyText text={tf(locale, 'gacha.pity5', { n: banner.pity5 })} /></span>{/if}
@@ -128,6 +132,7 @@
     <section id={`banner-${banner.id}`} class="panel map-card anchor-target p-4 sm:p-5 {!index && data.newBanners.length % 2 ? '3xl:col-span-2' : ''}">
       <ContourLines />
       <span class="map-card-number numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      {@render art(banner)}
       <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-16">
         <Icon name="ticket" size={18} className="text-brass-300" />
         <h2 class="font-display text-lg text-foam-100"><RubyText text={nameOf(banner)} /></h2>
@@ -190,7 +195,7 @@
       {#each data.banners as banner (banner.id)}
         {@const desc = display(banner.description, locale).text}
         <article id={`banner-${banner.id}`} class="panel anchor-target p-4 sm:p-5">
-          {#if r2Src(banner.artSrc)}<img src={banner.artSrc} alt="" width="310" height="123" loading="lazy" decoding="async" class="mb-3 h-24 w-auto rounded-md sm:float-left sm:mb-2 sm:mr-4" />{/if}
+          {@render art(banner)}
           <div class="flex flex-wrap items-center gap-2">
             <Icon name="ticket" size={18} className="text-brass-300" />
             <h3 class="font-display text-lg text-foam-100"><RubyText text={nameOf(banner)} /></h3>

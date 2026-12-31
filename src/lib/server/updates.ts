@@ -172,6 +172,48 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'banner-event-art',
+    date: '2027-01-01',
+    title: {
+      vi: 'Hình trong game cho trang banner, sự kiện và nạp',
+      en: 'Game art on the banner, event and top-up pages',
+      ja: 'スカウト、イベント、チャージのページにゲーム内画像を追加',
+      ru: 'Иллюстрации из игры на страницах баннеров, событий и пополнения',
+      zh: '卡池、活动与充值页面新增游戏内插图'
+    },
+    points: [
+      {
+        vi: 'Bốn banner mới đã có hình minh họa.',
+        en: 'Four of the new banners have their pictures.',
+        ja: '新しいバナーのうち4つに画像が付きました。',
+        ru: 'У четырёх новых баннеров появились изображения.',
+        zh: '四个新卡池已配上插图。'
+      },
+      {
+        vi: 'Mỗi trang sự kiện có ảnh màn chơi cạnh phần luật, và cảnh đầu trang lấy từ chính sự kiện đó.',
+        en: 'Each event page shows a picture of the game being played beside its rules, and a scene of that event at the top.',
+        ja: '各イベントページのルールの横にプレイ画面を、ページ上部にそのイベントの背景を掲載しました。',
+        ru: 'На странице каждого события рядом с правилами есть снимок игры, а вверху — сцена из этого события.',
+        zh: '各活动页面的规则旁新增实际游玩画面，页首也换成了该活动的场景。'
+      },
+      {
+        vi: 'Sự Kiện Tân Xuân có tranh chủ đề, cùng hình cho đố đèn, ném vòng và múa lân.',
+        en: 'The Spring Festival Event has its key art, and pictures for the lantern riddles, the ring toss and the lion dance.',
+        ja: '新春イベントにキービジュアルと、灯籠の謎解き、輪投げ、獅子舞の画像を追加しました。',
+        ru: 'У Праздника весны появились главная иллюстрация и изображения для загадок на фонарях, набрасывания колец и танца льва.',
+        zh: '新春活动新增主视觉图，以及猜灯谜、套圈与醒狮的插图。'
+      },
+      {
+        vi: 'Trang nạp có hình cho thẻ tháng, quà nạp lần đầu, nạp tích lũy và hoàn tiền nạp.',
+        en: 'The top-up page has pictures for the monthly card, the first top-up gift, the cumulative top-up and the rebate.',
+        ja: 'チャージのページに、月間カード、初回チャージ特典、累計チャージ、チャージ還元の画像を追加しました。',
+        ru: 'На странице пополнения появились изображения месячной карты, подарка за первое пополнение, накопительного пополнения и возврата.',
+        zh: '充值页面新增月卡、首充谢礼、累充返礼与充值返利的插图。'
+      }
+    ],
+    link: { href: '/gacha', label: { vi: 'Xem banner', en: 'Open the banners', ja: 'バナーを見る', ru: 'Открыть баннеры', zh: '查看卡池' } }
+  },
+  {
     id: 'new-art-icons-voices',
     date: '2027-01-01',
     title: {

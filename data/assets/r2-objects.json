@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-31T18:39:57.789Z",
+  "listedAt": "2026-12-31T18:41:13.236Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -11,7 +11,7 @@
     "clean_0.1.3": {
       "files": 17993,
       "bytes": 4354416623,
-      "used": 882
+      "used": 904
     },
     "resources_0.1.3": {
       "files": 1180,
@@ -10151,6 +10151,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/common_assets_assets/remote/prefabs/ui/window/guide/Sprite/qh_help_pic_sdeck.png",
+      "size": 261207,
+      "etag": "f1711269437e43ee16fc027c52ca6ea8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:05:49.276Z",
+      "width": 512,
+      "height": 292,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Sprite/Cangqi_personal_letter.png",
       "size": 14884,
       "etag": "6634402b5adea4507e5988e9511b5f89",
@@ -16311,6 +16321,56 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_banner_changuikachi.png",
+      "size": 88278,
+      "etag": "c4b9d689187a6a8856d45a50a44a0460",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:32:20.580Z",
+      "width": 314,
+      "height": 127,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_banner_up24.png",
+      "size": 71285,
+      "etag": "1a6b66fa8738184d85365d12720df407",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:32:21.449Z",
+      "width": 314,
+      "height": 127,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_banner_xinshoukachi.png",
+      "size": 85934,
+      "etag": "8fe5fc7d4803825402cf1250006c45b7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:32:21.847Z",
+      "width": 314,
+      "height": 127,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_img_luowuyuan1.png",
+      "size": 1091941,
+      "etag": "6a6b9d7651cd1907156918dc6a5b1745",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:32:39.209Z",
+      "width": 1519,
+      "height": 1136,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop/Sprite/shop_rec_art_yueka.png",
+      "size": 1242475,
+      "etag": "a99162ce03d2c455c099a03891b9b3fa",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:34:18.874Z",
+      "width": 1326,
+      "height": 667,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/AVG_SCENE_013_NIGHT.png",
       "size": 1896564,
       "etag": "52525d2fe15bd838055238c2b5bd4324",
@@ -16461,6 +16521,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/Kv_Still.png",
+      "size": 3587518,
+      "etag": "c5657a2aa4f610ddfd1e51e64a59ce62",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:35:57.738Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/LuWuyuan.png",
       "size": 53104,
       "etag": "4e9f27cfe7d3c41447db6a3778f41a6f",
@@ -16471,6 +16541,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/chongzhifanli_img_bg.png",
+      "size": 1707305,
+      "etag": "2fec801940768af28137b7514c07d63e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:36:07.652Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/hex_Clearing.png",
       "size": 28167,
       "etag": "501e80a43b15e43693b29d823bf14df8",
@@ -16478,6 +16558,86 @@
       "lastModified": "2026-12-31T16:21:43.719Z",
       "width": 254,
       "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_bg_pipi.png",
+      "size": 1126767,
+      "etag": "26d11d40b9f58a8b1604a504a9e7601e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:12.952Z",
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_help_pic_pipi.png",
+      "size": 211206,
+      "etag": "e6fab2d51e2ee00108dad020b9de420f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:13.429Z",
+      "width": 512,
+      "height": 292,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_help_pic_scratch.png",
+      "size": 180121,
+      "etag": "3c2916c9f1e46fee34589b92dce2f84b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:14.107Z",
+      "width": 512,
+      "height": 292,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/re_kv_cumulative.png",
+      "size": 3839325,
+      "etag": "40058ee205f6b7c832a5f67afd1d7383",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:17.158Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/shouchong_bg.png",
+      "size": 2836878,
+      "etag": "e92461430f9fc21a3286c938455fe228",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:25.050Z",
+      "width": 2561,
+      "height": 1080,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/spring_minigame_riddle.png",
+      "size": 840306,
+      "etag": "f839541e27005e1533c21443e78e078e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:36.671Z",
+      "width": 1024,
+      "height": 576,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/spring_minigame_ringtoss.png",
+      "size": 772502,
+      "etag": "b1fd494e42703d69f84e5fe4b490a1dd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:37.033Z",
+      "width": 1024,
+      "height": 576,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/stage.png",
+      "size": 3172846,
+      "etag": "a50bb48f8e773354190c561caf30eb9b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T16:37:38.995Z",
+      "width": 1920,
+      "height": 1080,
       "format": "PNG"
     },
     {
@@ -17781,6 +17941,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/keyart.png",
+      "size": 1718924,
+      "etag": "3c12560650761f9e8284720fa158fca3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:51:09.955Z",
+      "width": 2048,
+      "height": 1152,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/lemon_entry_card.png",
       "size": 249919,
       "etag": "8048393a6b18c68375e998e75f1e3971",
@@ -17788,6 +17958,56 @@
       "lastModified": "2026-12-23T19:50:02.723Z",
       "width": 620,
       "height": 246,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_bg_goose.png",
+      "size": 1720679,
+      "etag": "46caa3071fee23ffa9360851dacbff67",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:52:52.810Z",
+      "width": 2048,
+      "height": 922,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_bg_td.png",
+      "size": 1597771,
+      "etag": "6df78a46adbf9d78d022f2d0e2781be1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:53:54.908Z",
+      "width": 2048,
+      "height": 939,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_help_pic_goose.png",
+      "size": 219342,
+      "etag": "06d2dfc68da92afc8bf3cea64f88c1ee",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:53:27.785Z",
+      "width": 512,
+      "height": 292,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_help_pic_lemon.png",
+      "size": 180894,
+      "etag": "43b9eafdd095827004b63166324e6049",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:53:35.282Z",
+      "width": 512,
+      "height": 292,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_help_pic_td.png",
+      "size": 253124,
+      "etag": "f69d01ae3ae010eb7b1a15ac3d1fbd37",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:53:51.479Z",
+      "width": 512,
+      "height": 292,
       "format": "PNG"
     },
     {

@@ -262,7 +262,7 @@ test('the class emblems and stickers used by components exist on R2', () => {
 });
 
 test('the pictures of the events, the workshops and the crew that the bucket has are shown', () => {
-  const { expedition, lemonKitchen, scratchCards, blockGame, sdeck, life, gacha, cabinLive } = readNormalized('systems.json');
+  const { expedition, lemonKitchen, scratchCards, blockGame, sdeck, life, gacha, textBanners, cabinLive, miniGames, topUp } = readNormalized('systems.json');
   for (const [what, sources] of Object.entries({
     maps: [...expedition.challenges, expedition.endless].map((map) => map.mapSrc),
     stations: lemonKitchen.stations.map((station) => station.sceneSrc),
@@ -271,6 +271,11 @@ test('the pictures of the events, the workshops and the crew that the bucket has
     emotes: sdeck.emotes.items.map((emote) => emote.iconSrc),
     buildings: life.buildings.map((building) => building.iconSrc),
     banners: gacha.map((banner) => banner.artSrc),
+    // The two Tidemark banners (23 and 25) have none.
+    textBanners: textBanners.filter((banner) => ![23, 25].includes(banner.id)).map((banner) => banner.artSrc),
+    eventsAtPlay: [expedition, lemonKitchen, scratchCards, blockGame, sdeck, miniGames.hunt].map((event) => event.screenSrc),
+    springFestival: [miniGames.spring, miniGames.spring.riddles, miniGames.spring.rings, miniGames.spring.lion].map((part) => part.artSrc),
+    topUpEvents: [topUp.monthCard, topUp.firstGift, topUp.cumulative, topUp.rebate].map((event) => event.artSrc),
     photos: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.assets.photoSrc),
     talents: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.talentArtSrc),
     // The speed bump came with the export of 2026-12-31, which has no picture for it.

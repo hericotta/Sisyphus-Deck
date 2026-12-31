@@ -62,6 +62,7 @@
     {#if text(ex.slogan)}<p class="mt-2 font-display text-lg leading-7 text-foam-100"><RubyText text={text(ex.slogan)} /></p>{/if}
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div class="space-y-2 text-sm leading-6 text-foam-300">
+        {#if r2Src(ex.screenSrc)}<img class="event-shot" src={r2Src(ex.screenSrc)} alt="" width="512" height="292" loading="lazy" decoding="async" />{/if}
         {#each lines(ex.rules) as line, index (index)}<p><RubyText text={line} /></p>{/each}
         {#if text(ex.levelRules)}<p class="text-foam-400"><RubyText text={text(ex.levelRules)} /></p>{/if}
       </div>

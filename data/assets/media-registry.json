@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T18:39:57.789Z",
+  "generatedAt": "2026-12-31T18:41:13.236Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -9562,6 +9562,12 @@
         "width": 2560,
         "height": 1080
       },
+      "keyart": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/keyart.png",
+        "bytes": 1718924,
+        "width": 2048,
+        "height": 1152
+      },
       "lemon_entry_card": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/lemon_entry_card.png",
         "bytes": 249919,
@@ -9591,6 +9597,24 @@
         "bytes": 283230,
         "width": 2560,
         "height": 1080
+      },
+      "qh_bg_goose": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_bg_goose.png",
+        "bytes": 1720679,
+        "width": 2048,
+        "height": 922
+      },
+      "qh_bg_pipi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_bg_pipi.png",
+        "bytes": 1126767,
+        "width": 1920,
+        "height": 1080
+      },
+      "qh_bg_td": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_bg_td.png",
+        "bytes": 1597771,
+        "width": 2048,
+        "height": 939
       },
       "resdungeonbanner_2001": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2001.png",
@@ -14302,6 +14326,12 @@
         "width": 219,
         "height": 256
       },
+      "chongzhifanli_img_bg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/chongzhifanli_img_bg.png",
+        "bytes": 1707305,
+        "width": 2560,
+        "height": 1080
+      },
       "cliff_flower1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_flower1.webp",
         "bytes": 41456,
@@ -14877,6 +14907,30 @@
         "bytes": 25126,
         "width": 512,
         "height": 512
+      },
+      "gacha_banner_changuikachi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_banner_changuikachi.png",
+        "bytes": 88278,
+        "width": 314,
+        "height": 127
+      },
+      "gacha_banner_up24": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_banner_up24.png",
+        "bytes": 71285,
+        "width": 314,
+        "height": 127
+      },
+      "gacha_banner_xinshoukachi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_banner_xinshoukachi.png",
+        "bytes": 85934,
+        "width": 314,
+        "height": 127
+      },
+      "gacha_img_luowuyuan1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/gacha_img_luowuyuan1.png",
+        "bytes": 1091941,
+        "width": 1519,
+        "height": 1136
       },
       "gachadisplay_coviellosubtemp_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/GachaDisplay_CovielloSubTemp_1.png",
@@ -15514,6 +15568,12 @@
         "width": 256,
         "height": 213
       },
+      "kv_still": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/Kv_Still.png",
+        "bytes": 3587518,
+        "width": 2560,
+        "height": 1080
+      },
       "laimont": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Laimont.png",
         "bytes": 58304,
@@ -15586,6 +15646,48 @@
         "width": 205,
         "height": 256
       },
+      "qh_help_pic_goose": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_help_pic_goose.png",
+        "bytes": 219342,
+        "width": 512,
+        "height": 292
+      },
+      "qh_help_pic_lemon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_help_pic_lemon.png",
+        "bytes": 180894,
+        "width": 512,
+        "height": 292
+      },
+      "qh_help_pic_pipi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_help_pic_pipi.png",
+        "bytes": 211206,
+        "width": 512,
+        "height": 292
+      },
+      "qh_help_pic_scratch": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_help_pic_scratch.png",
+        "bytes": 180121,
+        "width": 512,
+        "height": 292
+      },
+      "qh_help_pic_sdeck": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/common_assets_assets/remote/prefabs/ui/window/guide/Sprite/qh_help_pic_sdeck.png",
+        "bytes": 261207,
+        "width": 512,
+        "height": 292
+      },
+      "qh_help_pic_td": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_help_pic_td.png",
+        "bytes": 253124,
+        "width": 512,
+        "height": 292
+      },
+      "re_kv_cumulative": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/re_kv_cumulative.png",
+        "bytes": 3839325,
+        "width": 2560,
+        "height": 1080
+      },
       "ricochet": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Ricochet.png",
         "bytes": 49234,
@@ -15627,6 +15729,36 @@
         "bytes": 62488,
         "width": 229,
         "height": 256
+      },
+      "shop_rec_art_yueka": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/shop/Sprite/shop_rec_art_yueka.png",
+        "bytes": 1242475,
+        "width": 1326,
+        "height": 667
+      },
+      "shouchong_bg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/shouchong_bg.png",
+        "bytes": 2836878,
+        "width": 2561,
+        "height": 1080
+      },
+      "spring_minigame_riddle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/spring_minigame_riddle.png",
+        "bytes": 840306,
+        "width": 1024,
+        "height": 576
+      },
+      "spring_minigame_ringtoss": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/spring_minigame_ringtoss.png",
+        "bytes": 772502,
+        "width": 1024,
+        "height": 576
+      },
+      "stage": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/stage.png",
+        "bytes": 3172846,
+        "width": 1920,
+        "height": 1080
       },
       "thumb_c1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/thumb_c1.png",

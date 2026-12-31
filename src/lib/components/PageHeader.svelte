@@ -6,7 +6,7 @@
   import type { DomainId } from '#lib/domain';
   import { domainById } from '#lib/domain';
   import { r2Src } from '#lib/assets';
-  import { pageArt } from '#lib/page-art';
+  import { pageArt, pageArtPosition } from '#lib/page-art';
   import ContourLines from './ContourLines.svelte';
   import GhostWord from './GhostWord.svelte';
   import Icon from './Icon.svelte';
@@ -45,7 +45,7 @@
 
 <header class="mb-5">
   <div class="page-head zr-enter {banner ? 'page-head-scene' : ''}">
-    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
+    {#if banner}<img class="page-head-art" src={banner} style:object-position={art ? undefined : pageArtPosition(page.url.pathname)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
     <ContourLines className="page-head-contour" />
     <div class="page-head-copy">
       <div class="crosshair page-head-name">

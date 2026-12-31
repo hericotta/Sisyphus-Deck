@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import Portrait from '#lib/components/Portrait.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -137,6 +138,7 @@
 
   <!-- Modes + rules -->
   <section class="panel p-4 sm:p-5" aria-labelledby="deck-rules-h">
+    {#if r2Src(deck.screenSrc)}<img class="event-shot" src={r2Src(deck.screenSrc)} alt="" width="512" height="292" loading="lazy" decoding="async" />{/if}
     <h2 id="deck-rules-h" class="section-title">{t(locale, 'deck.rules')}</h2>
     <div class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={t(locale, 'deck.modes')}>
       {#each deck.modes ?? [] as m (m.id)}
@@ -152,7 +154,7 @@
         </button>
       {/each}
     </div>
-    <div class="mt-4 grid items-start gap-3 lg:grid-cols-2">
+    <div class="clear-both grid items-start gap-3 pt-4 lg:grid-cols-2">
       {#each rules as section, i (`${activeMode}-${i}`)}
         {#if section.title}
           <details class="fold rounded-lg border border-hull-600/60 bg-hull-900/40 px-3 py-2" open={i < 2}>

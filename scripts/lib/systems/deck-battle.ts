@@ -234,6 +234,7 @@ export function buildDeckBattle({
   };
   const sdeck = {
     title: textOrNull('UI.SDeck.TitleTwoLine'),
+    screenSrc: mediaSrc('activity', 'qh_help_pic_sdeck'),
     modes: [
       { id: 'normal', name: textOrNull('UI.SDeck.ModeNormal'), sub: textOrNull('UI.SDeck.ModeNormalSub'), rules: rules.normal },
       { id: 'storm', name: textOrNull('UI.SDeck.ModeStorm'), sub: textOrNull('UI.SDeck.ModeStormSub'), rules: rules.storm },

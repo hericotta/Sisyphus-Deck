@@ -132,8 +132,8 @@ const withoutTags = (text: GameText | null): GameText | null => text && {
   ...(text.translations && { translations: Object.fromEntries(Object.entries(text.translations).map(([lang, words]) => [lang, plain(words)])) })
 };
 
-export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, keyShopRow, gachaBanners }: Needs<
-  'tableData' | 'zhMap' | 'items' | 'characters' | 'textOrNull' | 'keyShopRow' | 'gachaBanners'
+export function buildTopUp({ tableData, zhMap, mediaSrc, items, characters, textOrNull, keyShopRow, gachaBanners }: Needs<
+  'tableData' | 'zhMap' | 'mediaSrc' | 'items' | 'characters' | 'textOrNull' | 'keyShopRow' | 'gachaBanners'
 >) {
   // ---- Paid top-ups (Recharge / RechargeDiamond / RechargeLimit) ----
   const rechargeById = new Map((tableData.Recharge || []).map((row) => [row.ID, row]));
@@ -183,7 +183,7 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
     limits: (tableData.RechargeLimit || []).filter((row) => row.AgeMax !== undefined).map((row) => ({ id: row.ID, ageMin: row.AgeMin, ageMax: row.AgeMax, single: row.SingleMax ?? 0, monthly: row.MonthMax ?? 0 })),
     // What one pull costs when it is paid in Scarlet Crystal instead of a key.
     crystalPerPull: Object.fromEntries(['character', 'tidemark'].map((kind) => [kind, gachaBanners.find((banner) => banner.kind === kind)?.costCrystal?.num ?? null])),
-    monthCard: { name: textOrNull('UI.MonthCard.Name'), rules: textOrNull('UI.MonthCard.RuleBody'), note: textOrNull('UI.MonthCard.AdultNotice') },
+    monthCard: { artSrc: mediaSrc('activity', 'shop_rec_art_yueka'), name: textOrNull('UI.MonthCard.Name'), rules: textOrNull('UI.MonthCard.RuleBody'), note: textOrNull('UI.MonthCard.AdultNotice') },
     pass: {
       // The Crowdin translation of UI.Main.Pass says "Contract", which is not this name.
       name: textOrNull('UI.Recharge.Rebate.Pass'),
@@ -193,10 +193,10 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
         { name: textOrNull('UI.Recharge.Rebate.PassHigh'), path: itemPath(390204) }
       ]
     },
-    firstGift: { name: textOrNull('UI.FirstCharge.Title'), text: textOrNull('UI.FirstCharge.BarLocked'), rules: textOrNull('UI.FirstCharge.RuleBody'), days: packs(279, 281) },
+    firstGift: { artSrc: mediaSrc('activity', 'shouchong_bg'), name: textOrNull('UI.FirstCharge.Title'), text: textOrNull('UI.FirstCharge.BarLocked'), rules: textOrNull('UI.FirstCharge.RuleBody'), days: packs(279, 281) },
     giftPacks: packs(261, 278),
-    cumulative: { name: textOrNull('UI.Recharge.Cumulative.Tab'), text: textOrNull('UI.Recharge.Cumulative.Intro'), rules: textOrNull('UI.Recharge.Cumulative.RuleBody') },
-    rebate: { name: textOrNull('UI.Recharge.Rebate.Tab'), text: textOrNull('UI.Recharge.Rebate.Intro'), rules: textOrNull('UI.Recharge.Rebate.RuleBody') },
+    cumulative: { artSrc: mediaSrc('activity', 're_kv_cumulative'), name: textOrNull('UI.Recharge.Cumulative.Tab'), text: textOrNull('UI.Recharge.Cumulative.Intro'), rules: textOrNull('UI.Recharge.Cumulative.RuleBody') },
+    rebate: { artSrc: mediaSrc('activity', 'chongzhifanli_img_bg'), name: textOrNull('UI.Recharge.Rebate.Tab'), text: textOrNull('UI.Recharge.Rebate.Intro'), rules: textOrNull('UI.Recharge.Rebate.RuleBody') },
     refund: { name: textOrNull('UI.Pay.Clawback.Title'), text: textOrNull('UI.Pay.Clawback.DebtNote') }
   };
 

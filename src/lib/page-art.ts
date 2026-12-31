@@ -22,12 +22,13 @@ export const PAGE_ART: Record<string, string> = {
   '/abyss/shallow-survey': 'ui/abyss_bg_tower_dock.webp',
   '/abyss/perilous-rift': 'scenes/abyss_tower.webp',
   '/enemies': 'scenes/LoadingBg_SisyphusDock.webp',
-  '/expedition': 'ui/panel_banner05.webp',
-  '/deck-battle': 'scenes/deckbg.webp',
+  '/expedition': 'clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_bg_td.png',
+  '/deck-battle': 'clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/keyart.png',
   '/laimont-kitchen': 'clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/lemon_entry_card.png',
-  '/piece-blocks': 'scenes/board_room.webp',
-  '/mini-games': 'scenes/CityStreet.webp',
-  '/scratch-cards': 'scenes/bg_zhhd.webp',
+  '/piece-blocks': 'clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/qh_bg_goose.png',
+  '/mini-games': 'clean_0.1.3/hot_update/full_20261231/bundles/window-activity_assets_all/Sprite/qh_bg_pipi.png',
+  // The kiosk of the shops, which the event has behind its cards.
+  '/scratch-cards': 'scenes/bg_sd.webp',
   '/story': 'scenes/AVG_SCENE_010.webp',
   '/life': 'scenes/bg_bb.webp',
   '/cabin-live': 'scenes/board_room.webp',
@@ -44,6 +45,15 @@ export const PAGE_ART: Record<string, string> = {
   '/announcements': 'scenes/bg_ct01.webp',
   '/devlog': 'scenes/bg_zb.webp'
 };
+
+/** Height of the faces in a scene that a strip across its middle would cut off (object-position). */
+const FACES_AT: Record<string, string> = {
+  '/gacha': '50% 24%',
+  '/expedition': '50% 14%',
+  '/mini-games': '50% 30%'
+};
+
+export const pageArtPosition = (pathname: string): string | undefined => FACES_AT[pathname];
 
 export function pageArt(pathname: string): string | null {
   let best = '';
