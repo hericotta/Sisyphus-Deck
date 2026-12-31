@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-31T18:36:49.913Z",
+  "listedAt": "2026-12-31T18:39:57.789Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -32697,6 +32697,14 @@
       "format": "data"
     },
     {
+      "key": "spine-gif/FavorCG_Mikololo_01.gif",
+      "size": 603291,
+      "etag": "0c9698aa6776c16c9ae74ee598b055aa",
+      "contentType": "image/gif",
+      "lastModified": "2026-12-31T18:38:33.199Z",
+      "format": "data"
+    },
+    {
       "key": "spine-gif/FavorCG_Ricochet_01.gif",
       "size": 455675,
       "etag": "43a4a3943c055ea8529d1e6025591135",
@@ -34097,6 +34105,26 @@
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:06:27.510Z",
       "format": "data"
+    },
+    {
+      "key": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.png",
+      "size": 7831887,
+      "etag": "74395dca0a40796e5d1453faa1623f1a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T18:37:47.540Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "PNG"
+    },
+    {
+      "key": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.webp",
+      "size": 1232384,
+      "etag": "64bf15d84482bcec19dca1b8ae76b625",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-31T18:37:46.220Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
     },
     {
       "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.atlas",
