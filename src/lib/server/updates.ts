@@ -154,7 +154,7 @@ export const devlog: Update[] = [
     },
     points: [
       {
-        vi: 'Theo văn bản mới nhất của game, Vết Triều này và trang phục đi kèm nay tên là "Nhà Đồ Chơi Kinh Hồn", thay cho "Thanh Âm Mê Hoặc Đêm Đột Kích".',
+        vi: 'Theo văn bản mới nhất của game, Vết Triều này và trang phục đi kèm nay tên là "Nhà Đồ Chơi Kinh Hoàng", thay cho "Thanh Âm Mê Hoặc Đêm Đột Kích".',
         en: 'Following the latest text of the game, the Tidemark and its outfit are now called "Toy House of Terror" instead of "Night Raid of Bewitching Sound".',
         ja: 'ゲームの最新テキストに合わせ、この汐痕と衣装の名前を「惑わす声の夜襲」から「戦慄のトイハウス」に変更しました。',
         ru: 'По новейшим текстам игры След прилива и его наряд теперь называются «Игрушечный дом ужасов», а не «Ночной налёт чарующих звуков».',
