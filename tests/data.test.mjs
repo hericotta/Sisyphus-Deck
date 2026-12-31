@@ -154,14 +154,16 @@ test('splash assets are public R2 URLs from the registry, with placeholder fallb
   assert.equal(serval.assets.animatedSrc, slot('Serval', 'character', 'dynamic'));
   assert.equal(serval.assets.staticSrc, slot('Serval', 'character', 'static'));
   const piece = characters.find((row) => row.id === 3003);
-  assert.equal(piece.assets.animatedSrc, null);
+  assert.equal(piece.assets.animatedSrc, slot('Piece', 'character', 'dynamic'));
+  assert.match(piece.assets.animatedSrc, /\/spine-gif\/Tachie_Piece\.gif$/);
   // No splash art exists for Piece; the farewell scene photo stands in as the static art.
   assert.equal(slot('Piece', 'character', 'static'), null);
   assert.equal(piece.assets.staticSrc, slot('Piece', 'character', 'photo'));
   assert.match(piece.assets.staticSrc, /\/photos\/farewell_photo_Piece\.webp$/);
   const andoniTide = tidemarks.find((row) => row.id === 300301);
   assert.equal(andoniTide.assets.subStaticSrc, slot('Andoni', 'tidemark', 'static'));
-  assert.equal(andoniTide.assets.subAnimatedSrc, null);
+  assert.equal(andoniTide.assets.subAnimatedSrc, slot('Andoni', 'tidemark', 'dynamic'));
+  assert.match(andoniTide.assets.subAnimatedSrc, /\/spine-gif\/Tachie_AndoniSub1\.gif$/);
   const odayTide = tidemarks.find((row) => row.id === 400301);
   assert.equal(odayTide.assets.subAnimatedSrc, slot('Oday', 'tidemark', 'dynamic'));
   assert.equal(odayTide.assets.subStaticSrc, slot('Oday', 'tidemark', 'static'));

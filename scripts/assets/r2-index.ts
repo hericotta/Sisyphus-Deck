@@ -13,8 +13,10 @@
  * Bucket layout: flat keys (any folder prefix is ignored), matched on the file name:
  *   {Base}Sub1_idle.webp                  Tidemark, animated
  *   {Base}Sub1_FullArt-T.{png|webp}       Tidemark, still
+ *   spine-gif/Tachie_{Base}Sub1.gif       Tidemark, animated (spine GIF fallback)
  *   {Base}_idle.webp                      character, animated
  *   {Base}_FullArt-T.{png|webp}           character, still
+ *   spine-gif/Tachie_{Base}.gif           character, animated (spine GIF fallback)
  *   {Base}_FavorCG_HQ.{png|webp}          character Affinity CG (max-Affinity reward)
  *   farewell_photo_{Base}.webp            character photo (scene art), the still when
  *                                         there is no {Base}_FullArt-T
@@ -129,7 +131,7 @@ function listBucket() {
   return objects;
 }
 
-/** Width/height (and animation flag) from the first bytes of a PNG or WebP. */
+/** Width/height (and animation flag) from the first bytes of a PNG, WebP or GIF. */
 export function imageInfo(buf: Buffer) {
   if (buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47) {
     return { format: 'PNG', width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), animated: false };
@@ -150,6 +152,9 @@ export function imageInfo(buf: Buffer) {
       return { format: 'WebP', width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff, animated: false };
     }
   }
+  if (buf.length >= 10 && (buf.toString('ascii', 0, 6) === 'GIF87a' || buf.toString('ascii', 0, 6) === 'GIF89a')) {
+    return { format: 'GIF', width: buf.readUInt16LE(6), height: buf.readUInt16LE(8), animated: true };
+  }
   if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) return { format: 'JPEG', width: null, height: null, animated: false };
   return { format: 'unknown', width: null, height: null, animated: false };
 }
@@ -167,8 +172,10 @@ function writeJson(file: string, value: unknown) {
 const SPLASH_PATTERNS: { re: RegExp; scope: Scope; mode: string }[] = [
   { re: /^(.+)Sub1_idle\.webp$/, scope: 'tidemark', mode: 'dynamic' },
   { re: /^(.+)Sub1_FullArt-T\.(?:png|webp)$/, scope: 'tidemark', mode: 'static' },
+  { re: /^Tachie_(.+)Sub1\.gif$/, scope: 'tidemark', mode: 'dynamic' },
   { re: /^(.+)_idle\.webp$/, scope: 'character', mode: 'dynamic' },
   { re: /^(.+)_FullArt-T\.(?:png|webp)$/, scope: 'character', mode: 'static' },
+  { re: /^Tachie_(.+)\.gif$/, scope: 'character', mode: 'dynamic' },
   { re: /^(.+)_FavorCG_HQ\.(?:png|webp)$/, scope: 'character', mode: 'favor-cg' },
   { re: /^farewell_photo_(.+)\.(?:png|webp)$/, scope: 'character', mode: 'photo' }
 ];
@@ -201,7 +208,7 @@ export const LIBRARY_PREFIXES = [
   'head', 'roles', 'role', 'other', 'activity', 'ui'
 ];
 const AUDIO_EXT = /\.(?:mp3|m4a|ogg|wav)$/i;
-const IMAGE_EXT = /\.(?:png|webp|jpe?g)$/i;
+const IMAGE_EXT = /\.(?:png|webp|jpe?g|gif)$/i;
 
 export function libraryPrefix(key: string) {
   const top = key.split('/')[0]!;
@@ -262,9 +269,9 @@ export function buildRegistries(snapshot: Snapshot, { heroes, subCards, skills }
     // Indexed by buildLibrary(); a photo also stands in for splash art that is missing.
     const prefix = libraryPrefix(object.key);
     if ((prefix && prefix !== 'photos') || packageOf(object.key)) continue;
-    if (!['PNG', 'WebP', 'Animated WebP'].includes(object.format!)) {
+    if (!['PNG', 'WebP', 'Animated WebP', 'GIF'].includes(object.format!)) {
       // e.g. an upload that stored only zero bytes: never link a broken file.
-      unmapped.push({ objectKey: object.key, reason: `not a readable PNG/WebP (format: ${object.format ?? 'unknown'})` });
+      unmapped.push({ objectKey: object.key, reason: `not a readable image (format: ${object.format ?? 'unknown'})` });
       continue;
     }
     const base = { objectKey: object.key, path: publicUrl(object.key), md5: object.etag, bytes: object.size, width: object.width, height: object.height, format: object.format };
@@ -359,7 +366,7 @@ async function main() {
       // Rig and model files (.skel, .atlas, .json): listed, never read as images.
       if (!IMAGE_EXT.test(object.key)) return { ...out, format: 'data' };
       const old = previous.get(object.key);
-      if (old && old.etag === object.etag && old.format) return { ...out, width: old.width, height: old.height, format: old.format };
+      if (old && old.etag === object.etag && old.format && old.format !== 'data') return { ...out, width: old.width, height: old.height, format: old.format };
       const info = await readHeader(object.key);
       return { ...out, width: info.width, height: info.height, format: info.format };
     });
