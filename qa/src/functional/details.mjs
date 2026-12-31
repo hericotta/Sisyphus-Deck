@@ -642,12 +642,12 @@ export const detailTests = [
     suite: 'details',
     tags: ['regression', 'assets'],
     severity: 'P2',
-    preconditions: 'AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tidemarks/300301 has only a still.',
+    preconditions: 'AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tidemarks/501001 has only a still.',
     steps: [
       'Open /characters/5006 and assert the splash mode toggle exists.',
       'Switch mode and back, checking src, data-splash-mode, localStorage and the image bounding box.',
       'Repeat on /tidemarks/500601.',
-      'Open /tidemarks/300301 and assert no dead toggle is rendered.'
+      'Open /tidemarks/501001 and assert no dead toggle is rendered.'
     ],
     expected: 'The toggle only appears when both forms exist, switches instantly without layout shift and persists the preference.',
     async run(ctx) {
@@ -655,7 +655,7 @@ export const detailTests = [
       const character = await exerciseSplashToggle(ctx.page);
       await ctx.goto('/tidemarks/500601');
       const tidemark = await exerciseSplashToggle(ctx.page);
-      await ctx.goto('/tidemarks/300301');
+      await ctx.goto('/tidemarks/501001');
       assertEqual(
         await ctx.page.locator('[data-splash-toggle]').count(),
         0,
