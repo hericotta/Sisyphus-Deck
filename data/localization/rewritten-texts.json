@@ -1012,9 +1012,9 @@
       "en": "Remembrance: Spring Blooms on the Curtain"
     },
     "Material.265010": {
-      "zh": "迷声夜袭的回念",
-      "vi": "Hồi Niệm: Thanh Âm Mê Hoặc Đêm Đột Kích",
-      "en": "Remembrance: Night Raid of Bewitching Sound"
+      "zh": "惊魂玩具屋的回念",
+      "vi": "Hồi Niệm: Nhà Đồ Chơi Kinh Hồn",
+      "en": "Remembrance: Toy House of Terror"
     },
     "Material.265011": {
       "zh": "甜心喵喵的回念",
@@ -1187,9 +1187,9 @@
       "en": "Used to raise the Breakthrough level of Spring Blooms on the Curtain."
     },
     "MaterialDes.265010": {
-      "zh": "用于提升迷声夜袭的叠忆等级。",
-      "vi": "Dùng để nâng cấp Đột Phá cho Thanh Âm Mê Hoặc Đêm Đột Kích.",
-      "en": "Used to raise the Breakthrough level of Night Raid of Bewitching Sound."
+      "zh": "用于提升惊魂玩具屋的叠忆等级。",
+      "vi": "Dùng để nâng cấp Đột Phá cho Nhà Đồ Chơi Kinh Hồn.",
+      "en": "Used to raise the Breakthrough level of Toy House of Terror."
     },
     "MaterialDes.265011": {
       "zh": "用于提升甜心喵喵的叠忆等级。",
@@ -1932,9 +1932,9 @@
       "en": "Spring Blooms on the Curtain"
     },
     "SubCardName.501001": {
-      "zh": "迷声夜袭",
-      "vi": "Thanh Âm Mê Hoặc Đêm Đột Kích",
-      "en": "Night Raid of Bewitching Sound"
+      "zh": "惊魂玩具屋",
+      "vi": "Nhà Đồ Chơi Kinh Hồn",
+      "en": "Toy House of Terror"
     },
     "TaskDes_1002": {
       "zh": "在商店购买一次物品",

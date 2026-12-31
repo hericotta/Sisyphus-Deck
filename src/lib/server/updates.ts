@@ -143,6 +143,27 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'coviello-tidemark-new-name',
+    date: '2026-12-31',
+    title: {
+      vi: 'Tên mới cho Vết Triều của Coviello',
+      en: 'A new name for Coviello\'s Tidemark',
+      ja: 'コヴィエロの汐痕の新しい名前',
+      ru: 'Новое название Следа прилива Ковьелло',
+      zh: '科维耶洛的汐痕更名'
+    },
+    points: [
+      {
+        vi: 'Theo văn bản mới nhất của game, Vết Triều này và trang phục đi kèm nay tên là "Nhà Đồ Chơi Kinh Hồn", thay cho "Thanh Âm Mê Hoặc Đêm Đột Kích".',
+        en: 'Following the latest text of the game, the Tidemark and its outfit are now called "Toy House of Terror" instead of "Night Raid of Bewitching Sound".',
+        ja: 'ゲームの最新テキストに合わせ、この汐痕と衣装の名前を「惑わす声の夜襲」から「戦慄のトイハウス」に変更しました。',
+        ru: 'По новейшим текстам игры След прилива и его наряд теперь называются «Игрушечный дом ужасов», а не «Ночной налёт чарующих звуков».',
+        zh: '依照游戏最新文本，该汐痕及其时装现名为“惊魂玩具屋”，不再使用“迷声夜袭”。'
+      }
+    ],
+    link: { href: '/tidemarks/501001', label: { vi: 'Xem Vết Triều', en: 'Open the Tidemark', ja: '汐痕を見る', ru: 'Открыть След прилива', zh: '查看汐痕' } }
+  },
+  {
     id: 'enemies-spring-stages',
     date: '2026-12-31',
     title: {
