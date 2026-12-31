@@ -4,7 +4,6 @@
  */
 import { splashBase } from '../art.ts';
 import type { Needs } from '../types.ts';
-import { WITHHELD } from '../withheld.ts';
 
 /**
  * Their figure in the story, Tachie_{name}. The sheet of Lu Wuyuan holds a second, hornless copy in
@@ -51,7 +50,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
     const subIds = new Set(subCardRows.map((row) => row.ID));
     const placeholderText = (zh: string) => !zh || /^[？?\s]+$/.test(zh) || /描述$|^待(?:文案|补)$/.test(zh.trim());
     const field = (key: string, released: Set<string>) => {
-      if (!zhMap.has(key) || WITHHELD.has(key)) return null;
+      if (!zhMap.has(key)) return null;
       const zh = String(zhMap.get(key));
       if (placeholderText(zh) || released.has(zh)) return null;
       return gameText(key);
