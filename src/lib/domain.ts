@@ -75,7 +75,7 @@ export const domains: Domain[] = [
       { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'calendar' },
       {
         // Both routes live here: the permanent Shallow Survey and the seasonal
-        // (limited-time) Perilous Rift.
+        // (limited-time) Perilous Abyss, 极危裂脉 until 2026-12-31: its address keeps the old name.
         href: '/abyss',
         labelKey: 'nav.abyss',
         icon: 'abyss',

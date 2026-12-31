@@ -1,7 +1,133 @@
 {
- "schemaVersion": 1,
- "source": "The game's own spawn settings (MonsterSpawnManager, one per battlefield), read on 2026-12-29.",
- "note": "Battlefield → its waves → Monster.DataName → how many appear. Built by scripts/archive/import-waves.ts.",
+ "schemaVersion": 2,
+ "source": "The game's own spawn settings (MonsterSpawnManager, one per battlefield), read on 2026-12-31.",
+ "note": "battlefields: Stage.ID → battlefield. tables: battlefield → its waves → Monster.DataName → how many appear. Built by scripts/archive/import-waves.ts.",
+ "battlefields": {
+  "1002": "MSMMain0002_BossCavern",
+  "1004": "MSMMain0004_SisyphusDeck",
+  "1006": "MSMMain0006_SisyphusDeck",
+  "1007": "MSMMain0008",
+  "1008": "MSMMain0008",
+  "1009": "MSMMain0009",
+  "2002": "MSMMain1002",
+  "2003": "MSMMain1003",
+  "2005": "MSMMain1005",
+  "2006": "MSMMain1006",
+  "2007": "MSMMain1007",
+  "2009": "MSMMain1009",
+  "2010": "MSMMain1010_NovaCouncil",
+  "2011": "MSMMain1011_NovaCouncil",
+  "2012": "MSMMain1012_NovaCouncil",
+  "2013": "MSMMain1013_NovaCouncil",
+  "3002": "MSMMain2002_VicStreet3Day",
+  "3003": "MSMMain2003_VicStreet3Day",
+  "3004": "MSMMain2004_VicStreet3Day",
+  "3006": "MSMMain2006_VicStreet3Day",
+  "3007": "MSMMain2007_VicStreet3Day",
+  "3008": "MSMMain2008_VicStreet3Day",
+  "3010": "MSMMain2010_VicStreet3Night",
+  "3011": "MSMMain2011_VicStreet3Night",
+  "3012": "MSMMain2012_VicStreet3Night",
+  "3014": "MSMMain2014_VicStreet3Night",
+  "3015": "MSMMain2015_VicStreet3Night",
+  "3016": "MSMMain2016_VicStreet3Night",
+  "4002": "MSMMain3002_VicStreet3Night",
+  "4003": "MSMMain3003",
+  "4004": "MSMMain3004",
+  "4006": "MSMMain3006",
+  "4007": "MSMMain3007",
+  "4008": "MSMMain3008",
+  "4010": "MSMMain3010",
+  "4011": "MSMMain3011",
+  "4012": "MSMMain3012_Circus",
+  "4014": "MSMMain3014_Circus",
+  "4015": "MSMMain3015_Circus",
+  "4016": "MSMMain3016_Circus",
+  "4018": "MSMMain3018_Circus",
+  "4019": "MSMMain3019_Circus",
+  "4020": "MSMMain3020_Circus",
+  "100101": "MSMAbyss100101",
+  "100102": "MSMAbyss100102",
+  "100103": "MSMAbyss100103",
+  "100104": "MSMAbyss100104",
+  "100105": "MSMAbyss100105",
+  "100106": "MSMAbyss100106",
+  "100107": "MSMAbyss100107",
+  "100108": "MSMAbyss100108",
+  "100109": "MSMAbyss100109",
+  "100110": "MSMAbyss100110",
+  "100111": "MSMAbyss100109",
+  "100112": "MSMAbyss100110",
+  "100201": "MSMAbyss100101",
+  "100202": "MSMAbyss100102",
+  "100203": "MSMAbyss100103",
+  "100204": "MSMAbyss100104",
+  "100205": "MSMAbyss100105",
+  "100206": "MSMAbyss100106",
+  "100207": "MSMAbyss100107",
+  "100208": "MSMAbyss100108",
+  "100209": "MSMAbyss100109",
+  "100210": "MSMAbyss100110",
+  "100211": "MSMAbyss100109",
+  "100212": "MSMAbyss100110",
+  "200101": "MSMResDungeonGoldRooftop",
+  "200102": "MSMResDungeonGoldRooftop",
+  "200103": "MSMResDungeonGoldRooftop",
+  "200104": "MSMResDungeonGoldRooftop",
+  "200105": "MSMResDungeonGoldRooftop",
+  "200201": "MSMResDungeonPollutionDeck",
+  "200202": "MSMResDungeonPollutionDeck",
+  "200203": "MSMResDungeonPollutionDeck",
+  "200204": "MSMResDungeonPollutionDeck",
+  "200205": "MSMResDungeonPollutionDeck",
+  "200301": "MSMResDungeonBreakStreet",
+  "200302": "MSMResDungeonBreakStreet",
+  "200303": "MSMResDungeonBreakStreet",
+  "200304": "MSMResDungeonBreakStreet",
+  "200305": "MSMResDungeonBreakStreet",
+  "200306": "MSMResDungeonBreakStreet",
+  "200401": "MSMResDungeonTalent",
+  "200402": "MSMResDungeonTalent",
+  "200403": "MSMResDungeonTalent",
+  "200404": "MSMResDungeonTalent",
+  "200405": "MSMResDungeonTalent",
+  "200501": "MSMResDungeonEquipBlock07",
+  "200502": "MSMResDungeonEquipBlock07",
+  "200503": "MSMResDungeonEquipBlock07",
+  "200504": "MSMResDungeonEquipBlock07",
+  "200505": "MSMResDungeonEquipBlock07",
+  "200506": "MSMResDungeonEquipBlock07",
+  "10000101": "MSMActA1N01_VicStreet3Day",
+  "10000102": "MSMActA1N02_VicStreet3Day",
+  "10000103": "MSMActA1N03_VicStreet3Day",
+  "10000104": "MSMActA1N04_VicStreet3Day",
+  "10000105": "MSMActA1N05_VicStreet3Day",
+  "10000106": "MSMActA1N06_VicStreet3Day",
+  "10000107": "MSMActA1N07_VicStreet3Day",
+  "10000108": "MSMActA1N08_VicStreet3Day",
+  "10000109": "MSMActA1N09_VicStreet3Day",
+  "10000110": "MSMActA1N10_VicStreet3Day",
+  "10000111": "MSMActA1N11_VicStreet3Day",
+  "10000112": "MSMActA1N12_VicStreet3Day",
+  "10000113": "MSMActA1N13_VicStreet3Day",
+  "10000114": "MSMActA1N14_VicStreet3Day",
+  "10000115": "MSMActA1N15_VicStreet3Day",
+  "10000201": "MSMActA1H01_VicStreet3Night",
+  "10000202": "MSMActA1H02_VicStreet3Night",
+  "10000203": "MSMActA1H03_VicStreet3Night",
+  "10000204": "MSMActA1H04_VicStreet3Night",
+  "10000205": "MSMActA1H05_VicStreet3Night",
+  "10000206": "MSMActA1H06_VicStreet3Night",
+  "10000207": "MSMActA1H07_VicStreet3Night",
+  "10000208": "MSMActA1H08_VicStreet3Night",
+  "10000209": "MSMActA1H09_VicStreet3Night",
+  "10000210": "MSMActA1H10_VicStreet3Night",
+  "10000211": "MSMActA1H11_VicStreet3Night",
+  "10000212": "MSMActA1H12_VicStreet3Night",
+  "10000213": "MSMActA1H13_VicStreet3Night",
+  "10000214": "MSMActA1H14_VicStreet3Night",
+  "10000215": "MSMActA1H15_VicStreet3Night"
+ },
  "tables": {
   "MSMAbyss100101": [
    {
@@ -121,16 +247,409 @@
     "Guiyi_data": 1
    }
   ],
-  "MSMMain0002": [
+  "MSMActA1H01_VicStreet3Night": [
    {
-    "Octako_data": 2
+    "Lantern_data": 4,
+    "StoneMan_data": 1
    },
    {
-    "Fireman_data": 1,
-    "Octako_data": 5
+    "BRabbit_data": 2,
+    "Lantern_data": 2,
+    "StoneMan_data": 1,
+    "GoldToad_data": 1
    }
   ],
-  "MSMMain0004": [
+  "MSMActA1H02_VicStreet3Night": [
+   {
+    "StoneMan_data": 3,
+    "GoldToad_data": 2
+   },
+   {
+    "StoneMan_data": 2,
+    "GoldToad_data": 2,
+    "BRabbit_data": 2
+   }
+  ],
+  "MSMActA1H03_VicStreet3Night": [
+   {
+    "Lantern_data": 3,
+    "GoldToad_data": 2,
+    "StoneMan_data": 1
+   },
+   {
+    "StoneMan_data": 2,
+    "GoldToad_data": 3,
+    "HeixinTanfan_data": 1
+   }
+  ],
+  "MSMActA1H04_VicStreet3Night": [
+   {
+    "StoneMan_data": 3,
+    "Lantern_data": 2,
+    "GoldToad_data": 1
+   },
+   {
+    "BRabbit_data": 3,
+    "GoldToad_data": 2
+   },
+   {
+    "StoneMan_data": 3,
+    "GoldToad_data": 2,
+    "HeixinTanfan_data": 1
+   }
+  ],
+  "MSMActA1H05_VicStreet3Night": [
+   {
+    "Lantern_data": 6
+   },
+   {
+    "Lantern_data": 4,
+    "BRabbit_data": 2
+   },
+   {
+    "Lantern_data": 4,
+    "GoldToad_data": 2,
+    "Scarecrow_data": 1
+   }
+  ],
+  "MSMActA1H06_VicStreet3Night": [
+   {
+    "StoneMan_data": 3,
+    "Lantern_data": 3
+   },
+   {
+    "Lantern_data": 3,
+    "Pumpkin_data": 1,
+    "StoneMan_data": 1,
+    "Tideng_data": 1
+   },
+   {
+    "Lantern_data": 3,
+    "StoneMan_data": 2,
+    "Scarecrow_data": 1,
+    "Tideng_data": 1
+   }
+  ],
+  "MSMActA1H07_VicStreet3Night": [
+   {
+    "StoneMan_data": 2,
+    "GoldToad_data": 4
+   },
+   {
+    "Lantern_data": 3,
+    "Tideng_data": 1,
+    "Scientist_data": 1
+   },
+   {
+    "Lantern_data": 3,
+    "BRabbit_data": 2,
+    "Tideng_data": 1
+   }
+  ],
+  "MSMActA1H08_VicStreet3Night": [
+   {
+    "Lantern_data": 3,
+    "StoneMan_data": 2,
+    "Guiyi_data": 1,
+    "Tideng_data": 1
+   },
+   {
+    "Tideng_data": 2,
+    "BossXqyz_data": 1
+   }
+  ],
+  "MSMActA1H09_VicStreet3Night": [
+   {
+    "Lantern_data": 3,
+    "HotPot_data": 2
+   },
+   {
+    "Lantern_data": 2,
+    "HotPot_data": 2,
+    "BRabbit_data": 2
+   }
+  ],
+  "MSMActA1H10_VicStreet3Night": [
+   {
+    "Lantern_data": 2,
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2
+   },
+   {
+    "Lantern_data": 2,
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2
+   }
+  ],
+  "MSMActA1H11_VicStreet3Night": [
+   {
+    "HeixinTanfan_data": 2,
+    "Lantern_data": 2,
+    "HotPot_data": 2
+   },
+   {
+    "BRabbit_data": 4,
+    "HotPot_data": 2
+   },
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 4
+   }
+  ],
+  "MSMActA1H12_VicStreet3Night": [
+   {
+    "StoneMan_data": 4,
+    "HotPot_data": 2,
+    "Scarecrow_data": 1
+   },
+   {
+    "StoneMan_data": 3,
+    "HeixinTanfan_data": 2,
+    "Pianzi_data": 1
+   },
+   {
+    "StoneMan_data": 4,
+    "Pianzi_data": 1,
+    "HotPot_data": 2,
+    "BYMerchant_data": 1
+   }
+  ],
+  "MSMActA1H13_VicStreet3Night": [
+   {
+    "Lantern_data": 2,
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2
+   },
+   {
+    "HeixinTanfan_data": 2,
+    "HotPot_data": 2,
+    "Pianzi_data": 1
+   },
+   {
+    "HeixinTanfan_data": 2,
+    "BRabbit_data": 3,
+    "RRabbit_data": 1
+   }
+  ],
+  "MSMActA1H14_VicStreet3Night": [
+   {
+    "Lantern_data": 3,
+    "HotPot_data": 2,
+    "HeixinTanfan_data": 1
+   },
+   {
+    "HeixinTanfan_data": 2,
+    "Pianzi_data": 1,
+    "Pumpkin_data": 1,
+    "HotPot_data": 2
+   },
+   {
+    "Lantern_data": 2,
+    "HeixinTanfan_data": 2,
+    "HotPot_data": 3,
+    "Pianzi_data": 1
+   }
+  ],
+  "MSMActA1H15_VicStreet3Night": [
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2,
+    "Scarecrow_data": 1,
+    "Pianzi_data": 1
+   },
+   {
+    "HeixinTanfan_data": 2,
+    "Pumpkin_data": 1,
+    "BossXqyz_data": 1,
+    "Pianzi_data": 1
+   }
+  ],
+  "MSMActA1N01_VicStreet3Day": [
+   {
+    "Lantern_data": 3
+   },
+   {
+    "Lantern_data": 2,
+    "StoneMan_data": 1
+   }
+  ],
+  "MSMActA1N02_VicStreet3Day": [
+   {
+    "StoneMan_data": 3,
+    "GoldToad_data": 1
+   },
+   {
+    "StoneMan_data": 2,
+    "GoldToad_data": 2
+   }
+  ],
+  "MSMActA1N03_VicStreet3Day": [
+   {
+    "Lantern_data": 2,
+    "StoneMan_data": 1,
+    "GoldToad_data": 1
+   },
+   {
+    "StoneMan_data": 2,
+    "GoldToad_data": 2
+   }
+  ],
+  "MSMActA1N04_VicStreet3Day": [
+   {
+    "StoneMan_data": 3,
+    "GoldToad_data": 1
+   },
+   {
+    "StoneMan_data": 3,
+    "GoldToad_data": 2
+   }
+  ],
+  "MSMActA1N05_VicStreet3Day": [
+   {
+    "Lantern_data": 5
+   },
+   {
+    "Lantern_data": 5,
+    "GoldToad_data": 2
+   }
+  ],
+  "MSMActA1N06_VicStreet3Day": [
+   {
+    "StoneMan_data": 3,
+    "Lantern_data": 2
+   },
+   {
+    "Lantern_data": 3,
+    "StoneMan_data": 1,
+    "Tideng_data": 1
+   },
+   {
+    "Lantern_data": 3,
+    "StoneMan_data": 2,
+    "Tideng_data": 1
+   }
+  ],
+  "MSMActA1N07_VicStreet3Day": [
+   {
+    "GoldToad_data": 5
+   },
+   {
+    "Lantern_data": 3,
+    "Tideng_data": 1
+   },
+   {
+    "Lantern_data": 3,
+    "Tideng_data": 1
+   }
+  ],
+  "MSMActA1N08_VicStreet3Day": [
+   {
+    "Lantern_data": 3,
+    "Tideng_data": 1
+   },
+   {
+    "Tideng_data": 2,
+    "BossXqyz_data": 1
+   }
+  ],
+  "MSMActA1N09_VicStreet3Day": [
+   {
+    "Lantern_data": 3,
+    "HotPot_data": 1
+   },
+   {
+    "Lantern_data": 2,
+    "HotPot_data": 2
+   }
+  ],
+  "MSMActA1N10_VicStreet3Day": [
+   {
+    "Lantern_data": 2,
+    "HeixinTanfan_data": 2,
+    "HotPot_data": 2
+   },
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 1
+   }
+  ],
+  "MSMActA1N11_VicStreet3Day": [
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2
+   },
+   {
+    "HeixinTanfan_data": 2,
+    "HotPot_data": 4
+   }
+  ],
+  "MSMActA1N12_VicStreet3Day": [
+   {
+    "StoneMan_data": 3,
+    "HotPot_data": 1
+   },
+   {
+    "StoneMan_data": 3,
+    "HeixinTanfan_data": 2,
+    "Pianzi_data": 1
+   },
+   {
+    "StoneMan_data": 5,
+    "Pianzi_data": 1,
+    "HotPot_data": 2
+   }
+  ],
+  "MSMActA1N13_VicStreet3Day": [
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2
+   },
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2,
+    "Pianzi_data": 1
+   },
+   {
+    "HeixinTanfan_data": 4,
+    "HotPot_data": 1,
+    "Pianzi_data": 1
+   }
+  ],
+  "MSMActA1N14_VicStreet3Day": [
+   {
+    "Lantern_data": 3,
+    "HotPot_data": 2
+   },
+   {
+    "HeixinTanfan_data": 3,
+    "Pianzi_data": 1,
+    "HotPot_data": 2
+   },
+   {
+    "Lantern_data": 2,
+    "HeixinTanfan_data": 2,
+    "HotPot_data": 2,
+    "Pianzi_data": 1
+   }
+  ],
+  "MSMActA1N15_VicStreet3Day": [
+   {
+    "HeixinTanfan_data": 3,
+    "HotPot_data": 2,
+    "Pianzi_data": 1
+   },
+   {
+    "HeixinTanfan_data": 2,
+    "BossXqyz_data": 1,
+    "Pianzi_data": 1
+   }
+  ],
+  "MSMMain0002_BossCavern": [
+   {
+    "BossXqyz02_data": 1
+   }
+  ],
+  "MSMMain0004_SisyphusDeck": [
    {
     "Garbage_data": 2,
     "Octako_data": 2
@@ -143,7 +662,7 @@
     "Octako_data": 6
    }
   ],
-  "MSMMain0006": [
+  "MSMMain0006_SisyphusDeck": [
    {
     "Fireman_data": 1,
     "Cutterfish_data": 2,
@@ -233,7 +752,7 @@
     "Rifer_data": 3
    },
    {
-    "MimirockHermit_data": 1,
+    "Yanjiuyuan_data": 1,
     "Mercenary_data": 2,
     "Rifer_data": 7
    }
@@ -248,7 +767,7 @@
     "Rifer_data": 1
    }
   ],
-  "MSMMain1010": [
+  "MSMMain1010_NovaCouncil": [
    {
     "Armorman_data": 3,
     "Rifer_data": 3
@@ -258,7 +777,7 @@
     "Rifer_data": 2
    }
   ],
-  "MSMMain1011": [
+  "MSMMain1011_NovaCouncil": [
    {
     "Armorman_data": 2,
     "Rifer_data": 3
@@ -268,7 +787,7 @@
     "Rifer_data": 4
    }
   ],
-  "MSMMain1012": [
+  "MSMMain1012_NovaCouncil": [
    {
     "Armorman_data": 3,
     "Rifer_data": 2
@@ -280,29 +799,27 @@
     "Scientist_data": 1
    },
    {
-    "Armorman_data": 2,
-    "Flamethrower_data": 2,
-    "Rifer_data": 1,
-    "Scientist_data": 2
+    "Main112Fang_data": 1,
+    "Main112Ricochet_data": 1,
+    "Rifer_data": 2
    }
   ],
-  "MSMMain1013": [
+  "MSMMain1013_NovaCouncil": [
    {
     "Flamethrower_data": 2
    },
    {
     "MimirockHermit_data": 1,
     "Flamethrower_data": 2,
-    "Runppini_data": 2
+    "Rifer_data": 2
    },
    {
-    "MimirockHermit_data": 1,
-    "Flamethrower_data": 5,
-    "Runppini_data": 2,
-    "Scientist_data": 2
+    "NovaOfficer_data": 1,
+    "Flamethrower_data": 3,
+    "Rifer_data": 3
    }
   ],
-  "MSMMain2002": [
+  "MSMMain2002_VicStreet3Day": [
    {
     "BKnife_data": 2,
     "IGuns_data": 2
@@ -316,7 +833,7 @@
     "IGuns_data": 12
    }
   ],
-  "MSMMain2003": [
+  "MSMMain2003_VicStreet3Day": [
    {
     "BKnife_data": 1,
     "IGuns_data": 2
@@ -326,31 +843,31 @@
     "IGuns_data": 4
    }
   ],
-  "MSMMain2004": [
+  "MSMMain2004_VicStreet3Day": [
    {
-    "Armorman_data": 3,
+    "Candle_data": 3,
     "IGuns_data": 2
    },
    {
-    "Armorman_data": 3,
+    "Candle_data": 3,
     "IGuns_data": 4
    }
   ],
-  "MSMMain2006": [
+  "MSMMain2006_VicStreet3Day": [
    {
-    "Fireman_data": 2,
+    "Candle_data": 2,
     "Flamethrower_data": 1
    },
    {
-    "Fireman_data": 2,
+    "Candle_data": 2,
     "Flamethrower_data": 1
    },
    {
-    "Fireman_data": 3,
+    "Candle_data": 3,
     "Flamethrower_data": 1
    }
   ],
-  "MSMMain2007": [
+  "MSMMain2007_VicStreet3Day": [
    {
     "BKnife_data": 3,
     "IGuns_data": 2
@@ -362,32 +879,32 @@
    },
    {
     "BKnife_data": 3,
-    "GKnight_data": 1,
+    "Ditoushe_data": 1,
     "IGuns_data": 2
    }
   ],
-  "MSMMain2008": [
+  "MSMMain2008_VicStreet3Day": [
    {
-    "Fireman_data": 3,
+    "Coffin_data": 3,
     "IGuns_data": 4
    },
    {
-    "Fireman_data": 2,
+    "Coffin_data": 2,
     "IGuns_data": 2
    }
   ],
-  "MSMMain2010": [
+  "MSMMain2010_VicStreet3Night": [
    {
     "BKnife_data": 2,
-    "Cutterfish_data": 2
+    "Candle_data": 2
    },
    {
     "BKnife_data": 3,
-    "Cutterfish_data": 2,
+    "Candle_data": 2,
     "IGuns_data": 2
    }
   ],
-  "MSMMain2011": [
+  "MSMMain2011_VicStreet3Night": [
    {
     "BKnife_data": 3,
     "IGuns_data": 2
@@ -398,26 +915,29 @@
    },
    {
     "BKnife_data": 2,
-    "IGuns_data": 2
+    "Candle_data": 1,
+    "IGuns_data": 1
    }
   ],
-  "MSMMain2012": [
+  "MSMMain2012_VicStreet3Night": [
    {
-    "Mercenary_data": 1,
+    "Coffin_data": 1,
     "IGuns_data": 3
    },
    {
+    "IGuns_data": 1,
+    "BRabbit_data": 2,
+    "Coffin_data": 1,
+    "Scarecrow_data": 1
+   },
+   {
+    "BRabbit_data": 2,
+    "Coffin_data": 1,
     "IGuns_data": 2,
-    "BRabbit_data": 2,
-    "Mercenary_data": 1
-   },
-   {
-    "BRabbit_data": 2,
-    "Mercenary_data": 1,
-    "IGuns_data": 3
+    "Scarecrow_data": 1
    }
   ],
-  "MSMMain2014": [
+  "MSMMain2014_VicStreet3Night": [
    {
     "BRabbit_data": 3,
     "IGuns_data": 2
@@ -430,62 +950,61 @@
    {
     "BRabbit_data": 2,
     "BKnife_data": 2,
-    "IGuns_data": 3
+    "IGuns_data": 2,
+    "HunterDuck_data": 1
    }
   ],
-  "MSMMain2015": [
+  "MSMMain2015_VicStreet3Night": [
    {
     "BDark_data": 1,
     "IGuns_data": 3,
-    "Runppini_data": 2
-   },
-   {
-    "BDark_data": 2,
-    "IGuns_data": 2,
-    "Runppini_data": 1
+    "Coffin_data": 2
    },
    {
     "BDark_data": 1,
+    "BKnife_data": 1,
     "IGuns_data": 2,
-    "Runppini_data": 1,
-    "Rifer_data": 1
+    "Coffin_data": 1
+   },
+   {
+    "Guishen215_data": 1,
+    "IGuns_data": 3,
+    "Pumpkin_data": 1
    }
   ],
-  "MSMMain2016": [
+  "MSMMain2016_VicStreet3Night": [
    {
     "BYMerchant_data": 1,
     "IGuns_data": 3
    },
    {
-    "WraithKit_data": 3,
-    "IGuns_data": 1,
-    "Runppini_data": 1
+    "IGuns_data": 4,
+    "Pumpkin_data": 1
    },
    {
-    "WraithKit_data": 1,
-    "BYMerchant_data": 1,
-    "IGuns_data": 3,
-    "Runppini_data": 1
+    "IGuns_data": 4,
+    "Ditoushe_data": 1,
+    "Coffin_data": 1
    }
   ],
-  "MSMMain3002": [
+  "MSMMain3002_VicStreet3Night": [
    {
-    "Garbage_data": 2,
+    "Coffin_data": 2,
     "BKnife_data": 3,
     "IGuns_data": 3
    },
    {
-    "Garbage_data": 3,
+    "Coffin_data": 3,
     "BKnife_data": 2,
     "IGuns_data": 3
    }
   ],
   "MSMMain3003": [
    {
-    "Armorman_data": 3
+    "Candle_data": 3
    },
    {
-    "Armorman_data": 2,
+    "Candle_data": 2,
     "IGuns_data": 4
    }
   ],
@@ -496,25 +1015,26 @@
     "IGuns_data": 2
    },
    {
-    "BRabbit_data": 3,
+    "BRabbit_data": 2,
+    "HunterDuck_data": 1,
     "BKnife_data": 2
    }
   ],
   "MSMMain3006": [
    {
     "BKnife_data": 2,
-    "Mercenary_data": 1,
-    "Octako_data": 2
+    "Candle_data": 1,
+    "Coffin_data": 2
    },
    {
-    "Mercenary_data": 1,
+    "Candle_data": 1,
     "BKnife_data": 2,
-    "Octako_data": 2
+    "Coffin_data": 2
    },
    {
     "BKnife_data": 1,
-    "Mercenary_data": 4,
-    "Octako_data": 2
+    "Candle_data": 4,
+    "Coffin_data": 2
    }
   ],
   "MSMMain3007": [
@@ -525,24 +1045,24 @@
    {
     "BKnife_data": 1,
     "IGuns_data": 2,
-    "Rifer_data": 3
+    "Candle_data": 3
    },
    {
     "BKnife_data": 3,
-    "Rifer_data": 2,
+    "Candle_data": 2,
     "IGuns_data": 1
    }
   ],
   "MSMMain3008": [
    {
     "BKnife_data": 3,
-    "Guiyi_data": 1,
-    "Runppini_data": 1
+    "IGuns_data": 1,
+    "Pumpkin_data": 1
    },
    {
     "BKnife_data": 4,
     "Guiyi_data": 1,
-    "Runppini_data": 1
+    "Coffin_data": 1
    }
   ],
   "MSMMain3010": [
@@ -551,76 +1071,76 @@
     "IGuns_data": 2
    },
    {
-    "BRabbit_data": 2,
-    "RRabbit_data": 2,
+    "BRabbit_data": 3,
+    "Guishen_data": 1,
     "IGuns_data": 2
    }
   ],
   "MSMMain3011": [
    {
-    "Garbage_data": 2,
+    "BRabbit_data": 2,
     "BKnife_data": 2,
     "IGuns_data": 3
    },
    {
-    "Garbage_data": 3,
+    "BRabbit_data": 3,
     "BKnife_data": 2,
     "IGuns_data": 2
    },
    {
-    "Garbage_data": 3,
+    "BRabbit_data": 3,
     "IGuns_data": 4
    }
   ],
-  "MSMMain3012": [
+  "MSMMain3012_Circus": [
    {
-    "Armorman_data": 2,
-    "Cutterfish_data": 2,
-    "Octako_data": 2
+    "Candle_data": 2,
+    "BRabbit_data": 2,
+    "IGuns_data": 2
    },
    {
-    "Armorman_data": 3,
-    "Cutterfish_data": 3,
-    "Octako_data": 2
+    "Candle_data": 3,
+    "BRabbit_data": 3,
+    "IGuns_data": 2
    },
    {
-    "Armorman_data": 5,
-    "Cutterfish_data": 3,
-    "Octako_data": 3
+    "Candle_data": 5,
+    "BRabbit_data": 3,
+    "IGuns_data": 3
    }
   ],
-  "MSMMain3014": [
+  "MSMMain3014_Circus": [
    {
-    "Mercenary_data": 3,
+    "Candle_data": 3,
     "BKnife_data": 2,
     "IGuns_data": 3
    },
    {
-    "Mercenary_data": 2,
+    "Candle_data": 2,
     "BKnife_data": 3,
     "IGuns_data": 2
    },
    {
-    "Mercenary_data": 1,
+    "Candle_data": 1,
     "BKnife_data": 2,
     "IGuns_data": 3
    }
   ],
-  "MSMMain3015": [
+  "MSMMain3015_Circus": [
    {
-    "Garbage_data": 3,
-    "Octako_data": 5
+    "BKnife_data": 3,
+    "Coffin_data": 5
    },
    {
-    "Garbage_data": 5,
-    "Octako_data": 3
+    "BKnife_data": 5,
+    "Coffin_data": 3
    },
    {
-    "Garbage_data": 2,
-    "Octako_data": 5
+    "BKnife_data": 2,
+    "Coffin_data": 5
    }
   ],
-  "MSMMain3016": [
+  "MSMMain3016_Circus": [
    {
     "BKnife_data": 3,
     "GKnight_data": 1
@@ -631,26 +1151,28 @@
    },
    {
     "BKnife_data": 3,
-    "GKnight_data": 2,
-    "Guiyi_data": 1
+    "GKnight_data": 1,
+    "Candle_data": 1,
+    "IGuns_data": 1
    }
   ],
-  "MSMMain3018": [
+  "MSMMain3018_Circus": [
    {
     "BDark_data": 1,
     "IGuns_data": 3
    },
    {
-    "GKnight_data": 2,
+    "GKnight_data": 1,
+    "Candle_data": 1,
     "IGuns_data": 5
    },
    {
     "BDark_data": 1,
     "IGuns_data": 3,
-    "GKnight_data": 1
+    "Candle_data": 1
    }
   ],
-  "MSMMain3019": [
+  "MSMMain3019_Circus": [
    {
     "BRabbit_data": 2,
     "BKnife_data": 1,
@@ -659,10 +1181,10 @@
    {
     "BRabbit_data": 2,
     "BKnife_data": 4,
-    "RRabbit_data": 1
+    "Ditoushe_data": 1
    }
   ],
-  "MSMMain3020": [
+  "MSMMain3020_Circus": [
    {
     "BRabbit_data": 2,
     "RRabbit_data": 1,
@@ -674,20 +1196,29 @@
     "IGuns_data": 3
    },
    {
-    "RRabbit_data": 2,
-    "BRabbit_data": 1,
+    "Guishen_data": 1,
+    "BRabbit_data": 2,
     "IGuns_data": 5
    }
   ],
-  "MSMResDungeonGold": [
+  "MSMResDungeonBreakStreet": [
    {
-    "RDPollutionBoss_data": 1,
-    "RDGoldFang_data": 1
+    "Landuo_data": 1
    }
   ],
-  "MSMResDungeonPollution": [
+  "MSMResDungeonEquipBlock07": [
    {
-    "RDUpgradeBoss_data": 1
+    "BossFennu_data": 1
+   }
+  ],
+  "MSMResDungeonGoldRooftop": [
+   {
+    "BossLiexi_data": 1
+   }
+  ],
+  "MSMResDungeonPollutionDeck": [
+   {
+    "Wuran_data": 1
    }
   ],
   "MSMResDungeonTalent": [

@@ -10735,6 +10735,1906 @@
    "zh": "领航者受邀来到科维耶洛住着33位布偶家人的房间，帮西比尔装回眼睛。科维耶洛红着耳根躲到半月形沙发后偷偷缝补，却被领航者撞破不擅针线的笨拙模样，最终放心地将西比尔交到领航者手中。",
    "vi": "Bạn được mời đến căn phòng Coviello sống cùng 33 thành viên gia đình thú bông để giúp gắn lại mắt cho Sibyl. Coviello đỏ cả tai, nấp sau chiếc sofa hình bán nguyệt lén khâu vá, nhưng vẫn bị bạn bắt gặp dáng vẻ vụng về vì không thạo kim chỉ. Cuối cùng, anh yên tâm giao Sibyl vào tay bạn.",
    "en": "You are invited to the room Coviello shares with his family of 33 dolls, to help put Sibyl's eye back in. With his ears burning red, Coviello hides behind the crescent-shaped sofa to do the sewing in secret, but you catch him being clumsy with a needle. In the end, he entrusts Sibyl to your hands."
+  },
+  "VoiceDes.400901": {
+   "zh": "「骑士」应该首先忠于上帝，其次是国王，但我名为「错误」（Fault），所以只忠诚于自己，不过还是很乐意为你效劳，领航者。",
+   "vi": "\"Kỵ sĩ\" thì trước hết phải trung thành với Chúa, sau đó là nhà vua. Nhưng tên tôi là \"Sai Lầm\" (Fault), nên tôi chỉ trung thành với chính mình. Dù vậy, tôi vẫn rất sẵn lòng phục vụ cậu, Người Dẫn Lối.",
+   "en": "A \"knight\" should be loyal first to God, then to the king. But my name is \"Fault\", so I am loyal only to myself. Still, I am more than happy to serve you, Navigator."
+  },
+  "VoiceDes.400902": {
+   "zh": "早起并不能提升效率，只是骑士团为了磋磨我们的自由意志，而专门设立的「酷刑」罢了。不过在脱离骑士团后，我偶尔也会自己选择早起，毕竟要是能见到想见的人，这点困意也算不了什么。",
+   "vi": "Dậy sớm chẳng giúp làm việc hiệu quả hơn, nó chỉ là một thứ \"cực hình\" mà Đoàn Kỵ Sĩ bày ra để bào mòn ý chí tự do của chúng tôi thôi. Có điều từ khi rời đoàn, thỉnh thoảng tôi cũng tự chọn dậy sớm. Nếu được gặp người mình muốn gặp thì chút buồn ngủ này có đáng gì đâu.",
+   "en": "Getting up early doesn't make anyone more efficient. It's just a \"torture\" the Order of Knights devised to grind down our free will. Since I left the Order, though, I sometimes choose to rise early myself. If it means seeing someone I want to see, a little sleepiness is nothing."
+  },
+  "VoiceDes.400903": {
+   "zh": "居然会在这个时间见到你……没什么，我只是有点意外，也有点庆幸。嗯，我一向有话直说。",
+   "vi": "Không ngờ lại gặp cậu vào giờ này… Không có gì, tôi chỉ hơi bất ngờ, và cũng hơi thấy may mắn. Ừ, trước giờ tôi vẫn nghĩ gì nói nấy.",
+   "en": "I didn't expect to see you at this hour… It's nothing. I'm just a little surprised, and a little glad. Yes, I always say what I think."
+  },
+  "VoiceDes.400904": {
+   "zh": "困了就去睡，有我守着，绝不会有人敢来打扰你。",
+   "vi": "Buồn ngủ thì đi ngủ đi. Có tôi canh ở đây, tuyệt đối không ai dám đến làm phiền cậu.",
+   "en": "If you're sleepy, go to sleep. With me standing guard, no one will dare disturb you."
+  },
+  "VoiceDes.400908": {
+   "zh": "之前收到的不是封地就是爵位，这次……也算是别出心裁的礼物了。",
+   "vi": "Trước đây thứ tôi nhận được không phải lãnh địa thì cũng là tước vị. Còn lần này… cũng tính là một món quà độc đáo đấy.",
+   "en": "What I used to receive was either land or titles. This time… well, it counts as an original gift."
+  },
+  "VoiceDes.400909": {
+   "zh": "身在皇室，其实什么都不缺，可你的这份心意，确实是独一无二的珍贵，谢谢。",
+   "vi": "Ở trong hoàng thất thì thật ra chẳng thiếu thứ gì, nhưng tấm lòng này của cậu đúng là quý giá có một không hai. Cảm ơn cậu.",
+   "en": "Living among royalty, I really lacked for nothing. But this thought of yours is truly one of a kind. Thank you."
+  },
+  "VoiceDes.400910": {
+   "zh": "呵，这算是买下我的「定金」吗？虽然连我身价的万分之一都还不到，不过……我接受。",
+   "vi": "Hừ, đây coi như \"tiền cọc\" để mua tôi à? Tuy còn chưa bằng một phần vạn giá trị của tôi, nhưng… tôi nhận.",
+   "en": "Heh, is this the \"deposit\" for buying me? It doesn't come to even one ten-thousandth of my worth, but… I accept."
+  },
+  "VoiceDes.400911": {
+   "zh": "我的「骑士精神」或许并不传统，但正义、勇敢与善良，依然是我永不变更的信仰。",
+   "vi": "\"Tinh thần kỵ sĩ\" của tôi có lẽ không theo lối truyền thống, nhưng chính nghĩa, lòng dũng cảm và sự lương thiện vẫn là niềm tin tôi không bao giờ thay đổi.",
+   "en": "My \"spirit of chivalry\" may not be a traditional one, but justice, courage and kindness are still the beliefs I will never give up."
+  },
+  "VoiceDes.400912": {
+   "zh": "F.这个名字，对于统治者来说，是他们施与我的惩罚，是耻辱的烙印。可对于我来说，这是我不曾屈于权力，反倒把那些大人物气出了原始野蛮的一面，是荣誉的勋章。",
+   "vi": "Với những kẻ cai trị, cái tên F. là hình phạt họ ban cho tôi, là dấu sắt nung của sự ô nhục. Nhưng với tôi, nó là bằng chứng rằng tôi chưa từng khuất phục trước quyền lực, mà còn chọc cho mấy nhân vật lớn kia tức đến lộ ra bộ mặt man rợ nguyên thủy. Nó là huân chương danh dự.",
+   "en": "To the rulers, the name F. is the punishment they gave me, a brand of shame. To me, it is proof that I never bowed to power, and that I even angered those great men into showing their primitive, savage side. It is a medal of honor."
+  },
+  "VoiceDes.400913": {
+   "zh": "过去，有人为了让我乖乖叫声「主人」，威逼利诱、软硬兼施，无所不用，也不知道这两个字有什么稀奇的。所以……你想听吗？对象是你的话，我不介意。",
+   "vi": "Trước kia, có kẻ muốn tôi ngoan ngoãn gọi một tiếng \"chủ nhân\" mà dọa dẫm, dụ dỗ, vừa đấm vừa xoa, không từ thủ đoạn nào. Tôi cũng chẳng biết hai chữ ấy có gì hiếm lạ. Vậy… cậu có muốn nghe không? Nếu là cậu thì tôi không ngại.",
+   "en": "In the past, someone tried everything to make me meekly say \"master\": threats, bribes, soft words and hard ones. I never understood what was so special about that word. So… would you like to hear it? If it's you, I don't mind."
+  },
+  "VoiceDes.400914": {
+   "zh": "老早之前的教官喜欢喊我厚脸皮——因为我任打任骂，哪怕被烟烫酒淋，被践踏在泥潭里，依然脸不红心不跳……可惜他无缘见到你，也就不知道原来我也会有害羞的时候。幸好你不会上战场，更不会站在我的对立面，不然真不敢想，你会是多么可怕的「秘密武器」。",
+   "vi": "Huấn luyện viên hồi trước hay gọi tôi là mặt dày, vì tôi mặc cho đánh cho mắng, dù bị dí tàn thuốc, bị dội rượu, bị giẫm đạp trong vũng bùn thì mặt vẫn không đỏ, tim vẫn không đập nhanh… Tiếc là ông ta không có duyên gặp cậu, nên cũng không biết hóa ra tôi cũng có lúc ngượng ngùng. May mà cậu sẽ không ra chiến trường, càng không đứng về phía đối địch với tôi, nếu không thật chẳng dám nghĩ cậu sẽ là \"vũ khí bí mật\" đáng sợ đến mức nào.",
+   "en": "An instructor I had long ago liked to call me thick-skinned, because I took every beating and every insult. Burned with cigarettes, drenched in liquor, trampled in the mud, I never flushed and my heart never raced… A pity he never got to meet you, so he'll never know that I can be shy too. Luckily you will never take the field, let alone stand against me. I don't dare imagine what a terrifying \"secret weapon\" you would be."
+  },
+  "VoiceDes.400915": {
+   "zh": "马儿是我最喜欢的动物，因为某种意义上来说，它和我很像——向往驰骋却又受制于人，永远不会放弃对脱缰那一刻的追求，但也愿意把缰绳交到唯一信赖之人的手上……所以领航者，此刻，你愿意握紧这根缰绳吗？",
+   "vi": "Ngựa là loài vật tôi thích nhất, vì theo một nghĩa nào đó, nó rất giống tôi: khao khát được phi nước đại nhưng lại bị người khác kìm giữ, không bao giờ từ bỏ khoảnh khắc được sổ cương, nhưng cũng sẵn lòng trao dây cương vào tay người duy nhất mà nó tin tưởng… Vậy nên, Người Dẫn Lối, lúc này cậu có bằng lòng nắm chặt sợi dây cương này không?",
+   "en": "Horses are my favorite animals, because in a way they are a lot like me: they long to gallop yet are held back by others, and they never stop chasing the moment they break free. But they will also place the reins in the hands of the one person they trust… So, Navigator, will you hold these reins tight?"
+  },
+  "VoiceDes.400916": {
+   "zh": "既然认定了你，或嗜血或蛰伏，或挣脱桎梏奔赴自由，只要是为你，什么我都做得出。别担心，我的阈值可是很高的，你尽管吩咐就是。",
+   "vi": "Đã nhận định là cậu rồi thì khát máu hay ẩn mình, hay phá bỏ gông cùm lao về phía tự do, chỉ cần là vì cậu, việc gì tôi cũng làm được. Đừng lo, giới hạn chịu đựng của tôi cao lắm, cậu cứ việc sai bảo.",
+   "en": "Now that I've chosen you, whether it means thirsting for blood or lying low, or breaking my shackles to race toward freedom, I can do anything as long as it's for you. Don't worry, my limits are very high. Just give the word."
+  },
+  "VoiceDes.400917": {
+   "zh": "剑刃变得更锋利了。",
+   "vi": "Lưỡi kiếm sắc hơn rồi.",
+   "en": "The blade has grown sharper."
+  },
+  "VoiceDes.400918": {
+   "zh": "呼，这份灼热的感觉……是你造成的吗？",
+   "vi": "Phù, cảm giác nóng rực này… là do cậu gây ra sao?",
+   "en": "Phew, this burning feeling… is it your doing?"
+  },
+  "VoiceDes.400920": {
+   "zh": "来场公平的对决吧！",
+   "vi": "Đấu một trận công bằng nào!",
+   "en": "Let's have a fair fight!"
+  },
+  "VoiceDes.400921": {
+   "zh": "尽情仇恨我吧！",
+   "vi": "Cứ thỏa sức căm hận tôi đi!",
+   "en": "Hate me all you want!"
+  },
+  "VoiceDes.400922": {
+   "zh": "就算是死，我也不会……倒下……",
+   "vi": "Dù có chết, tôi cũng sẽ không… gục ngã…",
+   "en": "Even if I die, I won't… fall…"
+  },
+  "VoiceDes.400923": {
+   "zh": "可敬的对手，但……也不过如此。",
+   "vi": "Đối thủ đáng kính, nhưng… cũng chỉ đến thế thôi.",
+   "en": "A worthy opponent, but… that is all you are."
+  },
+  "VoiceDes.400924": {
+   "zh": "生日快乐领航者！礼物想要什么？现在想不到也没关系，在我这里，你永远没有「截止日期」这一说，而且不论多难多过分，我都做得到~",
+   "vi": "Chúc mừng sinh nhật, Người Dẫn Lối! Cậu muốn quà gì nào? Bây giờ chưa nghĩ ra cũng không sao, với tôi thì cậu không bao giờ có \"hạn chót\" cả. Hơn nữa dù khó đến đâu, quá đáng đến đâu, tôi đều làm được~",
+   "en": "Happy birthday, Navigator! What would you like as a gift? It's fine if nothing comes to mind now. With me, there is never a \"deadline\" for you. And no matter how hard or outrageous it is, I can do it~"
+  },
+  "VoiceDes.400925": {
+   "zh": "没意思……就不能突然跳出来一个人，和我来场刺激的生死决斗么？",
+   "vi": "Chán quá… sao không có ai bất ngờ nhảy ra quyết đấu sinh tử một trận cho kích thích với tôi nhỉ?",
+   "en": "How dull… Couldn't someone just leap out and give me a thrilling duel to the death?"
+  },
+  "VoiceDes.400931": {
+   "zh": "虽然比王宫小了太多，但反倒有种开阔、自由的感觉……",
+   "vi": "Tuy nhỏ hơn hoàng cung nhiều lắm, nhưng lại cho cảm giác rộng mở, tự do…",
+   "en": "It's far smaller than the palace, yet it feels open and free…"
+  },
+  "VoiceDes.400932": {
+   "zh": "周年纪念……听起来是和平日不同的，特别的一天。领航者会给我什么样的「特别奖励」呢？还是说……我先来？",
+   "vi": "Kỷ niệm một năm… nghe như một ngày đặc biệt, khác hẳn ngày thường. Người Dẫn Lối sẽ cho tôi \"phần thưởng đặc biệt\" gì đây? Hay là… để tôi trước nhé?",
+   "en": "An anniversary… It sounds like a special day, unlike the others. What \"special reward\" will you give me, Navigator? Or… shall I go first?"
+  },
+  "VoiceDes.300801": {
+   "zh": "你……需要什么样的园艺服务，养护、裁剪、或者如果你需要的话，我也可以……叠叠衣服？",
+   "vi": "Cậu… cần dịch vụ làm vườn nào? Chăm sóc, cắt tỉa, hay nếu cậu cần, tôi cũng có thể… gấp quần áo?",
+   "en": "What kind of gardening service… do you need? Plant care, trimming, or, if you need it, I could also… fold some clothes?"
+  },
+  "VoiceDes.300802": {
+   "zh": "嗯？我在……观察植物状态，领航者也感兴趣吗……那，这个最佳观景角度，给你。",
+   "vi": "Hửm? Tôi đang… quan sát tình trạng của cây. Người Dẫn Lối cũng hứng thú sao… Vậy chỗ ngắm đẹp nhất này, nhường cho cậu.",
+   "en": "Hm? I'm… observing the condition of the plants. Are you interested too, Navigator? Then this spot, the one with the best view, is yours."
+  },
+  "VoiceDes.300803": {
+   "zh": "领航者，工作累了吗，要不要去我的花园里逛一逛，它们今天的状态很好，希望你也是……",
+   "vi": "Người Dẫn Lối, cậu làm việc mệt rồi à? Có muốn dạo một vòng trong vườn của tôi không? Hôm nay chúng rất khỏe, mong cậu cũng vậy…",
+   "en": "Navigator, are you tired from work? Would you like to take a walk in my garden? The plants are doing very well today. I hope you are too…"
+  },
+  "VoiceDes.300804": {
+   "zh": "空气湿度、温度、光照的方向……我在确保今天的记录没有缺失，领航者居然……也要工作到这么晚吗？",
+   "vi": "Độ ẩm không khí, nhiệt độ, hướng ánh sáng… Tôi đang kiểm tra để ghi chép hôm nay không thiếu gì. Không ngờ Người Dẫn Lối… cũng phải làm việc muộn thế này sao?",
+   "en": "Air humidity, temperature, the direction of the light… I'm making sure nothing is missing from today's records. So you… work this late too, Navigator?"
+  },
+  "VoiceDes.300808": {
+   "zh": "是需要转交的物品吗，好……给……我的？我只是一个园艺师，用不到这么好的……但，谢谢。",
+   "vi": "Có đồ cần tôi chuyển giúp sao? Được… cho… tôi ư? Tôi chỉ là một người làm vườn, đâu cần đến thứ tốt thế này… Nhưng mà, cảm ơn cậu.",
+   "en": "Is this something you'd like me to pass on? All right… It's for… me? I'm only a gardener, I have no use for anything this fine… But, thank you."
+  },
+  "VoiceDes.300809": {
+   "zh": "领航者好像，很能明白我的心意，经常能让我……维持在开心与幸福的环境中，这是……领航者养护人类的秘诀吗？",
+   "vi": "Người Dẫn Lối hình như rất hiểu lòng tôi, thường giúp tôi… được ở trong một môi trường vui vẻ và hạnh phúc. Đây là… bí quyết chăm sóc con người của Người Dẫn Lối sao?",
+   "en": "You seem to understand my feelings very well, Navigator. You so often keep me… in an environment of joy and happiness. Is this… your secret for tending humans?"
+  },
+  "VoiceDes.300810": {
+   "zh": "这样收到礼物，好像有种被投喂养料的感觉……原来植物们平时会这么看我吗？新奇的感觉和心情……我记住了。",
+   "vi": "Nhận quà thế này, cứ như được bón phân dinh dưỡng vậy… Thì ra bình thường cây cối nhìn tôi như thế này sao? Cảm giác và tâm trạng mới lạ này… tôi nhớ rồi.",
+   "en": "Receiving a gift like this feels a bit like being fed nutrients… So this is how the plants usually see me? What a novel feeling and mood… I'll remember it."
+  },
+  "VoiceDes.300811": {
+   "zh": "你来了，坐吧，我刚好在修剪薄荷枝叶，领航者一会可以喝到满冰的薄荷奶昔。",
+   "vi": "Cậu đến rồi à, ngồi đi. Tôi đang tỉa cành bạc hà, lát nữa Người Dẫn Lối sẽ được uống sữa lắc bạc hà đầy đá.",
+   "en": "You're here. Have a seat. I was just trimming the mint. In a moment, Navigator, you can have a mint milkshake full of ice."
+  },
+  "VoiceDes.300812": {
+   "zh": "人……是不会像植物一样，张开叶子、或盛开花瓣的，但现在，我好像有类似的，开心到想要摇摆的感受。这都是领航者带来的改变，你……很会养人类呢。",
+   "vi": "Con người… không thể xòe lá hay nở hoa như cây cối. Nhưng lúc này, hình như tôi có cảm giác tương tự, vui đến mức muốn đung đưa. Đây đều là thay đổi mà Người Dẫn Lối mang đến. Cậu… khéo nuôi con người thật đấy.",
+   "en": "People… don't spread their leaves or open their petals the way plants do. But right now I feel something like it, so happy that I want to sway. You brought about this change, Navigator. You're… very good at raising humans."
+  },
+  "VoiceDes.300813": {
+   "zh": "今天，想不想来坐坐？有我新泡的接骨木花茶、自制的燕麦司康，和……培育出的新品种，花苞已经膨大了，大约今天就会开花。我想也许你会感兴趣，又或许，是我想和领航者一起，见证这个时刻。",
+   "vi": "Hôm nay cậu có muốn ghé chơi không? Có trà hoa cơm cháy tôi mới pha, bánh scone yến mạch tự làm, và… giống cây mới tôi vừa lai tạo được, nụ đã căng tròn, chắc hôm nay sẽ nở. Tôi nghĩ có lẽ cậu sẽ thấy thú vị. Mà cũng có lẽ, là tôi muốn cùng Người Dẫn Lối chứng kiến khoảnh khắc ấy.",
+   "en": "Would you like to come over today? There's freshly brewed elderflower tea, homemade oat scones, and… a new variety I've bred. Its buds have already swollen, so it will probably bloom today. I thought you might be interested. Or perhaps it's that I want to see that moment together with you, Navigator."
+  },
+  "VoiceDes.300814": {
+   "zh": "累了的话，就来我这里歇歇吧，安静的植物和绿色的环境，能有效舒缓人的焦虑情绪。我没有什么其他擅长的，只有这一点，还算能帮到你。",
+   "vi": "Nếu mệt thì đến chỗ tôi nghỉ một lát nhé. Cây cối yên tĩnh và không gian xanh có thể làm dịu lo âu rất hiệu quả. Tôi chẳng giỏi gì khác, chỉ có điều này là giúp được cậu đôi chút.",
+   "en": "If you're tired, come and rest here for a while. Quiet plants and green surroundings are good at easing anxiety. I'm not skilled at much else. This is the one way I can be of some help to you."
+  },
+  "VoiceDes.300815": {
+   "zh": "找到枝丫间生长的平衡点，按下刀柄，才能得到一株比从前更完美的草木。所以我……是不是也不能一直想着领航者，得裁掉某些想法和杂念，才能……以更好的模样，陪在领航者身边呢……",
+   "vi": "Tìm được điểm cân bằng giữa các nhánh cành, rồi nhấn cán dao xuống, thì mới có được một cây hoàn mỹ hơn trước. Vậy nên tôi… có phải cũng không thể cứ mãi nghĩ về Người Dẫn Lối, mà phải cắt bớt vài suy nghĩ và tạp niệm, thì mới có thể… ở bên Người Dẫn Lối với dáng vẻ tốt hơn không…",
+   "en": "Only by finding the balance point among the branches and pressing down on the handle can you get a plant more perfect than before. So maybe I… shouldn't keep thinking about you all the time either, Navigator. Maybe I have to prune away certain thoughts, so that I can… stay by your side as a better version of myself…"
+  },
+  "VoiceDes.300816": {
+   "zh": "唔……我最近越来越觉得，想要靠近领航者……难道这就是，植物想要趋向日光与温暖的本能吗。只要领航者在身边，感觉空气都会变得舒缓。这样看来，我应该无法再离开领航者了，那你……会一直在我身边吗？",
+   "vi": "Ưm… dạo này tôi càng lúc càng muốn đến gần Người Dẫn Lối… Chẳng lẽ đây chính là bản năng hướng về ánh nắng và hơi ấm của cây cối sao? Chỉ cần có Người Dẫn Lối ở bên, tôi thấy cả không khí cũng dịu lại. Xem ra, chắc tôi không thể rời xa Người Dẫn Lối được nữa rồi. Vậy cậu… sẽ luôn ở bên tôi chứ?",
+   "en": "Mm… Lately I've been feeling more and more that I want to be near you, Navigator… Could this be the instinct of plants to lean toward sunlight and warmth? As long as you're here, even the air feels gentler. It seems I can't be without you anymore. Then… will you always stay by my side?"
+  },
+  "VoiceDes.300817": {
+   "zh": "身体……舒展开了。",
+   "vi": "Cơ thể… đã giãn ra rồi.",
+   "en": "My body… has unfurled."
+  },
+  "VoiceDes.300818": {
+   "zh": "会不会有一天，我能听懂……它们的想法？",
+   "vi": "Liệu có một ngày nào đó, tôi có thể hiểu được… suy nghĩ của chúng không?",
+   "en": "Will there come a day when I can understand… what they are thinking?"
+  },
+  "VoiceDes.300820": {
+   "zh": "我……会像剪掉枝叶那样，替你剪掉阻碍。",
+   "vi": "Tôi… sẽ cắt bỏ chướng ngại cho cậu, như cắt bỏ cành lá vậy.",
+   "en": "I'll… cut away the obstacles for you, just as I would trim branches."
+  },
+  "VoiceDes.300821": {
+   "zh": "回到，你应有的秩序中去！",
+   "vi": "Trở về với trật tự vốn có của ngươi đi!",
+   "en": "Return to the order you belong to!"
+  },
+  "VoiceDes.300822": {
+   "zh": "我还没有，看到……花开……",
+   "vi": "Tôi vẫn chưa được thấy… hoa nở…",
+   "en": "I haven't yet seen… the flowers bloom…"
+  },
+  "VoiceDes.300823": {
+   "zh": "这样……顺眼多了。",
+   "vi": "Thế này… thuận mắt hơn nhiều rồi.",
+   "en": "There… that looks much better."
+  },
+  "VoiceDes.300824": {
+   "zh": "生日快乐，领航者。一起去园子里看看吗，今天有花开，在这一天盛开的花，大概……是与领航者心意相通的植物，说不定有某种特殊的牵绊。嗯……回去以后，把这株幸运花也分出来单独栽吧。",
+   "vi": "Chúc mừng sinh nhật, Người Dẫn Lối. Cậu ra vườn xem cùng tôi nhé? Hôm nay có hoa nở. Loài hoa nở rộ đúng ngày này… có lẽ là cây tâm ý tương thông với Người Dẫn Lối, biết đâu có một mối ràng buộc đặc biệt nào đó. Ừm… về rồi tôi sẽ tách cây hoa may mắn này ra trồng riêng.",
+   "en": "Happy birthday, Navigator. Shall we go and look at the garden together? Some flowers have opened today. Flowers that bloom on this very day… are probably plants whose hearts are in tune with yours, Navigator. Perhaps there is some special bond. Mm… when I get back, I'll pot this lucky flower on its own."
+  },
+  "VoiceDes.300825": {
+   "zh": "领航者……好像在发呆……这个时候，要保持环境相对稳定，利于作物……应该也利于人类生长吧。",
+   "vi": "Người Dẫn Lối… hình như đang thẫn thờ… Lúc này phải giữ môi trường tương đối ổn định, có lợi cho cây trồng… chắc cũng có lợi cho con người lớn lên nhỉ.",
+   "en": "Navigator… seems to be daydreaming… At a time like this, the surroundings should be kept fairly stable. That's good for crops… and probably for human growth too."
+  },
+  "VoiceDes.300831": {
+   "zh": "这里的植物，我也会好好照顾。",
+   "vi": "Cây cối ở đây, tôi cũng sẽ chăm sóc thật tốt.",
+   "en": "I'll take good care of the plants here too."
+  },
+  "VoiceDes.300832": {
+   "zh": "遇见领航者的那天，有一盆沉寂了很久的植株，突然重新长出了芽，很神奇，像……某种开始的见证，感觉很有纪念意义……希望之后的每一年，都有这样的时刻，周年快乐，领航者。",
+   "vi": "Vào ngày tôi gặp Người Dẫn Lối, có một chậu cây đã im lìm rất lâu bỗng đâm chồi trở lại. Thật kỳ diệu, giống như… một dấu hiệu chứng kiến sự khởi đầu nào đó, tôi thấy rất đáng kỷ niệm… Mong rằng mỗi năm về sau đều có khoảnh khắc như thế. Chúc mừng ngày kỷ niệm, Người Dẫn Lối.",
+   "en": "On the day I met you, Navigator, a potted plant that had been dormant for a long time suddenly put out new shoots. It was wondrous, like… a witness to some beginning. It feels worth remembering… I hope every year from now on has a moment like that. Happy anniversary, Navigator."
+  },
+  "VoiceDes.501201": {
+   "zh": "在本席休庭的日子前来打扰，该给领航者定个什么罪呢。",
+   "vi": "Đến quấy rầy đúng vào ngày bản tòa nghỉ xử án, nên định cho Người Dẫn Lối tội gì đây nhỉ.",
+   "en": "Coming to disturb this court on a day of recess… Now, what crime should I charge you with, Navigator?"
+  },
+  "VoiceDes.501202": {
+   "zh": "我在庭上庭下判若两人？毕竟能看懂脸色的，远比能看懂法典的多。",
+   "vi": "Trên tòa với ngoài tòa, tôi cứ như hai người khác nhau à? Dù sao thì người biết nhìn sắc mặt nhiều hơn hẳn người đọc hiểu được bộ luật mà.",
+   "en": "I'm a different person on and off the bench? Well, far more people can read a face than can read a code of law."
+  },
+  "VoiceDes.501203": {
+   "zh": "不着急的活，当然是留给明天的自己。饭点吃饭、夜里睡觉，难道不是世界上最简单的规则吗？",
+   "vi": "Việc không gấp thì đương nhiên để dành cho mình của ngày mai. Đến bữa thì ăn, đến đêm thì ngủ, chẳng phải đó là quy tắc đơn giản nhất trên đời sao?",
+   "en": "Work that isn't urgent is left to tomorrow's me, of course. Eat at mealtimes and sleep at night. Aren't those the simplest rules in the world?"
+  },
+  "VoiceDes.501204": {
+   "zh": "熬夜？我？怎么可能。那是极恶的坏习惯。在月亮爬过钟塔之前，我一定能将剩下这几页读完。",
+   "vi": "Thức khuya? Tôi á? Làm gì có. Đó là thói xấu cực ác. Trước khi mặt trăng trèo qua tháp chuông, tôi nhất định sẽ đọc xong mấy trang còn lại này.",
+   "en": "Staying up late? Me? Impossible. That is a most heinous habit. I will certainly finish these last few pages before the moon climbs past the clock tower."
+  },
+  "VoiceDes.501205": {
+   "zh": "根据《维多利亚法典》，你刚才的行为视情况而定，都能被入罪了。不过，看在你是初犯且态度良好的份上……本席就判你留守观察吧。可要好好表现哦。",
+   "vi": "Theo \"Bộ Luật Victoria\", hành vi vừa rồi của cậu tùy trường hợp là có thể bị định tội đấy. Nhưng xét thấy cậu phạm lần đầu và thái độ tốt… bản tòa phán cậu ở lại để theo dõi vậy. Nhớ biểu hiện cho tốt nhé.",
+   "en": "Under the \"Code of Victoria\", what you just did could, depending on the circumstances, be a crime. But since it is your first offense and your attitude is good… this court sentences you to stay here under observation. Do behave yourself."
+  },
+  "VoiceDes.501208": {
+   "zh": "呵。领航者对我的认知存在不少偏差啊。不过既然收到了礼物，我还是会说谢谢的。",
+   "vi": "Hờ. Nhận thức của Người Dẫn Lối về tôi sai lệch không ít đâu. Có điều đã nhận quà thì tôi vẫn sẽ nói cảm ơn.",
+   "en": "Heh. Your understanding of me is off in quite a few places, Navigator. But since I've received a gift, I will still say thank you."
+  },
+  "VoiceDes.501209": {
+   "zh": "这次“贿赂”的水平大有长进啊。领航者送我这种礼物，是希望我把你留下、一同慢慢享用吧。",
+   "vi": "Trình độ \"hối lộ\" lần này tiến bộ hẳn đấy. Người Dẫn Lối tặng tôi món quà thế này, chắc là mong tôi giữ cậu lại để cùng từ từ thưởng thức nhỉ.",
+   "en": "Your \"bribery\" has improved a great deal this time. If you give me a gift like this, Navigator, you must be hoping I'll keep you here to enjoy it slowly together."
+  },
+  "VoiceDes.501210": {
+   "zh": "一般来说，大家都是有什么麻烦事想要本席帮忙时，才送这些。领航者的话，应该只是想哄我开心吧？",
+   "vi": "Thông thường, ai cũng đợi có chuyện phiền phức cần bản tòa giúp thì mới tặng mấy thứ này. Còn Người Dẫn Lối thì chắc chỉ muốn làm tôi vui thôi, đúng không?",
+   "en": "As a rule, people only send these when they have some trouble they want this court to help with. But you, Navigator, probably just want to make me happy, don't you?"
+  },
+  "VoiceDes.501211": {
+   "zh": "有个秘密，我从来没跟人提起过——呵呵，是以为我接下来要自揭伤疤，让领航者帮忙舔舐了？真可惜，我都已经习惯独自消化了。",
+   "vi": "Có một bí mật tôi chưa từng kể với ai — hì hì, cậu tưởng tiếp theo tôi sẽ tự vạch vết sẹo của mình ra để nhờ Người Dẫn Lối xoa dịu sao? Tiếc quá, tôi quen tự mình tiêu hóa rồi.",
+   "en": "There's a secret I have never told anyone—heh heh, did you think I was about to bare my old scars so that you could soothe them for me, Navigator? What a pity. I'm already used to digesting such things alone."
+  },
+  "VoiceDes.501212": {
+   "zh": "之前休庭的日子里，陪着我的只有“实”、“判”，以及一本又一本来自世界各地的法典。但最近在看到情感诈骗类的案件时，却不时想到了你。你说，这算不算是某种直觉？",
+   "vi": "Những ngày nghỉ xử án trước đây, bầu bạn với tôi chỉ có \"Thực\", \"Phán\" và hết bộ luật này đến bộ luật khác từ khắp nơi trên thế giới. Nhưng dạo này, khi đọc những vụ án lừa đảo tình cảm, tôi lại thỉnh thoảng nghĩ đến cậu. Cậu nói xem, đây có tính là một loại trực giác không?",
+   "en": "On past days of recess, my only company was \"Truth\", \"Verdict\" and one code of law after another from around the world. Lately, though, cases of emotional fraud have made me think of you from time to time. Tell me, does that count as some kind of intuition?"
+  },
+  "VoiceDes.501213": {
+   "zh": "再晚些来，给你泡好的罗勒胡椒迷迭香橙花茶都要放凉了。万一味道变得很奇怪，可不算我的问题。不管怎样，领航者都一定会一滴不漏地喝下我的心意的，对吧？",
+   "vi": "Đến muộn chút nữa là trà húng quế, hồ tiêu, hương thảo và hoa cam tôi pha sẵn cho cậu nguội mất. Lỡ vị nó trở nên kỳ quặc thì không tính là lỗi của tôi đâu. Nhưng dù thế nào, Người Dẫn Lối cũng nhất định sẽ uống hết tấm lòng của tôi không sót một giọt, đúng không?",
+   "en": "Any later and the basil, pepper, rosemary and orange blossom tea I made for you would have gone cold. If the taste turns strange, that is not my fault. Either way, Navigator, you will surely drink up my good intentions to the last drop, won't you?"
+  },
+  "VoiceDes.501215": {
+   "zh": "为什么总有人以为，犯下的罪不会被发现。只要是亲手做过的事，就一定会留下被揭发的证据。就像是——领航者在我心上留下的种种痕迹。",
+   "vi": "Sao lúc nào cũng có người nghĩ rằng tội mình phạm phải sẽ không bị phát hiện nhỉ? Đã tự tay làm việc gì thì nhất định sẽ để lại chứng cứ để bị vạch trần. Cũng giống như… những dấu vết mà Người Dẫn Lối đã để lại trong lòng tôi.",
+   "en": "Why do people always think their crimes won't be found out? Whatever you do with your own hands is sure to leave evidence that will expose it. Just like… all the traces you have left on my heart, Navigator."
+  },
+  "VoiceDes.501216": {
+   "zh": "“无论贫困抑或富有、疾病抑或健康，你都将对他忠诚、直到永远——”不止婚姻，在任何关系中，忠诚都是必不可少的基石。领航者一定也会对我永葆忠诚吧。",
+   "vi": "\"Dù nghèo khó hay giàu sang, dù ốm đau hay khỏe mạnh, người sẽ luôn trung thành với anh ấy, cho đến mãi mãi…\" Không chỉ hôn nhân, trong bất kỳ mối quan hệ nào, lòng trung thành cũng là nền tảng không thể thiếu. Người Dẫn Lối chắc chắn cũng sẽ mãi trung thành với tôi, đúng không?",
+   "en": "\"For poorer or richer, in sickness and in health, you shall be faithful to him, forever…\" Not only in marriage but in any relationship, loyalty is the indispensable foundation. Surely you will always stay loyal to me too, Navigator."
+  },
+  "VoiceDes.501217": {
+   "zh": "大家的罪证，都无所遁形了。",
+   "vi": "Tội chứng của mọi người, không còn chỗ nào để trốn nữa.",
+   "en": "The evidence of everyone's crimes has nowhere left to hide."
+  },
+  "VoiceDes.501218": {
+   "zh": "正义的铁锤！这下可不只是比喻。",
+   "vi": "Búa sắt chính nghĩa! Lần này không chỉ là ví von đâu.",
+   "en": "The iron hammer of justice! And this time it isn't just a figure of speech."
+  },
+  "VoiceDes.501220": {
+   "zh": "打击罪恶这种事，交给“实”和“判”就好了吧。",
+   "vi": "Chuyện trừng trị tội ác, cứ giao cho \"Thực\" và \"Phán\" là được nhỉ.",
+   "en": "Fighting crime can be left to \"Truth\" and \"Verdict\", can't it?"
+  },
+  "VoiceDes.501221": {
+   "zh": "本席宣判——有罪，即时处刑！",
+   "vi": "Bản tòa tuyên án… có tội, hành hình tức khắc!",
+   "en": "This court finds you… guilty! Sentence to be carried out at once!"
+  },
+  "VoiceDes.501222": {
+   "zh": "咳唔……正义……不会倒下……",
+   "vi": "Khụ… Chính nghĩa… sẽ không gục ngã…",
+   "en": "Kh… Justice… will not fall…"
+  },
+  "VoiceDes.501223": {
+   "zh": "呵，正义当然掌握在我的手上。",
+   "vi": "Hừ, chính nghĩa đương nhiên nằm trong tay tôi.",
+   "en": "Heh. Justice is in my hands, naturally."
+  },
+  "VoiceDes.501224": {
+   "zh": "领航者觉得，生日是值得庆祝的日子吗？在这个充满罪与恶的地方、经历各种磨难，该说是上帝对我们最严苛的判决呢。不过对我来说，至少领航者的生日是值得庆祝的。毕竟是你的存在，让我看见了人的另一种可能。",
+   "vi": "Người Dẫn Lối có thấy sinh nhật là ngày đáng ăn mừng không? Phải trải qua đủ thứ gian truân ở nơi đầy tội lỗi và cái ác này, có lẽ nên nói đó là phán quyết hà khắc nhất mà Chúa dành cho chúng ta. Nhưng với tôi, ít nhất thì sinh nhật của Người Dẫn Lối rất đáng ăn mừng. Dù sao cũng chính sự tồn tại của cậu đã cho tôi thấy một khả năng khác của con người.",
+   "en": "Do you think a birthday is a day worth celebrating, Navigator? To go through every kind of hardship in this place full of crime and evil… one might call it God's harshest sentence on us. But to me, your birthday at least is worth celebrating, Navigator. After all, it is your existence that showed me another possibility of what people can be."
+  },
+  "VoiceDes.501225": {
+   "zh": "就这么好奇我的刘海底下是什么？之前看过的人，可都哭喊着后悔了。别怪我没提醒过你。",
+   "vi": "Cậu tò mò bên dưới mái tóc của tôi có gì đến thế cơ à? Những người từng nhìn thấy đều khóc lóc hối hận cả đấy. Đừng trách tôi không nhắc trước.",
+   "en": "Are you that curious about what's under my bangs? Everyone who has looked before ended up crying with regret. Don't say I didn't warn you."
+  },
+  "VoiceDes.501226": {
+   "zh": "要记住每本法典，也不是什么难事，只要将它们看作不同的游戏规则就好。只是一旦走错了一步，可没有悔棋一说。",
+   "vi": "Nhớ hết mọi bộ luật cũng chẳng phải chuyện khó, cứ coi chúng là luật của những trò chơi khác nhau là được. Chỉ có điều một khi đi sai một nước thì không có chuyện xin đi lại đâu.",
+   "en": "Remembering every code of law isn't hard. Just treat them as the rules of different games. Only, once you make a wrong move, there is no taking it back."
+  },
+  "VoiceDes.501228": {
+   "zh": "是知识……不、不止，是千百年来大家共同谱写出的智慧结晶。",
+   "vi": "Là tri thức… không, không chỉ thế, đó là kết tinh trí tuệ mà mọi người cùng nhau viết nên suốt hàng nghìn năm.",
+   "en": "It is knowledge… no, more than that. It is the crystallized wisdom that everyone has written together over the centuries."
+  },
+  "VoiceDes.501231": {
+   "zh": "领航者不该带我参观一圈，好好介绍一下嘛。",
+   "vi": "Người Dẫn Lối không định dẫn tôi đi tham quan một vòng, giới thiệu cho tử tế à?",
+   "en": "Shouldn't you show me around and introduce the place properly, Navigator?"
+  },
+  "VoiceDes.501232": {
+   "zh": "这一整年来，领航者都没给我留一次判决你的机会呢，真可惜。虽然我之前说过“人都是有罪的”，但在遇到领航者之后，似乎有些改观了。不知道未来的三年、十年、二十年……能不能一直坚持下去呢。呼呼，真让人期待。",
+   "vi": "Suốt cả năm qua, Người Dẫn Lối chẳng cho tôi lấy một cơ hội nào để phán quyết cậu, tiếc thật. Tuy trước đây tôi từng nói \"con người ai cũng có tội\", nhưng từ khi gặp Người Dẫn Lối, hình như tôi cũng đổi ý đôi chút rồi. Không biết ba năm, mười năm, hai mươi năm tới… cậu có giữ được như thế mãi không. Hì hì, thật đáng mong chờ.",
+   "en": "In this whole year, you haven't given me a single chance to pass judgment on you, Navigator. What a pity. I did once say that \"all people are guilty\", but since meeting you, Navigator, I seem to have changed my mind a little. I wonder if you can keep it up for the next three years, ten years, twenty years… Heh heh, I look forward to it."
+  },
+  "VoiceDes.501233": {
+   "zh": "听说是个好喧嚣的节日呢。又是敲锣打鼓、又得放烟花爆竹，真担心大家的睡眠质量……领航者要是去参加，记得戴好耳塞哦。嗯，我也一起？领航者这是——以什么身份邀请我呢？",
+   "vi": "Nghe nói đó là một ngày lễ ồn ào lắm. Nào chiêng nào trống, rồi lại đốt pháo hoa pháo nổ, thật lo cho chất lượng giấc ngủ của mọi người… Nếu Người Dẫn Lối có đi thì nhớ đeo nút tai nhé. Ừm, tôi cũng đi cùng? Người Dẫn Lối đây là… mời tôi với tư cách gì vậy?",
+   "en": "I hear it's a terribly noisy festival. Gongs and drums, and then fireworks and firecrackers too. I do worry about everyone's quality of sleep… If you go, Navigator, remember to wear earplugs. Hm, me too? And… in what capacity are you inviting me, Navigator?"
+  },
+  "VoiceDes.501234": {
+   "zh": "既然要过儿童节，其他方面也该按照《儿童保护法则》来吧。这里面最重要的一条就是——“禁止雇用童工”！总之，假我已经请好了，至于玩乐方面，领航者一定会替我安排妥当的吧。",
+   "vi": "Đã đón Tết Thiếu Nhi thì những mặt khác cũng phải theo \"Luật Bảo Vệ Trẻ Em\" chứ nhỉ. Điều quan trọng nhất trong đó chính là: \"Cấm thuê lao động trẻ em\"! Tóm lại, tôi đã xin nghỉ phép xong rồi, còn khoản vui chơi thì chắc Người Dẫn Lối sẽ sắp xếp chu đáo cho tôi thôi.",
+   "en": "If we are to celebrate Children's Day, then everything else should follow the \"Child Protection Act\" too. Its most important article is: \"Child labor is prohibited\"! In short, I have already taken the day off. As for the fun, I'm sure you will arrange everything properly for me, Navigator."
+  },
+  "VoiceDes.500901": {
+   "zh": "君子一言，驷马难追，既说了要来帮你，往后若有难处，尽管向吾开口！",
+   "vi": "Quân tử nhất ngôn, tứ mã nan truy! Ta đã nói sẽ đến giúp cậu thì sau này có gì khó khăn, cậu cứ việc nói với ta!",
+   "en": "A gentleman's word, once given, cannot be chased down even by four horses! I said I would come to help you, so if you run into trouble, just tell me!"
+  },
+  "VoiceDes.500902": {
+   "zh": "温课本、听奏文，虽说一日之计在于晨，但早起实在是太累了……真不想动……哈……领航者？！晨安，刚刚的事还请你……勿要对外乱言。",
+   "vi": "Ôn sách vở, nghe tấu chương… Dẫu nói kế hoạch một ngày bắt đầu từ buổi sáng, nhưng dậy sớm mệt quá đi mất… Thật không muốn nhúc nhích… Oáp… Người Dẫn Lối?! Chào buổi sáng, chuyện vừa rồi mong cậu… chớ nói lung tung ra ngoài.",
+   "en": "Reviewing my textbooks, listening to memorials… They say a day's work is best planned in the morning, but getting up early is so tiring… I really don't want to move… Haah… Navigator?! Good morning. About what you just heard, please… do not speak of it to others."
+  },
+  "VoiceDes.500903": {
+   "zh": "暮安，看来领航者也劳累了整日，要不要来吾殿中，新做的辣制豆皮条，正好吾还未用。",
+   "vi": "Chào buổi tối. Xem ra Người Dẫn Lối cũng vất vả cả ngày rồi. Có muốn đến điện của ta không? Có món tàu hũ ky cay vừa mới làm, may là ta vẫn chưa dùng.",
+   "en": "Good evening. It seems you have toiled all day too, Navigator. Would you like to come to my palace hall? There are freshly made spicy tofu-skin strips, and I haven't touched them yet."
+  },
+  "VoiceDes.500904": {
+   "zh": "夜已深了，殿中多弯绕，领航者小心行路哦。至于吾……摸黑行走，吾打小就习惯啦，夜色虽黯，但这儿的每块石头吾都了如指掌，不会跌倒的！",
+   "vi": "Đêm khuya rồi, trong điện lắm lối quanh co, Người Dẫn Lối đi cẩn thận nhé. Còn ta… đi trong bóng tối thì ta quen từ nhỏ rồi. Trời tuy tối, nhưng từng phiến đá ở đây ta đều thuộc như lòng bàn tay, không ngã được đâu!",
+   "en": "It is late, and the palace has many winding ways, so watch your step, Navigator. As for me… I've been used to walking in the dark since I was little. The night may be dim, but I know every stone here like the back of my hand. I won't fall!"
+  },
+  "VoiceDes.500905": {
+   "zh": "从来没人敢碰吾的角！念在领航者是觉得稀奇的份上，就多赏你几次机会吧。",
+   "vi": "Xưa nay chưa ai dám chạm vào sừng của ta! Nể tình Người Dẫn Lối thấy lạ nên mới thế, ta ban cho cậu thêm vài cơ hội vậy.",
+   "en": "No one has ever dared to touch my horns! But since you merely find them curious, Navigator, I'll grant you a few more chances."
+  },
+  "VoiceDes.500908": {
+   "zh": "礼物？多谢，登记入册，收入库……给吾，个人的？谢……谢谢！等回到殿中，我会仔细看的！",
+   "vi": "Quà à? Đa tạ, ghi vào sổ, rồi cất vào kho… Cho riêng… ta ư? Cảm… cảm ơn! Về tới điện, tôi sẽ xem thật kỹ!",
+   "en": "A gift? Many thanks. Enter it in the register and put it in the treasury… It's for me, personally? Th… thank you! I'll look at it carefully once I'm back in my hall!"
+  },
+  "VoiceDes.500909": {
+   "zh": "就知道领航者最近很是关心我，连我想要这个都知道！",
+   "vi": "Tôi biết ngay dạo này Người Dẫn Lối rất quan tâm đến tôi mà, đến cả chuyện tôi muốn thứ này cũng biết!",
+   "en": "I knew you've been paying a lot of attention to me lately, Navigator. You even knew I wanted this!"
+  },
+  "VoiceDes.500910": {
+   "zh": "私下赠礼不符「国家仪度」？嗯……听不懂……才不用管那些大臣说的话呢！吾只知道，你送的礼物吾都很喜欢！吾可是都作为个人藏物收起来了喔！",
+   "vi": "Tặng quà riêng không hợp \"quốc gia nghi độ\"? Ừm… nghe chẳng hiểu… Mặc kệ mấy đại thần đó nói gì! Ta chỉ biết là quà cậu tặng, món nào ta cũng rất thích! Ta đều cất cả làm đồ riêng của mình rồi đấy nhé!",
+   "en": "Private gifts go against the \"etiquette of the state\"? Hmm… I don't understand… I don't have to care what those ministers say! All I know is that I love every gift you give me! I've put them all away as my personal treasures!"
+  },
+  "VoiceDes.500911": {
+   "zh": "又见到领航者了，真好！好什么？奇怪，吾也不知道。",
+   "vi": "Lại được gặp Người Dẫn Lối rồi, tốt quá! Tốt cái gì à? Lạ thật, ta cũng không biết nữa.",
+   "en": "I get to see you again, Navigator. How nice! What's nice about it? Strange, I don't know either."
+  },
+  "VoiceDes.500912": {
+   "zh": "脆脆番薯片、油煎花刀肠、豆沙淋冰酪……嗯，还有什么呢，这些吃物，都想同领航者分享。",
+   "vi": "Khoai lang lát giòn, xúc xích khía hoa chiên, kem sữa rưới đậu đỏ… Ừm, còn gì nữa nhỉ? Những món này, ta đều muốn chia sẻ với Người Dẫn Lối.",
+   "en": "Crispy sweet potato chips, pan-fried scored sausages, ice cream topped with sweet bean paste… Hmm, what else? I want to share all these foods with you, Navigator."
+  },
+  "VoiceDes.500913": {
+   "zh": "身为一国之君，理当喜怒不形于色，可是每每看到领航者，我就是会情不自禁地笑出来……是我定力还太浅，藏不住心事……",
+   "vi": "Thân là vua một nước, lẽ ra không được để lộ vui giận ra mặt. Vậy mà cứ mỗi lần gặp Người Dẫn Lối là tôi lại bất giác bật cười… Là do định lực của tôi còn kém quá, chẳng giấu nổi tâm sự…",
+   "en": "As the ruler of a country, I should never show joy or anger on my face. Yet every time I see you, Navigator, I can't help smiling… My self-control is still too weak. I can't hide what I feel…"
+  },
+  "VoiceDes.500914": {
+   "zh": "今日再陪我一天，好不好？平时都寻不到几个人同我说话，这些时日有领航者陪在身边，我很欢喜……我不想重新习惯没有你的日子嘛……",
+   "vi": "Hôm nay ở lại với tôi thêm một ngày nữa, được không? Bình thường tôi chẳng tìm được mấy ai trò chuyện cùng. Những ngày này có Người Dẫn Lối ở bên, tôi vui lắm… Tôi không muốn phải tập quen lại với những ngày không có cậu đâu…",
+   "en": "Keep me company for one more day, won't you? I can hardly ever find anyone to talk to. These days, with you beside me, Navigator, I've been so happy… I don't want to get used to days without you again…"
+  },
+  "VoiceDes.500916": {
+   "zh": "虽然我一直在努力，但想要成为明君还是有很长的距离……其中我的喜悲哀乐，领航者总能很快领会。这段路，若是没有领航者，也许我不会走得像现在这般坚定。谢谢你，不过……我也想像这样，永远陪着你走下去。",
+   "vi": "Dù tôi luôn cố gắng, nhưng để trở thành minh quân thì đường còn dài lắm… Những vui buồn trên đường, Người Dẫn Lối lúc nào cũng thấu hiểu rất nhanh. Nếu không có Người Dẫn Lối, có lẽ tôi đã không bước đi trên đoạn đường này vững vàng như bây giờ. Cảm ơn cậu, có điều… tôi cũng muốn cứ như thế này, mãi cùng cậu đi tiếp.",
+   "en": "I keep working hard, but there's still a long way to go before I become a wise ruler… You are always quick to understand my joys and sorrows along the way, Navigator. Without you, I might not be walking this road as firmly as I do now. Thank you. But… I also want to keep walking beside you like this, forever."
+  },
+  "VoiceDes.500917": {
+   "zh": "好像更有力气了，是吾长大了吗！",
+   "vi": "Hình như có nhiều sức hơn rồi, có phải ta lớn thêm rồi không!",
+   "en": "I feel stronger. Does this mean I've grown?"
+  },
+  "VoiceDes.500918": {
+   "zh": "为天地立心，为生民立命……唔，隐隐约约，好像有点明白了。",
+   "vi": "\"Vì trời đất mà lập tâm, vì muôn dân mà lập mệnh\"… Ưm, lờ mờ hình như ta hiểu ra đôi chút rồi.",
+   "en": "\"To give heaven and earth a heart, to give the people a way of life\"… Hmm, dimly, I think I'm beginning to understand."
+  },
+  "VoiceDes.500920": {
+   "zh": "日日勤勉练习，终有吾用武之地了！",
+   "vi": "Ngày ngày chăm chỉ luyện tập, cuối cùng ta cũng có đất dụng võ rồi!",
+   "en": "After all that diligent daily practice, I finally have a place to use it!"
+  },
+  "VoiceDes.500921": {
+   "zh": "犯吾国威，罪无可恕！",
+   "vi": "Xâm phạm quốc uy của ta, tội không thể tha!",
+   "en": "You have offended the majesty of my realm. It is unforgivable!"
+  },
+  "VoiceDes.500922": {
+   "zh": "吾……还没做到，岂能……",
+   "vi": "Ta… vẫn chưa làm được, sao có thể…",
+   "en": "I… haven't done it yet. How could I…"
+  },
+  "VoiceDes.500923": {
+   "zh": "哼！吾可今非昔比了！",
+   "vi": "Hừ! Ta nay đã khác xưa rồi!",
+   "en": "Hmph! I'm not what I used to be!"
+  },
+  "VoiceDes.500924": {
+   "zh": "生辰快乐！为了今日，吾提早两个时辰起床，焚香沐浴，想了好些吉祥话——愿领航者岁岁年年，平安快乐，所求皆成功，万事皆顺意！礼品嘛……等你回家应该就能瞧见了~嘿嘿，往后每个你这样重要的日子，吾都要参与！",
+   "vi": "Sinh nhật vui vẻ! Vì ngày hôm nay, ta đã dậy sớm hẳn hai canh giờ, thắp hương tắm gội, nghĩ ra bao nhiêu lời chúc tốt lành: chúc Người Dẫn Lối năm năm tháng tháng đều bình an vui vẻ, cầu gì được nấy, vạn sự như ý! Còn quà thì… cậu về nhà chắc sẽ thấy ngay thôi~ Hì hì, từ nay về sau, những ngày quan trọng như thế này của cậu, ngày nào ta cũng phải góp mặt!",
+   "en": "Happy birthday! For today I got up a full four hours early, burned incense, bathed and thought up many words of blessing: may you be safe and happy year after year, Navigator, may all you seek be achieved and everything go as you wish! As for the present… you'll probably see it when you get home~ Hehe, from now on, I want to be there for every important day of yours!"
+  },
+  "VoiceDes.500925": {
+   "zh": "听闻最近奶皮糖葫芦在民间很是火热，好想尝尝啊——熬制出的奶片，卷裹在各式糖葫芦的表皮——嘶，口水！",
+   "vi": "Nghe nói dạo này kẹo hồ lô bọc váng sữa đang rất được ưa chuộng trong dân gian, muốn nếm thử quá… Lớp váng sữa nấu cô lại, cuộn quanh vỏ các loại kẹo hồ lô… Xuýt, chảy cả nước miếng!",
+   "en": "I hear tanghulu wrapped in milk skin is all the rage among the people lately. I want to try it so much… Sheets of simmered milk, rolled around all kinds of tanghulu… Slurp, my mouth is watering!"
+  },
+  "VoiceDes.500926": {
+   "zh": "手都要抄酸了……嗯……要不求领航者帮帮吾吧……可、可书里写「为君者，事必躬亲」……哎呀！罢了，咬咬牙，再来一页！",
+   "vi": "Chép đến mỏi rã cả tay rồi… Ừm… hay là nhờ Người Dẫn Lối giúp ta nhỉ… Nhưng, nhưng trong sách viết \"người làm vua, việc gì cũng phải tự mình làm\"… Ôi chao! Thôi vậy, cắn răng chép thêm một trang nữa!",
+   "en": "My hand is about to fall off from all this copying… Hmm… Maybe you could help me, Navigator… B-but the book says \"a ruler must attend to everything in person\"… Argh! Never mind. I'll grit my teeth and do one more page!"
+  },
+  "VoiceDes.500927": {
+   "zh": "领航者待在这里，总是只能陪着吾看各类书文，会不会觉得很枯燥……要不，一会邀请领航者去看吾喂的锦鲤好了！",
+   "vi": "Người Dẫn Lối ở đây toàn phải ngồi nhìn ta đọc đủ loại sách vở, liệu có thấy tẻ nhạt lắm không… Hay là lát nữa ta mời Người Dẫn Lối đi xem cá chép gấm ta nuôi nhé!",
+   "en": "You're always stuck here keeping me company while I read all sorts of documents, Navigator. Isn't it terribly dull for you? I know, in a while I'll invite you to see the koi I'm raising, Navigator!"
+  },
+  "VoiceDes.500928": {
+   "zh": "天地为证，这些力量，皆将成就吾之初心。",
+   "vi": "Có trời đất làm chứng, những sức mạnh này đều sẽ giúp ta thành tựu tâm nguyện ban đầu.",
+   "en": "Heaven and earth are my witness: all this power will serve to fulfill my original resolve."
+  },
+  "VoiceDes.500929": {
+   "zh": "既为国君，行政事，护万民，义不容辞。",
+   "vi": "Đã là quân vương, lo việc chính sự, bảo vệ muôn dân là bổn phận không thể chối từ.",
+   "en": "As sovereign, governing the state and protecting the people are duties I cannot decline."
+  },
+  "VoiceDes.500930": {
+   "zh": "在其位，谋其政。吾要这天下，河清海晏，万世太平！",
+   "vi": "Ở vị trí nào thì lo việc của vị trí ấy. Ta muốn thiên hạ này sông trong biển lặng, muôn đời thái bình!",
+   "en": "Whoever holds the post must tend to its duties. I want this world to have clear rivers and calm seas, and peace for ten thousand generations!"
+  },
+  "VoiceDes.500931": {
+   "zh": "是不一样的风格呢，此处布置温馨，吾很喜欢！",
+   "vi": "Phong cách khác hẳn nhỉ. Nơi này bài trí ấm cúng, ta rất thích!",
+   "en": "It's quite a different style. This place is so cozy. I like it very much!"
+  },
+  "VoiceDes.500932": {
+   "zh": "蜜柿饼、桂花糕、牛乳茶……这一年来，吾爱吃的每个甜点、每种饮品，似乎都同领航者分享过。洞天中，吾的身边……总是来来去去，少有经年真心相对、相伴之人……能偶然得到领航者这般的挚友，从前吾可想都不敢想！往后的年年岁岁，也要同今日一般，你我之间，不能分开哦！",
+   "vi": "Hồng khô mật, bánh quế hoa, trà sữa bò… Một năm qua, món ngọt nào, thức uống nào ta thích, hình như ta đều đã chia sẻ với Người Dẫn Lối cả rồi. Trong Động Thiên, người bên cạnh ta… lúc nào cũng đến rồi đi, hiếm có ai thật lòng bầu bạn qua nhiều năm… Tình cờ có được một người bạn thân như Người Dẫn Lối, trước đây ta nghĩ cũng chẳng dám nghĩ! Năm năm tháng tháng về sau cũng phải như hôm nay nhé, ta và cậu không được rời xa nhau đâu đấy!",
+   "en": "Honeyed dried persimmons, osmanthus cakes, milk tea… Over this past year, it seems I've shared every dessert and every drink I love with you, Navigator. In the Grotto-Heaven, the people around me… always come and go, and few stay with me sincerely through the years… To find by chance a close friend like you, Navigator, is something I never dared dream of before! In all the years to come, it must be just like today. You and I must not be parted!"
+  },
+  "VoiceDes.500933": {
+   "zh": "耶！吾终于盼到今日了！不用卯时起、不用背《国诫》、不用批五堆奏文！可以点灯笼、可以享大宴、还可以同大家一齐赏舞乐！亲友团圆、举国欢庆，春节可是一年中，云梦最重要、最盛大的节日——嘿嘿，等我们溜出去到集会上，想要什么，吾都给你买呀！",
+   "vi": "Yeah! Cuối cùng ta cũng đợi được tới hôm nay! Không phải dậy từ giờ Mão, không phải học thuộc \"Quốc Giới\", không phải phê năm chồng tấu chương! Được thắp đèn lồng, được dự đại tiệc, còn được cùng mọi người xem múa hát nữa! Người thân bạn bè sum vầy, cả nước chung vui, Tết là ngày lễ quan trọng nhất, long trọng nhất trong năm của Yunmeng — hì hì, đợi chúng ta lẻn ra hội chợ, cậu muốn gì ta cũng mua cho!",
+   "en": "Yay! The day I've been waiting for is finally here! No getting up at five, no reciting the \"Precepts of the Realm\", no five piles of memorials to review! I can light lanterns, enjoy the great feast and watch the dances and music with everyone! Family and friends together, the whole country rejoicing: the Spring Festival is the most important and grandest holiday of the year in Yunmeng—hehe, once we sneak out to the fair, I'll buy you whatever you want!"
+  },
+  "VoiceDes.500934": {
+   "zh": "方才，听见园子里有声音，说今日宜「享童趣」……难道说，是可以休沐一日的意思？太好了！等吾找找「和领航者必做的99则事」清单——领航者，一起出门玩吧，今天就解决掉十条！",
+   "vi": "Vừa rồi trong vườn có tiếng nói rằng hôm nay nên \"hưởng niềm vui con trẻ\"… Chẳng lẽ ý là được nghỉ một ngày? Tốt quá! Đợi ta tìm danh sách \"99 việc nhất định phải làm cùng Người Dẫn Lối\" đã — Người Dẫn Lối, chúng ta ra ngoài chơi đi, hôm nay giải quyết liền mười mục luôn!",
+   "en": "Just now I heard a voice in the garden say that today is a day to \"enjoy childlike fun\"… Could that mean I get a day off? Wonderful! Let me find my list, \"99 Things to Do with Navigator\"… Navigator, let's go out and play. We'll take care of ten of them today!"
+  },
+  "VoiceDes.500935": {
+   "zh": "生蛋……不对不对，领航者，圣诞节快乐！祝愿你在未来的每一年，都能幸福安康、达成所愿~哼哼，不用讶异哦，吾可是专门做了功课，所以知晓今日的特殊。吾最近的重要时刻，领航者都有见证，因此礼尚往来，在领航者的回忆中，吾自然也要有一份专属席位啦！",
+   "vi": "Đẻ trứng… à không, không phải, Người Dẫn Lối, Giáng Sinh vui vẻ! Chúc cậu mỗi năm về sau đều hạnh phúc an khang, toại nguyện mọi điều~ Hừ hừ, đừng ngạc nhiên nhé, ta đã chuyên tâm tìm hiểu trước rồi, nên mới biết hôm nay đặc biệt. Những thời khắc quan trọng gần đây của ta, Người Dẫn Lối đều chứng kiến cả, nên có qua có lại, trong ký ức của Người Dẫn Lối, đương nhiên ta cũng phải có một chỗ ngồi riêng chứ!",
+   "en": "Merry Crispness… no, no, that's not it. Navigator, Merry Christmas! May every year of your future be happy and healthy, and may all your wishes come true~ Heh heh, no need to be surprised. I did my homework, so I know what is special about today. You have been there for all my important moments lately, Navigator, so it's only fair that I should have a seat of my own in your memories too, Navigator!"
+  },
+  "HeroStory.5012_3": {
+   "zh": "「麦克尔，我们是最好的朋友对吧？」约翰笑眯眯地揽着他，抢过他刚画好的美术作业，用橡皮擦掉了上面的名字改成了自己的。\n「嗯，当然……」麦克尔在桌底下捏紧了拳头，但只是一味地低着头赔笑。「……我们就是好朋友……」\n「为什么要说谎？你明明不是这么想的吧。谁会喜欢一个抢自己作业的强盗？」法拉尔拿着画纸从两人身边走过。他的画上着绿色的太阳、黄色的河、蓝色的鸭，引得看到的大家都窃窃偷笑，而他本人却不以为然。\n「哟，这不是大法官家的小法官吗？」约翰没有给麦克尔回答的机会，直接堵住了法拉尔离开教室的去路，「怎么？小法官是要替同学伸张正义，给我定罪？」他边说边轻而易举地抢过了法拉尔的画，丢到了麦克尔的桌上。「那现在这样，就算是朋友之间的交换了吧？虽然比不上他原本画的，但我想他一定不会介意的。对吧？麦克尔。」\n「……」麦克尔的头埋得更低了，只是沉默地点了点头，默许着这一切的发生。\n法拉尔马上抢回了自己的画，惊得周围的人都替他倒吸了一口气。但谁都没有出声，毕竟大家都知道——忤逆约翰，可是要挨拳头的。\n但法拉尔毫不在意。哪怕约翰比他高出不止一个头，站在他面前就像是一面墙，法拉尔还是仰着头跟他厉声抗议道，「我介意。我的画可比你们的特别多了，老师一眼就能认出来。再说，偷别人的东西跟朋友交换，算是栽赃嫁祸。」\n「他是这么说的，你怎么看？」\n「不、不用换了！我重新画就好！」麦克尔拿出一张新的白纸。还没来得及拿起笔，泪水已经比颜料更先一步落下，晕成一个个大小不一的水印……\n第二天，麦克尔重新画的画被评了满分，但他没来上学。\n第三天、第四天……他还是没来。直到一周之后，法拉尔找老师问起时，才得知他已经转学了。\n「还想当面夸夸他的，虽然没我画得好……」法拉尔默默收起了被老师撤下的画，夹进了他最近开始看的那本法典中。",
+   "vi": "\"Michael này, chúng ta là bạn thân nhất đúng không?\" John cười tít mắt khoác vai cậu, giật lấy bài tập mỹ thuật cậu vừa vẽ xong, dùng tẩy xóa tên trên đó rồi sửa thành tên mình.\n\"Ừ, tất nhiên rồi…\" Michael siết chặt nắm tay dưới gầm bàn, nhưng chỉ một mực cúi đầu cười gượng. \"…Chúng ta là bạn thân mà…\"\n\"Sao phải nói dối? Rõ ràng cậu đâu có nghĩ vậy. Ai lại thích một tên cướp bài tập của mình chứ?\" Farrar cầm tờ giấy vẽ đi ngang qua hai người. Tranh của cậu tô mặt trời màu xanh lá, dòng sông màu vàng, con vịt màu xanh lam, khiến ai nhìn thấy cũng cười trộm, còn bản thân cậu thì chẳng bận tâm.\n\"Ồ, đây chẳng phải là tiểu pháp quan nhà Đại Pháp Quan sao?\" John không cho Michael cơ hội trả lời, chặn thẳng lối ra khỏi lớp của Farrar. \"Sao nào? Tiểu pháp quan muốn đòi công lý cho bạn học, định tội tôi à?\" Vừa nói nó vừa dễ dàng giật lấy bức tranh của Farrar, ném lên bàn Michael. \"Giờ thế này thì coi như bạn bè trao đổi với nhau nhé? Tuy không bằng bức cậu ấy vẽ lúc đầu, nhưng tôi nghĩ cậu ấy nhất định không để bụng đâu. Đúng không, Michael?\"\n\"…\" Đầu Michael cúi càng thấp hơn, chỉ lặng lẽ gật đầu, mặc nhiên chấp nhận mọi chuyện.\nFarrar lập tức giật lại bức tranh của mình, khiến mọi người xung quanh hít một hơi lạnh thay cho cậu. Nhưng chẳng ai lên tiếng, vì ai cũng biết: trái ý John là phải ăn đấm.\nNhưng Farrar chẳng hề bận tâm. Dù John cao hơn cậu không chỉ một cái đầu, đứng trước mặt cậu như một bức tường, Farrar vẫn ngẩng đầu, nghiêm giọng phản đối: \"Tôi để bụng. Tranh của tôi đặc biệt hơn của các cậu nhiều, thầy giáo nhìn một cái là nhận ra ngay. Hơn nữa, lấy trộm đồ của người khác để trao đổi với bạn thì tính là vu oan giá họa.\"\n\"Cậu ấy nói thế đấy, cậu thấy sao?\"\n\"Kh… không cần đổi đâu! Tôi vẽ lại là được!\" Michael lấy ra một tờ giấy trắng mới. Chưa kịp cầm bút, nước mắt đã rơi xuống trước cả màu vẽ, loang thành từng vệt nước to nhỏ khác nhau…\nHôm sau, bức tranh Michael vẽ lại được điểm tuyệt đối, nhưng cậu không đến trường.\nNgày thứ ba, ngày thứ tư… cậu vẫn không đến. Mãi một tuần sau, khi hỏi thầy giáo, Farrar mới biết Michael đã chuyển trường.\n\"Còn định khen cậu ấy trước mặt cơ, tuy không vẽ đẹp bằng mình…\" Farrar lặng lẽ cất bức tranh đã bị thầy giáo gỡ xuống, kẹp vào bộ luật mà dạo gần đây cậu bắt đầu đọc.",
+   "en": "\"Michael, we're best friends, right?\" John put an arm around him with a broad smile, snatched the art homework he had just finished, rubbed out the name on it and wrote in his own.\n\"Yeah, of course…\" Michael clenched his fists under the desk, but only kept his head down and forced a smile. \"…We're good friends…\"\n\"Why lie? That's clearly not what you think. Who would like a robber who steals his homework?\" Farrar walked past the two of them, drawing paper in hand. His picture had a green sun, a yellow river and a blue duck. Everyone who saw it snickered, but he himself thought nothing of it.\n\"Oh, isn't this the little judge from the Chief Justice's house?\" John gave Michael no chance to answer and blocked Farrar's way out of the classroom. \"What? Is the little judge going to stand up for his classmate and convict me?\" As he spoke, he easily snatched Farrar's picture and tossed it onto Michael's desk. \"Then this counts as an exchange between friends, doesn't it? It's not as good as the one he drew, but I'm sure he won't mind. Right, Michael?\"\n\"…\" Michael's head sank even lower. He only nodded in silence, letting it all happen.\nFarrar grabbed his picture back at once. Everyone around drew a sharp breath on his behalf, but no one spoke up. They all knew that anyone who crossed John got a taste of his fists.\nFarrar did not care in the least. Even though John was more than a head taller and stood before him like a wall, Farrar looked up and protested sternly: \"I mind. My picture is far more special than yours, and the teacher will recognize it at a glance. Besides, stealing someone's things to trade with a friend counts as framing him.\"\n\"That's what he says. What do you think?\"\n\"N-no need to trade! I'll just draw it again!\" Michael took out a fresh sheet of paper. Before he could pick up a pen, his tears fell ahead of the paint and spread into watermarks of all sizes…\nThe next day, the picture Michael had redrawn received full marks, but he did not come to school.\nOn the third day, and the fourth… he still did not come. Only a week later, when Farrar asked the teacher, did he learn that Michael had already changed schools.\n\"I wanted to praise him in person, even if it wasn't as good as mine…\" Farrar quietly put away the picture the teacher had taken down and slipped it into the code of law he had recently begun to read."
+  },
+  "VoiceName.300824": {
+   "zh": "生日",
+   "vi": "Sinh Nhật",
+   "en": "Birthday"
+  },
+  "VoiceName.400924": {
+   "zh": "生日",
+   "vi": "Sinh Nhật",
+   "en": "Birthday"
+  },
+  "VoiceName.500924": {
+   "zh": "生日",
+   "vi": "Sinh Nhật",
+   "en": "Birthday"
+  },
+  "VoiceName.501224": {
+   "zh": "生日",
+   "vi": "Sinh Nhật",
+   "en": "Birthday"
+  },
+  "VoiceName.300825": {
+   "zh": "闲聊1",
+   "vi": "Trò Chuyện 1",
+   "en": "Chat 1"
+  },
+  "VoiceName.400925": {
+   "zh": "闲聊1",
+   "vi": "Trò Chuyện 1",
+   "en": "Chat 1"
+  },
+  "VoiceName.500925": {
+   "zh": "闲聊1",
+   "vi": "Trò Chuyện 1",
+   "en": "Chat 1"
+  },
+  "VoiceName.501225": {
+   "zh": "闲聊1",
+   "vi": "Trò Chuyện 1",
+   "en": "Chat 1"
+  },
+  "VoiceName.500926": {
+   "zh": "闲聊2",
+   "vi": "Trò Chuyện 2",
+   "en": "Chat 2"
+  },
+  "VoiceName.501226": {
+   "zh": "闲聊2",
+   "vi": "Trò Chuyện 2",
+   "en": "Chat 2"
+  },
+  "VoiceName.500928": {
+   "zh": "重构3",
+   "vi": "Tái Cấu Trúc 3",
+   "en": "Reconstruction 3"
+  },
+  "VoiceName.501228": {
+   "zh": "重构3",
+   "vi": "Tái Cấu Trúc 3",
+   "en": "Reconstruction 3"
+  },
+  "VoiceName.300831": {
+   "zh": "家园进驻",
+   "vi": "Vào Ở Nhà Chung",
+   "en": "Moving into the Home"
+  },
+  "VoiceName.400931": {
+   "zh": "家园进驻",
+   "vi": "Vào Ở Nhà Chung",
+   "en": "Moving into the Home"
+  },
+  "VoiceName.500931": {
+   "zh": "家园进驻",
+   "vi": "Vào Ở Nhà Chung",
+   "en": "Moving into the Home"
+  },
+  "VoiceName.501231": {
+   "zh": "家园进驻",
+   "vi": "Vào Ở Nhà Chung",
+   "en": "Moving into the Home"
+  },
+  "VoiceName.300832": {
+   "zh": "周年庆",
+   "vi": "Kỷ Niệm Một Năm",
+   "en": "Anniversary"
+  },
+  "VoiceName.400932": {
+   "zh": "周年庆",
+   "vi": "Kỷ Niệm Một Năm",
+   "en": "Anniversary"
+  },
+  "VoiceName.500932": {
+   "zh": "周年庆",
+   "vi": "Kỷ Niệm Một Năm",
+   "en": "Anniversary"
+  },
+  "VoiceName.501232": {
+   "zh": "周年庆",
+   "vi": "Kỷ Niệm Một Năm",
+   "en": "Anniversary"
+  },
+  "VoiceName.500933": {
+   "zh": "春节",
+   "vi": "Tết Nguyên Đán",
+   "en": "Spring Festival"
+  },
+  "VoiceName.501233": {
+   "zh": "春节",
+   "vi": "Tết Nguyên Đán",
+   "en": "Spring Festival"
+  },
+  "VoiceName.500934": {
+   "zh": "儿童节",
+   "vi": "Tết Thiếu Nhi",
+   "en": "Children's Day"
+  },
+  "VoiceName.501234": {
+   "zh": "儿童节",
+   "vi": "Tết Thiếu Nhi",
+   "en": "Children's Day"
+  },
+  "VoiceName.500927": {
+   "zh": "闲聊3",
+   "vi": "Trò Chuyện 3",
+   "en": "Chat 3"
+  },
+  "VoiceName.500929": {
+   "zh": "重构4",
+   "vi": "Tái Cấu Trúc 4",
+   "en": "Reconstruction 4"
+  },
+  "VoiceName.500930": {
+   "zh": "重构5",
+   "vi": "Tái Cấu Trúc 5",
+   "en": "Reconstruction 5"
+  },
+  "VoiceName.500935": {
+   "zh": "圣诞节",
+   "vi": "Giáng Sinh",
+   "en": "Christmas"
+  },
+  "SkinName.500902": {
+   "zh": "君临",
+   "vi": "Quân Lâm",
+   "en": "Reign"
+  },
+  "UI.Abyss.V3.V3Cards.81b144": {
+   "zh": "深渊极危",
+   "vi": "Vực Thẳm Cực Hiểm",
+   "en": "Perilous Abyss"
+  },
+  "UI.Abyss.ActivityHelp.Deep.Summary": {
+   "zh": "深渊极危：限时开放，选择航向，规划强化消耗。",
+   "vi": "Vực Thẳm Cực Hiểm: mở có thời hạn, chọn hải trình và tính toán việc tiêu hao cường hóa.",
+   "en": "Perilous Abyss: open for a limited time. Choose a course and plan how you spend your upgrades."
+  },
+  "UI.Abyss.ActivityHelp.Shallow.Section1": {
+   "zh": "01 关卡挑战\n全塔共 12 关。通关后解锁下一关，已通关的关卡可反复挑战。关卡进度和已获得的星级永久保留。",
+   "vi": "01 Vượt ải\nToàn tháp có 12 ải. Vượt ải sẽ mở khóa ải tiếp theo, ải đã vượt có thể đánh lại nhiều lần. Tiến độ và số sao đã đạt được giữ vĩnh viễn.",
+   "en": "01 Stage Challenge\nThe tower has 12 stages. Clearing one unlocks the next, and cleared stages can be replayed. Your progress and the stars you have earned are kept for good."
+  },
+  "UI.Abyss.ActivityHelp.Shallow.Section2": {
+   "zh": "02 失序强化\n失序强化分为1-5失序点，失序点数越高，失序强化越强。\n开局拥有本塔全部 1 点失序强化。\n每关首次通关可获得 150 枚灯塔徽，可在本塔商店购买失序强化。\n购买后永久解锁，可在不同关卡反复使用，战斗结束后不消耗。",
+   "vi": "02 Cường Hóa Dị Biệt\nCường Hóa Dị Biệt có giá từ 1-5 Điểm Dị Biệt, điểm càng cao thì hiệu quả càng mạnh.\nNgay từ đầu bạn đã có toàn bộ Cường Hóa Dị Biệt 1 điểm của tháp này.\nLần đầu vượt mỗi ải nhận 150 Huy Hiệu Hải Đăng, dùng để mua Cường Hóa Dị Biệt trong cửa hàng của tháp.\nMua xong là mở khóa vĩnh viễn, dùng lại được ở các ải khác nhau, đánh xong không bị tiêu hao.",
+   "en": "02 Outlier Upgrades\nOutlier Upgrades cost 1-5 Outlier Points; the more points, the stronger the upgrade.\nYou start with every 1-point Outlier Upgrade of this tower.\nThe first clear of each stage gives 150 Lighthouse Badges, which buy Outlier Upgrades in this tower's shop.\nA purchase is a permanent unlock: it can be used again and again in different stages and is not used up in battle."
+  },
+  "UI.Abyss.ActivityHelp.Shallow.Section3": {
+   "zh": "03 双队挑战\n第 1–7 关只需一支队伍。第 8 关起分上下队伍作战，出战前需编好两支队伍。两队不能重复使用同一名失序者，共用 4 个失序格。",
+   "vi": "03 Thử Thách Hai Đội\nẢi 1–7 chỉ cần một đội. Từ ải 8, trận đấu chia thành đội trên và đội dưới, phải xếp xong cả hai đội trước khi xuất trận. Hai đội không được dùng trùng một Kẻ Dị Biệt và dùng chung 4 ô cường hóa.",
+   "en": "03 Two-Team Challenge\nStages 1–7 need only one team. From stage 8 on, the battle is split between a first and a second team, and both must be set up beforehand. The two teams cannot share an Outlier, and they share the same 4 upgrade slots."
+  },
+  "UI.Abyss.ActivityHelp.Shallow.Section4": {
+   "zh": "04 补星与奖励\n重新挑战时，只需补齐尚未达成的星级目标。全塔共 36 星，每累计获得 3 星即可解锁一档奖励，共 12 档，每档仅可领取一次。",
+   "vi": "04 Bổ Sung Sao và Phần Thưởng\nKhi đánh lại, chỉ cần hoàn thành những mục tiêu sao còn thiếu. Toàn tháp có 36 sao, cứ tích được 3 sao thì mở khóa một mốc thưởng, tổng cộng 12 mốc, mỗi mốc chỉ nhận một lần.",
+   "en": "04 Missing Stars and Rewards\nWhen you replay a stage, only the star goals you have not met yet still count. The tower has 36 stars. Every 3 stars unlock one reward tier, 12 tiers in all, and each tier can be claimed once."
+  },
+  "UI.Abyss.ActivityHelp.Common.Section1": {
+   "zh": "01 强化配置\n每关最多携带 4 个失序强化，同名强化不可重复携带。部分强化一起携带时可触发组合效果。",
+   "vi": "01 Chọn Cường Hóa\nMỗi ải mang tối đa 4 Cường Hóa Dị Biệt, không được mang hai thẻ cùng tên. Một số cường hóa khi mang cùng nhau sẽ kích hoạt hiệu ứng kết hợp.",
+   "en": "01 Upgrade Setup\nYou can carry up to 4 Outlier Upgrades per stage, and never two of the same name. Some upgrades trigger a combo effect when carried together."
+  },
+  "UI.Abyss.ActivityHelp.Common.Section2": {
+   "zh": "02 通关与评星\n击败全部敌人即可通关。通关后，以下每项目标达成可获得 1 星，每关最多 3 星。具体要求可在备战页查看。\n战斗用时：在规定时间内通关。\n剩余生命：通关时，队伍剩余生命比例不低于关卡要求。\n失序点数：携带的失序强化总点数不超过本关上限。\n三个目标可分次完成。已经获得的星不会因重试成绩降低而丢失。「深渊极危」是否消耗强化看单场最高纪录，不看累计点亮了几颗星。",
+   "vi": "02 Vượt Ải và Đánh Giá Sao\nHạ gục toàn bộ kẻ địch là vượt ải. Sau khi vượt ải, đạt mỗi mục tiêu dưới đây nhận 1 sao, mỗi ải tối đa 3 sao. Yêu cầu cụ thể xem ở màn hình chuẩn bị.\nThời gian chiến đấu: vượt ải trong thời gian quy định.\nHP còn lại: khi vượt ải, tỷ lệ HP còn lại của đội không thấp hơn yêu cầu của ải.\nĐiểm Dị Biệt: tổng điểm của các Cường Hóa Dị Biệt mang theo không vượt quá giới hạn của ải.\nBa mục tiêu có thể hoàn thành trong nhiều lần đánh. Sao đã nhận không mất đi vì lần sau kết quả kém hơn. \"Vực Thẳm Cực Hiểm\" có tiêu hao cường hóa hay không là xét theo kỷ lục cao nhất của một trận, không xét tổng số sao đã thắp sáng.",
+   "en": "02 Clearing and Star Rating\nDefeat all enemies to clear a stage. Once it is cleared, each goal below earns 1 star, up to 3 stars per stage. The exact requirements are shown on the preparation screen.\nBattle time: clear the stage within the time limit.\nRemaining HP: on clear, the team's remaining HP percentage is not below the stage's requirement.\nOutlier Points: the total points of the Outlier Upgrades you carry do not exceed the stage's limit.\nThe three goals can be met in separate runs. Stars you have earned are not lost if a later run goes worse. Whether the \"Perilous Abyss\" uses up upgrades depends on the best record of a single battle, not on how many stars are lit in total."
+  },
+  "UI.Abyss.ActivityHelp.Common.Section3": {
+   "zh": "03 失序点\n失序点是评星条件，不是入场限制。携带的强化总点数超过上限时，仍可出战并完成其他目标，但本场无法获得失序点对应的那颗星。",
+   "vi": "03 Điểm Dị Biệt\nĐiểm Dị Biệt là điều kiện đánh giá sao, không phải giới hạn vào ải. Khi tổng điểm của cường hóa mang theo vượt quá giới hạn, bạn vẫn xuất trận và hoàn thành được các mục tiêu khác, nhưng trận đó không nhận được ngôi sao của Điểm Dị Biệt.",
+   "en": "03 Outlier Points\nOutlier Points are a star requirement, not an entry limit. If the upgrades you carry go over the limit, you can still fight and meet the other goals, but this battle cannot earn the star for Outlier Points."
+  },
+  "UI.Abyss.ActivityHelp.Common.Section4": {
+   "zh": "04 双队结算\n两队的失序者不可重复，4 个失序格由两队共用，强化对两队均生效。\n战斗用时取上下半场的总和，剩余生命取两队剩余生命百分比的平均值。\n上下半场均获胜才算通关。整关结束后统一结算星级、奖励和强化消耗，上半场结束时不单独扣卡。",
+   "vi": "04 Kết Toán Hai Đội\nKẻ Dị Biệt của hai đội không được trùng nhau, 4 ô cường hóa do hai đội dùng chung và cường hóa có hiệu lực với cả hai đội.\nThời gian chiến đấu là tổng của hai hiệp, HP còn lại là trung bình cộng phần trăm HP còn lại của hai đội.\nPhải thắng cả hiệp một lẫn hiệp hai mới tính là vượt ải. Sao, phần thưởng và cường hóa tiêu hao được kết toán một lần khi cả ải kết thúc, xong hiệp một không bị trừ thẻ riêng.",
+   "en": "04 Two-Team Results\nThe two teams cannot share an Outlier. The 4 upgrade slots are shared, and the upgrades apply to both teams.\nBattle time is the total of both halves, and remaining HP is the average of the two teams' remaining HP percentages.\nBoth halves must be won to clear the stage. Stars, rewards and used-up upgrades are settled together when the whole stage ends; no cards are taken after the first half."
+  },
+  "StageName.100111": {
+   "zh": "关卡11",
+   "vi": "Ải 11",
+   "en": "Stage 11"
+  },
+  "StageName.100112": {
+   "zh": "关卡12",
+   "vi": "Ải 12",
+   "en": "Stage 12"
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section1": {
+   "zh": "01 开局赐福\n每轮开局获得 500 枚灯塔徽和 8 张随机失序强化，再从 3 个航向中选择 1 个，选择航向获得额外失序强化。根据情况选择最合适的航向。",
+   "vi": "01 Quà Mở Màn\nMỗi lượt bắt đầu với 500 Huy Hiệu Hải Đăng và 8 Cường Hóa Dị Biệt ngẫu nhiên, sau đó chọn 1 trong 3 hải trình; hải trình đã chọn cho thêm Cường Hóa Dị Biệt. Hãy tùy tình hình mà chọn hải trình phù hợp nhất.",
+   "en": "01 Starting Gifts\nEvery run starts with 500 Lighthouse Badges and 8 random Outlier Upgrades. You then choose 1 of 3 courses, and the course you pick gives you extra Outlier Upgrades. Choose the one that suits your situation best."
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section2": {
+   "zh": "02 强化获取\n每关首次通关可获得 120 枚灯塔徽。在商店可直接购买指定强化，也可购买「未知强化」随机获得一张。仓库可存放多张同名强化，但每关只能携带其中一张。",
+   "vi": "02 Nhận Cường Hóa\nLần đầu vượt mỗi ải nhận 120 Huy Hiệu Hải Đăng. Ở cửa hàng, bạn có thể mua thẳng cường hóa mình muốn hoặc mua \"Cường hóa ẩn số\" để nhận ngẫu nhiên một thẻ. Kho chứa được nhiều thẻ cường hóa cùng tên, nhưng mỗi ải chỉ mang được một thẻ trong số đó.",
+   "en": "02 Getting Upgrades\nThe first clear of each stage gives 120 Lighthouse Badges. In the shop you can buy a specific upgrade or an \"Unknown Upgrade\", which gives a random one. Your storage can hold several copies of the same upgrade, but you can carry only one of them per stage."
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section3": {
+   "zh": "03 阶段补给\n每轮首次通关第 3、6、9 关时，除首通奖励外，还能获得额外灯塔徽和随机强化，并从以下三项中选择一项：\n强化补给：额外获得失序强化，补充仓库存量。\n经济加成：获得额外灯塔徽、提高后续收益或降低购买成本。\n全塔强化：获得本轮持续生效的增益，不占用失序格。",
+   "vi": "03 Tiếp Tế Theo Chặng\nTrong mỗi lượt, khi lần đầu vượt ải 3, 6, 9, ngoài thưởng vượt ải lần đầu, bạn còn nhận thêm Huy Hiệu Hải Đăng và cường hóa ngẫu nhiên, rồi chọn một trong ba mục sau:\nTiếp tế cường hóa: nhận thêm Cường Hóa Dị Biệt để bù vào kho.\nTăng kinh tế: nhận thêm Huy Hiệu Hải Đăng, tăng thu nhập về sau hoặc giảm giá mua.\nCường hóa toàn tháp: nhận hiệu ứng tăng cường có tác dụng suốt lượt này, không chiếm ô cường hóa.",
+   "en": "03 Supplies along the Way\nThe first time you clear stages 3, 6 and 9 in a run, you get extra Lighthouse Badges and random upgrades on top of the first-clear reward, and you choose one of the following three:\nUpgrade supply: gain extra Outlier Upgrades to refill your storage.\nEconomy bonus: gain extra Lighthouse Badges, raise later income or lower purchase costs.\nTower-wide upgrade: gain a bonus that lasts for the whole run and takes up no upgrade slot."
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section4": {
+   "zh": "04 双队挑战\n第 1–5 关只需一支队伍。第 6 关起分上下队伍作战，两队共用一套失序强化。选择强化时，记得兼顾两队的阵容和敌情。",
+   "vi": "04 Thử Thách Hai Đội\nẢi 1–5 chỉ cần một đội. Từ ải 6, trận đấu chia thành đội trên và đội dưới, hai đội dùng chung một bộ Cường Hóa Dị Biệt. Khi chọn cường hóa, nhớ tính đến đội hình và kẻ địch của cả hai đội.",
+   "en": "04 Two-Team Challenge\nStages 1–5 need only one team. From stage 6 on, the battle is split between a first and a second team that share one set of Outlier Upgrades. When you choose upgrades, keep both teams' lineups and enemies in mind."
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section5": {
+   "zh": "05 强化消耗\n在玩家通关后，本局所携带的失序强化将全部消耗，未通关 撤退 未刷新本关纪录时不消耗，根据情况合理分配失序强化。",
+   "vi": "05 Tiêu Hao Cường Hóa\nSau khi vượt ải, toàn bộ Cường Hóa Dị Biệt mang theo trong trận sẽ bị tiêu hao. Nếu chưa vượt ải, rút lui hoặc không phá kỷ lục của ải thì không bị tiêu hao. Hãy phân bổ Cường Hóa Dị Biệt hợp lý theo tình hình.",
+   "en": "05 Using Up Upgrades\nWhen you clear a stage, all the Outlier Upgrades you carried are used up. They are not used up if you fail, retreat or do not beat your record for the stage. Spread your Outlier Upgrades sensibly."
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section6": {
+   "zh": "06 补星挑战\n通关后可以再次挑战本关，争取更多星数。只有单场星数突破本轮最高时，才会消耗本次携带的强化（受保护的除外）；没有突破则不消耗。",
+   "vi": "06 Đánh Lại Để Bổ Sung Sao\nVượt ải rồi vẫn có thể đánh lại ải đó để lấy thêm sao. Chỉ khi số sao của một trận vượt mức cao nhất trong lượt này thì cường hóa mang theo mới bị tiêu hao (trừ thẻ được bảo vệ); không vượt thì không tiêu hao.",
+   "en": "06 Replaying for Stars\nAfter clearing a stage you can challenge it again for more stars. The upgrades you carry are used up (except protected ones) only when the stars of a single battle beat your best of this run. If they do not, nothing is used up."
+  },
+  "UI.Abyss.ActivityHelp.Deep.Section7": {
+   "zh": "07 活动奖励\n全塔共 12 关、36 星。累计星数达到指定档位后，可领取对应奖励，每档每期仅可领取一次。",
+   "vi": "07 Phần Thưởng Hoạt Động\nToàn tháp có 12 ải, 36 sao. Tổng số sao đạt mốc nào thì nhận được thưởng của mốc đó, mỗi kỳ mỗi mốc chỉ nhận một lần.",
+   "en": "07 Event Rewards\nThe tower has 12 stages and 36 stars. When your star total reaches a tier, you can claim its reward. Each tier can be claimed once per season."
+  },
+  "UI.Dorm.Furniture.3018.Desc": {
+   "zh": "沙发前的长茶几，书和零食总是堆得满满的。",
+   "vi": "Chiếc bàn trà dài trước sofa, lúc nào cũng chất đầy sách và đồ ăn vặt.",
+   "en": "A long coffee table in front of the sofa, always piled high with books and snacks."
+  },
+  "UI.Dorm.Furniture.3020.Name": {
+   "zh": "电视",
+   "vi": "Tivi",
+   "en": "TV"
+  },
+  "UI.Dorm.Furniture.3020.Desc": {
+   "zh": "带轮子的木框电视，推到哪儿都能看。",
+   "vi": "Tivi khung gỗ có bánh xe, đẩy đến đâu cũng xem được.",
+   "en": "A wood-framed TV on wheels. Push it anywhere and watch."
+  },
+  "UI.Dorm.Furniture.3021.Name": {
+   "zh": "电脑桌",
+   "vi": "Bàn Máy Tính",
+   "en": "Computer Desk"
+  },
+  "UI.Dorm.Furniture.3021.Desc": {
+   "zh": "双屏电脑桌，旁边还摆着没吃完的泡面。",
+   "vi": "Bàn máy tính hai màn hình, bên cạnh còn bát mì gói ăn dở.",
+   "en": "A computer desk with two screens and a half-eaten cup of instant noodles beside them."
+  },
+  "UI.Dorm.Furniture.3022.Name": {
+   "zh": "吉他架",
+   "vi": "Giá Đàn Guitar",
+   "en": "Guitar Rack"
+  },
+  "UI.Dorm.Furniture.3022.Desc": {
+   "zh": "并排架着三把吉他，想弹哪把拿哪把。",
+   "vi": "Ba cây guitar dựng cạnh nhau, thích đàn cây nào thì lấy cây đó.",
+   "en": "Three guitars side by side. Take whichever you feel like playing."
+  },
+  "UI.Dorm.Furniture.3023.Name": {
+   "zh": "小沙发",
+   "vi": "Sofa Nhỏ",
+   "en": "Small Sofa"
+  },
+  "UI.Dorm.Furniture.3023.Desc": {
+   "zh": "圆滚滚的软沙发，窝进去就不想起来。",
+   "vi": "Chiếc sofa mềm tròn vo, đã cuộn mình vào là chẳng muốn đứng dậy.",
+   "en": "A soft, round sofa. Once you curl up in it, you won't want to get up."
+  },
+  "UI.Dorm.Furniture.3024.Name": {
+   "zh": "方形脚凳",
+   "vi": "Ghế Đôn Vuông",
+   "en": "Square Footstool"
+  },
+  "UI.Dorm.Furniture.3024.Desc": {
+   "zh": "软垫方脚凳，搁脚、当小板凳都行。",
+   "vi": "Ghế đôn vuông bọc đệm, gác chân hay làm ghế ngồi đều được.",
+   "en": "A padded square footstool. Put your feet up or use it as a little seat."
+  },
+  "UI.Dorm.Furniture.3025.Name": {
+   "zh": "双人沙发",
+   "vi": "Sofa Đôi",
+   "en": "Loveseat"
+  },
+  "UI.Dorm.Furniture.3025.Desc": {
+   "zh": "布面双人沙发，两个人挤一挤刚好。",
+   "vi": "Sofa đôi bọc vải, hai người ngồi chen một chút là vừa khít.",
+   "en": "A fabric loveseat, just right for two if you squeeze in."
+  },
+  "UI.Dorm.Furniture.3026.Name": {
+   "zh": "落地镜",
+   "vi": "Gương Đứng",
+   "en": "Standing Mirror"
+  },
+  "UI.Dorm.Furniture.3026.Desc": {
+   "zh": "木框落地镜，出门前照一照。",
+   "vi": "Gương đứng khung gỗ, soi một chút trước khi ra khỏi cửa.",
+   "en": "A full-length mirror in a wooden frame. Take a look before you go out."
+  },
+  "UI.Dorm.Furniture.3027.Name": {
+   "zh": "转椅",
+   "vi": "Ghế Xoay",
+   "en": "Swivel Chair"
+  },
+  "UI.Dorm.Furniture.3027.Desc": {
+   "zh": "高背转椅，坐上去先转两圈再说。",
+   "vi": "Ghế xoay lưng cao, ngồi lên cứ xoay hai vòng cái đã.",
+   "en": "A high-backed swivel chair. First things first: sit down and take two spins."
+  },
+  "UI.Dorm.Furniture.3028.Name": {
+   "zh": "软包方箱",
+   "vi": "Hộp Đệm Vuông",
+   "en": "Padded Storage Cube"
+  },
+  "UI.Dorm.Furniture.3028.Desc": {
+   "zh": "橙色软包的收纳方箱，还能顺手当边几。",
+   "vi": "Hộp vuông đựng đồ bọc đệm màu cam, tiện thể làm bàn phụ luôn.",
+   "en": "An orange padded storage cube that also makes a handy side table."
+  },
+  "UI.Dorm.Furniture.3029.Name": {
+   "zh": "街机",
+   "vi": "Máy Arcade",
+   "en": "Arcade Machine"
+  },
+  "UI.Dorm.Furniture.3029.Desc": {
+   "zh": "老式街机，打一局就停不下来。",
+   "vi": "Máy arcade kiểu cũ, chơi một ván là không dừng lại được.",
+   "en": "An old-style arcade machine. One round and you can't stop."
+  },
+  "UI.Dorm.Furniture.3030.Name": {
+   "zh": "贝雷帽小熊",
+   "vi": "Gấu Mũ Nồi",
+   "en": "Beret Bear"
+  },
+  "UI.Dorm.Furniture.3030.Desc": {
+   "zh": "戴贝雷帽、围格子围巾的毛绒大熊。",
+   "vi": "Chú gấu bông lớn đội mũ nồi, quàng khăn kẻ ô.",
+   "en": "A big plush bear in a beret and a checked scarf."
+  },
+  "UI.Dorm.Furniture.3031.Name": {
+   "zh": "矮茶几",
+   "vi": "Bàn Trà Thấp",
+   "en": "Low Coffee Table"
+  },
+  "UI.Dorm.Furniture.3031.Desc": {
+   "zh": "金属架矮茶几，下层还能塞几本杂志。",
+   "vi": "Bàn trà thấp khung kim loại, tầng dưới còn nhét được vài cuốn tạp chí.",
+   "en": "A low coffee table with a metal frame and room for a few magazines underneath."
+  },
+  "UI.Dorm.Furniture.3101.Name": {
+   "zh": "胡桃木四柱床",
+   "vi": "Giường Bốn Cọc Gỗ Óc Chó",
+   "en": "Walnut Four-Poster Bed"
+  },
+  "UI.Dorm.Furniture.3101.Desc": {
+   "zh": "挂着床幔的胡桃木四柱床，躺进去像住进了老故事里。",
+   "vi": "Giường bốn cọc bằng gỗ óc chó có rèm buông, nằm vào như lạc trong một câu chuyện xưa.",
+   "en": "A walnut four-poster bed with curtains. Lying in it feels like living in an old story."
+  },
+  "UI.Dorm.Furniture.3102.Name": {
+   "zh": "古典书桌",
+   "vi": "Bàn Viết Cổ Điển",
+   "en": "Classic Writing Desk"
+  },
+  "UI.Dorm.Furniture.3102.Desc": {
+   "zh": "雕花腿的古典书桌，台灯一亮就想写信。",
+   "vi": "Bàn viết cổ điển với chân bàn chạm khắc, đèn bàn vừa sáng lên là muốn viết thư.",
+   "en": "A classic desk with carved legs. When the lamp comes on, it makes you want to write a letter."
+  },
+  "UI.Dorm.Furniture.3103.Name": {
+   "zh": "壁炉与摆件",
+   "vi": "Lò Sưởi và Đồ Trang Trí",
+   "en": "Fireplace with Ornaments"
+  },
+  "UI.Dorm.Furniture.3103.Desc": {
+   "zh": "白色壁炉台，上面摆着画框和小座钟。",
+   "vi": "Bệ lò sưởi màu trắng, bên trên bày khung tranh và chiếc đồng hồ nhỏ.",
+   "en": "A white mantelpiece with picture frames and a little clock on top."
+  },
+  "UI.Dorm.Furniture.3104.Name": {
+   "zh": "古典高书柜",
+   "vi": "Tủ Sách Cao Cổ Điển",
+   "en": "Tall Classic Bookcase"
+  },
+  "UI.Dorm.Furniture.3104.Desc": {
+   "zh": "深色木纹的高书柜，顶上还雕着小屋檐。",
+   "vi": "Tủ sách cao vân gỗ sẫm màu, trên đỉnh còn chạm một mái hiên nhỏ.",
+   "en": "A tall, dark wood bookcase with a little carved roof on top."
+  },
+  "UI.Dorm.Furniture.3105.Name": {
+   "zh": "三角钢琴和琴凳",
+   "vi": "Đại Dương Cầm và Ghế Đàn",
+   "en": "Grand Piano and Bench"
+  },
+  "UI.Dorm.Furniture.3105.Desc": {
+   "zh": "黑色三角钢琴，掀开琴盖弹一曲。",
+   "vi": "Cây đại dương cầm màu đen, mở nắp phím lên và chơi một bản nào.",
+   "en": "A black grand piano. Lift the lid and play a piece."
+  },
+  "UI.Dorm.Furniture.3106.Name": {
+   "zh": "古典沙发",
+   "vi": "Sofa Cổ Điển",
+   "en": "Classic Sofa"
+  },
+  "UI.Dorm.Furniture.3106.Desc": {
+   "zh": "米白色拉扣沙发，最适合午后小憩。",
+   "vi": "Sofa rút cúc màu trắng ngà, hợp nhất để chợp mắt sau bữa trưa.",
+   "en": "An off-white tufted sofa, perfect for an afternoon nap."
+  },
+  "UI.Dorm.Furniture.3107.Name": {
+   "zh": "圆茶桌与茶具",
+   "vi": "Bàn Trà Tròn và Bộ Ấm Chén",
+   "en": "Round Tea Table and Tea Set"
+  },
+  "UI.Dorm.Furniture.3107.Desc": {
+   "zh": "摆好茶点的圆茶桌，下午茶随时开席。",
+   "vi": "Bàn trà tròn bày sẵn bánh trà, tiệc trà chiều bắt đầu lúc nào cũng được.",
+   "en": "A round table laid with tea and sweets. Afternoon tea can start at any time."
+  },
+  "UI.Dorm.Furniture.3108.Name": {
+   "zh": "花园置物架与花器",
+   "vi": "Kệ Vườn và Chậu Hoa",
+   "en": "Garden Shelf and Planters"
+  },
+  "UI.Dorm.Furniture.3108.Desc": {
+   "zh": "放着花篮和花瓶的木置物架，像把花园搬进了屋。",
+   "vi": "Kệ gỗ bày giỏ hoa và bình hoa, như dọn cả khu vườn vào nhà.",
+   "en": "A wooden shelf with flower baskets and vases, as if the garden had moved indoors."
+  },
+  "UI.Dorm.Furniture.3109.Name": {
+   "zh": "圆花架与花瓶",
+   "vi": "Kệ Hoa Tròn và Bình Hoa",
+   "en": "Round Flower Stand and Vase"
+  },
+  "UI.Dorm.Furniture.3109.Desc": {
+   "zh": "高脚圆花架，插一束干花刚刚好。",
+   "vi": "Kệ hoa tròn chân cao, cắm một bó hoa khô là vừa đẹp.",
+   "en": "A tall round flower stand, just right for a bunch of dried flowers."
+  },
+  "UI.Dorm.Furniture.3110.Name": {
+   "zh": "坐姿泰迪熊",
+   "vi": "Gấu Teddy Ngồi",
+   "en": "Sitting Teddy Bear"
+  },
+  "UI.Dorm.Furniture.3110.Desc": {
+   "zh": "乖乖坐着的泰迪熊，替你守着房间。",
+   "vi": "Chú gấu Teddy ngồi ngoan ngoãn, trông phòng giúp bạn.",
+   "en": "A teddy bear that sits quietly and watches over your room."
+  },
+  "UI.Dorm.Furniture.3111.Name": {
+   "zh": "玩具行李箱",
+   "vi": "Va Li Đồ Chơi",
+   "en": "Toy Suitcase"
+  },
+  "UI.Dorm.Furniture.3111.Desc": {
+   "zh": "皮面旧行李箱，打开全是小时候的玩具。",
+   "vi": "Chiếc va li da cũ, mở ra toàn là đồ chơi hồi nhỏ.",
+   "en": "An old leather suitcase, full of childhood toys."
+  },
+  "UI.Dorm.Furniture.3112.Name": {
+   "zh": "木摇马",
+   "vi": "Ngựa Gỗ Bập Bênh",
+   "en": "Rocking Horse"
+  },
+  "UI.Dorm.Furniture.3112.Desc": {
+   "zh": "白色木摇马，坐上去轻轻摇一摇。",
+   "vi": "Ngựa gỗ bập bênh màu trắng, ngồi lên rồi khẽ đung đưa nào.",
+   "en": "A white wooden rocking horse. Sit down and rock gently."
+  },
+  "UI.Dorm.Furniture.3113.Name": {
+   "zh": "轨道小火车",
+   "vi": "Tàu Hỏa Đồ Chơi Chạy Ray",
+   "en": "Toy Train Set"
+  },
+  "UI.Dorm.Furniture.3113.Desc": {
+   "zh": "绕着圆轨跑的小火车，呜呜开个不停。",
+   "vi": "Đoàn tàu nhỏ chạy quanh đường ray tròn, tu tu mãi không ngừng.",
+   "en": "A little train that keeps chugging around its circular track."
+  },
+  "UI.SDeck.ModeConveyor": {
+   "zh": "传送带模式",
+   "vi": "Chế độ băng chuyền",
+   "en": "Conveyor Mode"
+  },
+  "UI.SDeck.ConveyorSub": {
+   "zh": "随机发牌 · 无需舰能",
+   "vi": "Chia thẻ ngẫu nhiên · Không cần Năng lượng tàu",
+   "en": "Random cards · No Ship Energy needed"
+  },
+  "UI.SDeck.ConveyorRules": {
+   "zh": "双方自动获得随机卡牌，无需配阵，不消耗舰能。拖动卡牌部署，手中有 9 张牌时暂停发牌，用牌后继续。\n\n五条线路各有一辆医疗小推车，首次遇险时出动清场。小车用完后，每次被突破扣 1 点基地生命。基地有 2 点生命，耗尽则灾祸获胜；坚持到时间结束则领航者获胜。",
+   "vi": "Hai bên tự động nhận thẻ bài ngẫu nhiên, không cần xếp đội hình trước, không tốn Năng lượng tàu. Kéo thẻ để triển khai; khi trên tay có 9 thẻ thì tạm dừng chia, dùng thẻ rồi mới chia tiếp.\n\nMỗi hàng trong năm hàng có một Xe Y Tế, lần đầu gặp nguy sẽ xuất phát dọn sạch hàng. Sau khi dùng hết xe, mỗi lần bị chọc thủng mất 1 điểm HP căn cứ. Căn cứ có 2 điểm HP, hết HP thì phe Tai Họa thắng; trụ được đến hết giờ thì Người Dẫn Lối thắng.",
+   "en": "Both sides receive random cards automatically. There is no lineup to prepare and no Ship Energy to spend. Drag a card to deploy it. Dealing pauses while you hold 9 cards and goes on once you play one.\n\nEach of the five lanes has one Medical Cart, which drives out and clears the lane the first time it is in danger. Once the cart is gone, every breakthrough costs the base 1 HP. The base has 2 HP: if it runs out, the Calamities win; if it holds until time is up, the Navigator wins."
+  },
+  "UI.ActivityPage.spring.SoonRule1": {
+   "zh": "新春活动 1 月 10 日 23:59 结束。",
+   "vi": "Sự Kiện Tân Xuân kết thúc lúc 23:59 ngày 10 tháng 1.",
+   "en": "The Spring Festival Event ends at 23:59 on January 10."
+  },
+  "UI.ActivityPage.spring.SloganFair": {
+   "zh": "云福街张灯结彩，和船员们一起逛灯会、过新春！",
+   "vi": "Phố Yunfu treo đèn kết hoa, cùng thuyền viên dạo hội đèn, đón năm mới nào!",
+   "en": "Yunfu Street is decked out with lanterns. Visit the lantern fair with your crew and welcome the New Year!"
+  },
+  "UI.ActivityPage.spring.SoonRule2": {
+   "zh": "各玩法陆续开放，还没开放的入口点击会有提示。",
+   "vi": "Các chế độ chơi lần lượt được mở, nhấn vào mục chưa mở sẽ có thông báo.",
+   "en": "The modes open one after another. Tapping an entry that is not open yet shows a notice."
+  },
+  "UI.ActivityPage.spring.SoonRule3": {
+   "zh": "主线推关开放后，通关可得福币。",
+   "vi": "Sau khi tuyến chính mở, vượt ải sẽ nhận được Xu Phúc.",
+   "en": "Once the main stages open, clearing them gives Fortune Coins."
+  },
+  "UI.ActivityPage.spring.SoonRule4": {
+   "zh": "福币可在年货小铺兑换，请在活动结束前换完。",
+   "vi": "Xu Phúc đổi được ở Tiệm Hàng Tết, hãy đổi hết trước khi sự kiện kết thúc.",
+   "en": "Fortune Coins can be exchanged at the New Year Goods Shop. Use them all before the event ends."
+  },
+  "UI.SpringActivity.Hub.Stages": {
+   "zh": "雪落寄愿予灯",
+   "vi": "Tuyết Rơi, Gửi Nguyện Vào Đèn",
+   "en": "Snow Falls, a Wish Upon the Lanterns"
+  },
+  "UI.SpringActivity.StageMap.DropNote": {
+   "zh": "首次通关只发放首通掉落，之后每次通关发放通关掉落。",
+   "vi": "Lần đầu vượt ải chỉ nhận phần thưởng vượt ải lần đầu, từ các lần sau mỗi lần nhận phần thưởng vượt ải.",
+   "en": "The first clear gives only the first-clear drops; every clear after that gives the regular clear drops."
+  },
+  "UI.SpringActivity.StageMap.Place0": {
+   "zh": "雪街北段",
+   "vi": "Phố Tuyết Đoạn Bắc",
+   "en": "Snow Street, North End"
+  },
+  "UI.SpringActivity.StageMap.Place1": {
+   "zh": "雪街南段",
+   "vi": "Phố Tuyết Đoạn Nam",
+   "en": "Snow Street, South End"
+  },
+  "UI.SpringActivity.StageMap.Place2": {
+   "zh": "灯巷桥头",
+   "vi": "Đầu Cầu Ngõ Đèn",
+   "en": "Bridge at Lantern Alley"
+  },
+  "StageName.10000101": {
+   "zh": "街口灯影",
+   "vi": "Bóng Đèn Đầu Phố",
+   "en": "Lantern Glow at the Corner"
+  },
+  "StageName.10000102": {
+   "zh": "石童拦路",
+   "vi": "Đồng Tử Đá Chặn Đường",
+   "en": "The Stone Child Bars the Way"
+  },
+  "StageName.10000103": {
+   "zh": "街坊怪人",
+   "vi": "Hàng Xóm Kỳ Quái",
+   "en": "Oddballs of the Neighborhood"
+  },
+  "StageName.10000104": {
+   "zh": "金蟾送宝",
+   "vi": "Cóc Vàng Dâng Báu",
+   "en": "The Golden Toad Brings Treasure"
+  },
+  "StageName.10000105": {
+   "zh": "百灯夜",
+   "vi": "Đêm Trăm Đèn",
+   "en": "Night of a Hundred Lanterns"
+  },
+  "StageName.10000106": {
+   "zh": "提灯人",
+   "vi": "Người Xách Đèn",
+   "en": "Lantern Bearer"
+  },
+  "StageName.10000107": {
+   "zh": "灯下双影",
+   "vi": "Hai Bóng Dưới Đèn",
+   "en": "Two Shadows Under the Lantern"
+  },
+  "StageName.10000108": {
+   "zh": "醒狮闹街",
+   "vi": "Múa Lân Náo Phố",
+   "en": "The Lion Dance Stirs the Street"
+  },
+  "StageName.10000109": {
+   "zh": "麻辣街坊",
+   "vi": "Hàng Xóm Cay Tê",
+   "en": "Hot and Numbing Neighbors"
+  },
+  "StageName.10000110": {
+   "zh": "算盘声声",
+   "vi": "Tiếng Bàn Tính Lách Cách",
+   "en": "The Click of the Abacus"
+  },
+  "StageName.10000111": {
+   "zh": "灯火锅气",
+   "vi": "Ánh Đèn Hơi Lẩu",
+   "en": "Lantern Light and Hotpot Steam"
+  },
+  "StageName.10000112": {
+   "zh": "妙手回春",
+   "vi": "Bàn Tay Thần Y",
+   "en": "The Miracle Healer's Touch"
+  },
+  "StageName.10000113": {
+   "zh": "年夜前",
+   "vi": "Trước Đêm Giao Thừa",
+   "en": "Before New Year's Eve"
+  },
+  "StageName.10000114": {
+   "zh": "长街尽头",
+   "vi": "Cuối Con Phố Dài",
+   "en": "The End of the Long Street"
+  },
+  "StageName.10000115": {
+   "zh": "年兽",
+   "vi": "Niên Thú",
+   "en": "Nian"
+  },
+  "UI.SpringTask.Title": {
+   "zh": "新春活动任务",
+   "vi": "Nhiệm Vụ Sự Kiện Tân Xuân",
+   "en": "Spring Festival Event Tasks"
+  },
+  "TaskTitle_Spring_101": {
+   "zh": "新春签到",
+   "vi": "Điểm Danh Đầu Xuân",
+   "en": "New Year Check-In"
+  },
+  "TaskTitle_Spring_102": {
+   "zh": "精力充沛",
+   "vi": "Tràn Đầy Sức Lực",
+   "en": "Full of Energy"
+  },
+  "TaskDes_Spring_102": {
+   "zh": "消耗 60 精神力",
+   "vi": "Tiêu 60 Tinh Thần Lực",
+   "en": "Spend 60 Psyche"
+  },
+  "TaskTitle_Spring_103": {
+   "zh": "闯关迎春",
+   "vi": "Vượt Ải Đón Xuân",
+   "en": "Clear a Path for Spring"
+  },
+  "TaskDes_Spring_103": {
+   "zh": "通关任意关卡 3 次",
+   "vi": "Vượt ải bất kỳ 3 lần",
+   "en": "Clear any stage 3 times"
+  },
+  "TaskTitle_Spring_104": {
+   "zh": "逛一逛年货小铺",
+   "vi": "Dạo Tiệm Hàng Tết",
+   "en": "Browse the New Year Goods Shop"
+  },
+  "TaskDes_Spring_104": {
+   "zh": "打开年货小铺",
+   "vi": "Mở Tiệm Hàng Tết",
+   "en": "Open the New Year Goods Shop"
+  },
+  "TaskTitle_Spring_111": {
+   "zh": "置办新春年货",
+   "vi": "Sắm Tết Đầu Xuân",
+   "en": "Stocking Up for the New Year"
+  },
+  "TaskDes_Spring_111": {
+   "zh": "年货小铺累计兑换 1 件",
+   "vi": "Đổi tổng cộng 1 món ở Tiệm Hàng Tết",
+   "en": "Exchange 1 item in total at the New Year Goods Shop"
+  },
+  "TaskTitle_Spring_112": {
+   "zh": "踏上迎春之路",
+   "vi": "Bước Lên Đường Đón Xuân",
+   "en": "Setting Out to Welcome Spring"
+  },
+  "TaskDes_Spring_112": {
+   "zh": "通关新春主线推关普通第 1 关",
+   "vi": "Vượt ải 1 độ khó Thường của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 1 (Normal)"
+  },
+  "TaskTitle_Spring_113": {
+   "zh": "守卫初捷",
+   "vi": "Chiến Thắng Đầu Tiên",
+   "en": "First Victory of the Guard"
+  },
+  "TaskDes_Spring_113": {
+   "zh": "通关新春主线推关普通第 8 关",
+   "vi": "Vượt ải 8 độ khó Thường của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 8 (Normal)"
+  },
+  "TaskTitle_Spring_114": {
+   "zh": "普通全通",
+   "vi": "Phá Đảo Độ Khó Thường",
+   "en": "Normal Mode Complete"
+  },
+  "TaskDes_Spring_114": {
+   "zh": "通关新春主线推关普通第 15 关",
+   "vi": "Vượt ải 15 độ khó Thường của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 15 (Normal)"
+  },
+  "TaskDes_Spring_123": {
+   "zh": "通关新春主线推关普通第 15 关",
+   "vi": "Vượt ải 15 độ khó Thường của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 15 (Normal)"
+  },
+  "TaskTitle_Spring_115": {
+   "zh": "困难初探",
+   "vi": "Thử Sức Độ Khó Cao",
+   "en": "A First Taste of Hard"
+  },
+  "TaskDes_Spring_115": {
+   "zh": "通关新春主线推关困难第 1 关",
+   "vi": "Vượt ải 1 độ khó Khó của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 1 (Hard)"
+  },
+  "TaskTitle_Spring_116": {
+   "zh": "年货小当家",
+   "vi": "Tay Hòm Chìa Khóa Ngày Tết",
+   "en": "Little Master of New Year Goods"
+  },
+  "TaskDes_Spring_116": {
+   "zh": "年货小铺累计兑换 10 件",
+   "vi": "Đổi tổng cộng 10 món ở Tiệm Hàng Tết",
+   "en": "Exchange 10 items in total at the New Year Goods Shop"
+  },
+  "TaskTitle_Spring_121": {
+   "zh": "初入云梦",
+   "vi": "Lần Đầu Đến Yunmeng",
+   "en": "First Steps in Yunmeng"
+  },
+  "TaskDes_Spring_121": {
+   "zh": "首次打开新春活动页",
+   "vi": "Mở trang Sự Kiện Tân Xuân lần đầu",
+   "en": "Open the Spring Festival Event page for the first time"
+  },
+  "TaskTitle_Spring_122": {
+   "zh": "迎春推关·初阵",
+   "vi": "Vượt Ải Đón Xuân · Trận Đầu",
+   "en": "Welcoming Spring · First Battle"
+  },
+  "TaskDes_Spring_122": {
+   "zh": "通关新春主线推关普通第 5 关",
+   "vi": "Vượt ải 5 độ khó Thường của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 5 (Normal)"
+  },
+  "TaskTitle_Spring_123": {
+   "zh": "迎春推关·破阵",
+   "vi": "Vượt Ải Đón Xuân · Phá Trận",
+   "en": "Welcoming Spring · Breaking the Line"
+  },
+  "TaskTitle_Spring_124": {
+   "zh": "迎春推关·精锐",
+   "vi": "Vượt Ải Đón Xuân · Tinh Nhuệ",
+   "en": "Welcoming Spring · Elite"
+  },
+  "TaskDes_Spring_124": {
+   "zh": "通关新春主线推关困难第 8 关",
+   "vi": "Vượt ải 8 độ khó Khó của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 8 (Hard)"
+  },
+  "TaskTitle_Spring_125": {
+   "zh": "迎春推关·凯旋",
+   "vi": "Vượt Ải Đón Xuân · Khải Hoàn",
+   "en": "Welcoming Spring · Triumphant Return"
+  },
+  "TaskDes_Spring_125": {
+   "zh": "通关新春主线推关困难第 15 关",
+   "vi": "Vượt ải 15 độ khó Khó của tuyến chính Tân Xuân",
+   "en": "Clear Spring Festival main stage 15 (Hard)"
+  },
+  "TaskTitle_Spring_126": {
+   "zh": "置办年货",
+   "vi": "Sắm Hàng Tết",
+   "en": "New Year Shopping"
+  },
+  "TaskDes_Spring_126": {
+   "zh": "年货小铺累计兑换 5 件",
+   "vi": "Đổi tổng cộng 5 món ở Tiệm Hàng Tết",
+   "en": "Exchange 5 items in total at the New Year Goods Shop"
+  },
+  "TaskTitle_Spring_127": {
+   "zh": "年货满载",
+   "vi": "Hàng Tết Đầy Ắp",
+   "en": "A Full Load of New Year Goods"
+  },
+  "TaskDes_Spring_127": {
+   "zh": "年货小铺累计兑换 20 件",
+   "vi": "Đổi tổng cộng 20 món ở Tiệm Hàng Tết",
+   "en": "Exchange 20 items in total at the New Year Goods Shop"
+  },
+  "TaskTitle_Spring_128": {
+   "zh": "勤勉守岁",
+   "vi": "Chăm Chỉ Đón Giao Thừa",
+   "en": "Busy Until New Year's Eve"
+  },
+  "TaskDes_Spring_128": {
+   "zh": "活动期间累计消耗 300 精神力",
+   "vi": "Tiêu tổng cộng 300 Tinh Thần Lực trong thời gian sự kiện",
+   "en": "Spend 300 Psyche in total during the event"
+  },
+  "TaskTitle_Spring_129": {
+   "zh": "节日常客",
+   "vi": "Khách Quen Ngày Hội",
+   "en": "Festival Regular"
+  },
+  "TaskDes_Spring_129": {
+   "zh": "活动期间累计登录 4 天",
+   "vi": "Đăng nhập tổng cộng 4 ngày trong thời gian sự kiện",
+   "en": "Log in on 4 days in total during the event"
+  },
+  "TaskTitle_Spring_130": {
+   "zh": "福币满仓",
+   "vi": "Xu Phúc Đầy Kho",
+   "en": "A Vault Full of Fortune Coins"
+  },
+  "TaskDes_Spring_130": {
+   "zh": "活动期间累计获得 5,000 福币",
+   "vi": "Nhận tổng cộng 5.000 Xu Phúc trong thời gian sự kiện",
+   "en": "Earn 5,000 Fortune Coins in total during the event"
+  },
+  "UI.SpringActivity.WorldExplore": {
+   "zh": "世界探索",
+   "vi": "Khám Phá Thế Giới",
+   "en": "World Exploration"
+  },
+  "UI.SpringActivity.World.Region": {
+   "zh": "芸生溪",
+   "vi": "Suối Yunsheng",
+   "en": "Yunsheng Creek"
+  },
+  "UI.SpringActivity.WorldView00": {
+   "zh": "叠楼凌云",
+   "vi": "Lầu Chồng Chạm Mây",
+   "en": "Tiered Towers Touching the Clouds"
+  },
+  "UI.SpringActivity.WorldView01": {
+   "zh": "南桥入坊",
+   "vi": "Qua Cầu Nam Vào Phường",
+   "en": "Into the Quarter by the South Bridge"
+  },
+  "UI.SpringActivity.WorldView02": {
+   "zh": "西河泊舟",
+   "vi": "Thuyền Đậu Sông Tây",
+   "en": "Boats Moored on the West River"
+  },
+  "UI.SpringActivity.WorldView03": {
+   "zh": "狮作坊",
+   "vi": "Xưởng Đầu Lân",
+   "en": "Lion Head Workshop"
+  },
+  "UI.SpringActivity.WorldView04": {
+   "zh": "书院横塘",
+   "vi": "Học Viện Bên Đầm",
+   "en": "Academy by the Pond"
+  },
+  "UI.SpringActivity.WorldView05": {
+   "zh": "立春里",
+   "vi": "Xóm Lập Xuân",
+   "en": "Beginning-of-Spring Lane"
+  },
+  "UI.SpringActivity.WorldView06": {
+   "zh": "上元长街",
+   "vi": "Phố Dài Rằm Tháng Giêng",
+   "en": "Lantern Festival Street"
+  },
+  "UI.SpringActivity.WorldView07": {
+   "zh": "霜枫北关",
+   "vi": "Cửa Bắc Lá Phong Sương",
+   "en": "Frosted Maples at the North Gate"
+  },
+  "UI.SpringActivity.WorldView08": {
+   "zh": "北岭飞瀑",
+   "vi": "Thác Đổ Núi Bắc",
+   "en": "Waterfall on the North Ridge"
+  },
+  "UI.SpringActivity.WorldView09": {
+   "zh": "云梦南埠",
+   "vi": "Bến Nam Yunmeng",
+   "en": "Yunmeng South Wharf"
+  },
+  "UI.SpringActivity.WorldView10": {
+   "zh": "折梅浜",
+   "vi": "Lạch Bẻ Mai",
+   "en": "Plum-Picking Creek"
+  },
+  "UI.SpringActivity.WorldView11": {
+   "zh": "东街酒楼",
+   "vi": "Tửu Lâu Phố Đông",
+   "en": "East Street Restaurant"
+  },
+  "UI.SpringActivity.WorldView12": {
+   "zh": "汴水灯岸",
+   "vi": "Bờ Đèn Sông Bian",
+   "en": "Lantern Banks of the Bian River"
+  },
+  "UI.SpringActivity.WorldView13": {
+   "zh": "东麓松径",
+   "vi": "Lối Thông Chân Núi Đông",
+   "en": "Pine Path at the Eastern Foothills"
+  },
+  "UI.SpringActivity.WorldView14": {
+   "zh": "石阶入市",
+   "vi": "Bậc Đá Vào Chợ",
+   "en": "Stone Steps to the Market"
+  },
+  "UI.SpringActivity.WorldView15": {
+   "zh": "穿街飞阁",
+   "vi": "Gác Cao Vắt Ngang Phố",
+   "en": "Pavilion Across the Street"
+  },
+  "UI.SpringActivity.WorldView16": {
+   "zh": "高台西望",
+   "vi": "Từ Đài Cao Nhìn Về Tây",
+   "en": "Westward View from the High Terrace"
+  },
+  "UI.Pay.Product.1": {
+   "zh": "散装晶核",
+   "vi": "Lõi Tinh Thể Lẻ",
+   "en": "Loose Crystal Cores"
+  },
+  "UI.Pay.Product.3": {
+   "zh": "简装晶核",
+   "vi": "Lõi Tinh Thể Gói Thường",
+   "en": "Plain Pack of Crystal Cores"
+  },
+  "UI.Pay.Product.5": {
+   "zh": "精装晶核",
+   "vi": "Lõi Tinh Thể Gói Đẹp",
+   "en": "Fine Pack of Crystal Cores"
+  },
+  "UI.Pay.Product.7": {
+   "zh": "拾藏晶核礼袋",
+   "vi": "Túi Quà Lõi Tinh Thể Sưu Tầm",
+   "en": "Collected Crystal Core Gift Bag"
+  },
+  "UI.Pay.Product.8": {
+   "zh": "典藏晶核礼盒",
+   "vi": "Hộp Quà Lõi Tinh Thể Trân Quý",
+   "en": "Treasured Crystal Core Gift Box"
+  },
+  "UI.Pay.Product.9": {
+   "zh": "臻藏晶核礼箱",
+   "vi": "Rương Quà Lõi Tinh Thể Thượng Hạng",
+   "en": "Finest Crystal Core Gift Chest"
+  },
+  "UI.MonthCard.AdultNotice": {
+   "zh": "AI 相关权益仅对实名满 18 岁的玩家生效",
+   "vi": "Quyền lợi liên quan đến AI chỉ áp dụng cho người chơi đã xác minh danh tính và đủ 18 tuổi",
+   "en": "AI-related benefits apply only to players with a verified identity who are 18 or older"
+  },
+  "UI.FirstCharge.RuleBody": {
+   "zh": "1. 完成任意一笔充值（成功到账）即可开启首充谢礼。\n2. 开启当天可领取第 1 天奖励；之后每个登录游戏的日子再开启 1 天奖励（每日 05:00 刷新），共 3 天。\n3. 未登录的日子不会作废，下次登录时顺延开启，已开启的奖励可攒着一起领取。\n4. 第 1 天奖励中的失序者若已拥有，按重复获得规则转换。\n5. 3 天奖励全部领取后，首充谢礼页签将不再显示。",
+   "vi": "1. Hoàn tất một lần nạp bất kỳ (nạp thành công) là mở Quà Cảm Ơn Nạp Lần Đầu.\n2. Ngày mở nhận được phần thưởng ngày 1; sau đó cứ mỗi ngày đăng nhập game lại mở thêm 1 ngày thưởng (làm mới lúc 05:00 hằng ngày), tổng cộng 3 ngày.\n3. Những ngày không đăng nhập không bị mất, lần đăng nhập sau sẽ mở tiếp; phần thưởng đã mở có thể để dành rồi nhận một lần.\n4. Nếu đã sở hữu Kẻ Dị Biệt trong phần thưởng ngày 1 thì được quy đổi theo quy tắc nhận trùng.\n5. Sau khi nhận đủ thưởng của cả 3 ngày, mục Quà Cảm Ơn Nạp Lần Đầu sẽ không hiển thị nữa.",
+   "en": "1. Complete any one top-up (paid successfully) to open the First Top-Up Thank-You Gift.\n2. The day 1 reward can be claimed on the day it opens. After that, each day you log in opens 1 more day of rewards (resets daily at 05:00), 3 days in total.\n3. Days without a login are not lost: the next reward opens at your next login, and opened rewards can be saved up and claimed together.\n4. If you already own the Outlier in the day 1 reward, he is converted under the duplicate rules.\n5. Once all 3 days of rewards are claimed, the First Top-Up Thank-You Gift tab is no longer shown."
+  },
+  "Guide.Tip.Prologue.P02_Energy": {
+   "zh": "战斗中会不断充能，角色头像下方的源能条充满后，就可以按住头像拖到目标处释放大招。",
+   "vi": "Trong trận, năng lượng sẽ liên tục được nạp. Khi thanh Năng Lượng dưới ảnh nhân vật đầy, hãy nhấn giữ ảnh rồi kéo đến mục tiêu để tung Tuyệt Kỹ.",
+   "en": "Energy keeps building up in battle. When the Energy bar under a character's portrait is full, hold the portrait and drag it to the target to use his Ultimate."
+  },
+  "Guide.Tip.Prologue.P02_Ult": {
+   "zh": "按住失序者头像拖到指定位置处，松手就能释放大招！",
+   "vi": "Nhấn giữ ảnh Kẻ Dị Biệt, kéo đến vị trí được chỉ định rồi thả tay là tung được Tuyệt Kỹ!",
+   "en": "Hold an Outlier's portrait, drag it to the marked spot and let go to use his Ultimate!"
+  },
+  "UI.Shop.FirstGuide.Recommend": {
+   "zh": "您、您好！这边是我根据您的喜好准备的，希望对您有用！",
+   "vi": "Xin, xin chào ngài! Bên này là những thứ em chuẩn bị theo sở thích của ngài, mong là sẽ có ích cho ngài!",
+   "en": "H-hello! I prepared these based on what you like. I hope they'll be useful to you!"
+  },
+  "UI.Shop.FirstGuide.Coral": {
+   "zh": "之后攒到珊瑚了，就能来这换东西。密钥和其他材料都管够！",
+   "vi": "Sau này gom được san hô thì ngài có thể đến đây đổi đồ. Chìa khóa và các nguyên liệu khác đều có đủ ạ!",
+   "en": "Once you've saved up some coral, you can trade it for things here. There are plenty of keys and other materials!"
+  },
+  "UI.Shop.FirstGuide.Crystal": {
+   "zh": "财、财不可露眼！等选好想要的汐痕之后，再拿水晶来换吧。",
+   "vi": "Của, của cải không nên để lộ ra ngoài! Đợi ngài chọn được Vết Triều mình muốn rồi hãy mang thủy tinh đến đổi nhé.",
+   "en": "R-riches shouldn't be flashed around! Decide which Tidemark you want first, then bring your crystals to exchange."
+  },
+  "UI.Shop.FirstGuide.Skin1": {
+   "zh": "这边是大家的衣服，很适合收藏呢！",
+   "vi": "Bên này là quần áo của mọi người, rất đáng để sưu tầm đó ạ!",
+   "en": "Here are everyone's outfits. They're perfect for a collection!"
+  },
+  "UI.Shop.FirstGuide.Skin2": {
+   "zh": "领、领航者有看上的话，可以用时装礼券来换哦。",
+   "vi": "Nếu Người, Người Dẫn Lối ưng bộ nào thì có thể dùng Phiếu Trang Phục để đổi ạ.",
+   "en": "If you see one you like, N-Navigator, you can exchange Outfit Vouchers for it."
+  },
+  "UI.Shop.FirstGuide.Furniture": {
+   "zh": "宿舍里的家具，用每天补给的锚点就能换哦！有您喜欢的吗？",
+   "vi": "Nội thất trong ký túc xá đổi được bằng Điểm Neo tiếp tế mỗi ngày đấy ạ! Có món nào ngài thích không?",
+   "en": "You can get furniture for the dorm with the Anchor Points you're supplied every day! Is there anything you like?"
+  },
+  "UI.Shop.FirstGuide.Gift": {
+   "zh": "最后的惊喜——就是每天都能免费领的礼包！领航者可别忘咯！",
+   "vi": "Bất ngờ cuối cùng — chính là gói quà ngày nào cũng nhận miễn phí được! Người Dẫn Lối đừng quên nhé!",
+   "en": "And the last surprise—a gift pack you can claim for free every day! Don't forget it, Navigator!"
+  },
+  "20003": {
+   "zh": "队伍中至少需要编入1名自有失序者",
+   "vi": "Trong đội phải có ít nhất 1 Kẻ Dị Biệt do bạn sở hữu",
+   "en": "The team must include at least 1 Outlier of your own"
+  },
+  "BuffName.300201": {
+   "zh": "腐蚀",
+   "vi": "Ăn Mòn",
+   "en": "Corrosion"
+  },
+  "BuffDes.300201": {
+   "zh": "每层防御降低3%，最多5层，持续6秒。",
+   "vi": "Mỗi tầng giảm 3% Phòng Ngự, tối đa 5 tầng, kéo dài 6 giây.",
+   "en": "Lowers DEF by 3% per stack, up to 5 stacks, for 6s."
+  },
+  "BuffName.300202": {
+   "zh": "陷阱减防",
+   "vi": "Bẫy Giảm Phòng Ngự",
+   "en": "Trap: DEF Down"
+  },
+  "BuffDes.300202": {
+   "zh": "防御降低20%，持续6秒。",
+   "vi": "Giảm 20% Phòng Ngự trong 6 giây.",
+   "en": "Lowers DEF by 20% for 6s."
+  },
+  "BuffDes.300203": {
+   "zh": "防御降低20%，持续6秒；期间每受到1次友方攻击，防御再降低1%，最多10%。",
+   "vi": "Giảm 20% Phòng Ngự trong 6 giây; trong thời gian đó, cứ chịu 1 đòn tấn công của đồng minh thì Phòng Ngự giảm thêm 1%, tối đa 10%.",
+   "en": "Lowers DEF by 20% for 6s. Meanwhile, every 1 attack taken from allies lowers DEF by another 1%, up to 10%."
+  },
+  "BuffName.300211": {
+   "zh": "黛默附身",
+   "vi": "Daimo Nhập",
+   "en": "Possessed by Daimo"
+  },
+  "BuffDes.300211": {
+   "zh": "防御降低20%，期间伊格那普攻只攻击该目标，持续8秒。",
+   "vi": "Giảm 20% Phòng Ngự; trong thời gian này, Tấn Công Thường của Igna chỉ nhắm vào mục tiêu đó. Kéo dài 8 giây.",
+   "en": "Lowers DEF by 20%. Meanwhile, Igna's Normal Attacks only hit this target. Lasts 8s."
+  },
+  "BuffDes.300216": {
+   "zh": "防御降低50%，期间伊格那普攻只攻击该目标，持续8秒；结束时爆炸，对周围3码内的敌人造成伤害；目标死亡时转到另一个敌人身上。",
+   "vi": "Giảm 50% Phòng Ngự; trong thời gian này, Tấn Công Thường của Igna chỉ nhắm vào mục tiêu đó, kéo dài 8 giây. Khi kết thúc sẽ phát nổ, gây sát thương lên kẻ địch trong phạm vi 3m xung quanh; nếu mục tiêu chết thì chuyển sang một kẻ địch khác.",
+   "en": "Lowers DEF by 50%. Meanwhile, Igna's Normal Attacks only hit this target. Lasts 8s, then explodes and damages enemies within 3m. If the target dies, it moves to another enemy."
+  },
+  "BuffName.300501": {
+   "zh": "嘲讽",
+   "vi": "Khiêu Khích",
+   "en": "Taunt"
+  },
+  "BuffName.500201": {
+   "zh": "嘲讽",
+   "vi": "Khiêu Khích",
+   "en": "Taunt"
+  },
+  "BuffName.500601": {
+   "zh": "嘲讽",
+   "vi": "Khiêu Khích",
+   "en": "Taunt"
+  },
+  "BuffDes.300501": {
+   "zh": "只能攻击防卫3号，持续2秒。",
+   "vi": "Chỉ có thể tấn công KPW-3, kéo dài 2 giây.",
+   "en": "Can only attack KPW-3 for 2s."
+  },
+  "BuffDes.300502": {
+   "zh": "只能攻击防卫3号，持续4秒。",
+   "vi": "Chỉ có thể tấn công KPW-3, kéo dài 4 giây.",
+   "en": "Can only attack KPW-3 for 4s."
+  },
+  "BuffName.300601": {
+   "zh": "冷却变慢",
+   "vi": "Hồi Chiêu Chậm Lại",
+   "en": "Slowed Cooldown"
+  },
+  "BuffDes.300601": {
+   "zh": "技能冷却变慢30%，持续4秒。",
+   "vi": "Tốc độ hồi chiêu Kỹ Năng chậm đi 30%, kéo dài 4 giây.",
+   "en": "Slows Skill cooldown by 30% for 4s."
+  },
+  "BuffDes.300602": {
+   "zh": "技能冷却变慢15%，持续4秒。",
+   "vi": "Tốc độ hồi chiêu Kỹ Năng chậm đi 15%, kéo dài 4 giây.",
+   "en": "Slows Skill cooldown by 15% for 4s."
+  },
+  "BuffName.300603": {
+   "zh": "命中降低",
+   "vi": "Giảm Chính Xác",
+   "en": "Hit Rate Down"
+  },
+  "BuffDes.300603": {
+   "zh": "命中降低10%～20%（随安多尼小技能等级提升），持续4秒。",
+   "vi": "Giảm 10%–20% Chính Xác (tăng theo cấp Kỹ Năng của Anthony), kéo dài 4 giây.",
+   "en": "Lowers Hit Rate by 10%–20% (rises with the level of Anthony's Skill) for 4s."
+  },
+  "BuffDes.300604": {
+   "zh": "命中降低5%～10%（随安多尼小技能等级提升），持续4秒。",
+   "vi": "Giảm 5%–10% Chính Xác (tăng theo cấp Kỹ Năng của Anthony), kéo dài 4 giây.",
+   "en": "Lowers Hit Rate by 5%–10% (rises with the level of Anthony's Skill) for 4s."
+  },
+  "BuffName.300701": {
+   "zh": "超频",
+   "vi": "Ép Xung",
+   "en": "Overclock"
+  },
+  "BuffDes.300701": {
+   "zh": "技能冷却速度提高10%，持续6秒。",
+   "vi": "Tốc độ hồi chiêu Kỹ Năng tăng 10%, kéo dài 6 giây.",
+   "en": "Skill cooldowns run 10% faster for 6s."
+  },
+  "BuffDes.300702": {
+   "zh": "技能冷却速度提高10%，持续6秒；期间每放1次小技能，咏昼回复1点源能。",
+   "vi": "Tốc độ hồi chiêu Kỹ Năng tăng 10%, kéo dài 6 giây; trong thời gian đó, cứ dùng Kỹ Năng 1 lần thì Oday hồi 1 Năng Lượng.",
+   "en": "Skill cooldowns run 10% faster for 6s. Meanwhile, each 1 Skill use restores 1 Energy to Oday."
+  },
+  "BuffName.400101": {
+   "zh": "猎物",
+   "vi": "Con Mồi",
+   "en": "Prey"
+  },
+  "BuffDes.400101": {
+   "zh": "受到瑟瓦尔的伤害提高15%，瑟瓦尔普攻只攻击该目标，持续6秒。",
+   "vi": "Sát thương phải chịu từ Serval tăng 15%, Tấn Công Thường của Serval chỉ nhắm vào mục tiêu này, kéo dài 6 giây.",
+   "en": "Takes 15% more damage from Serval, and Serval's Normal Attacks only target it. Lasts 6s."
+  },
+  "BuffDes.400102": {
+   "zh": "受到瑟瓦尔的伤害提高15%，瑟瓦尔普攻只攻击该目标，持续6秒；期间死亡时，瑟瓦尔双形闪回的剩余冷却减半。",
+   "vi": "Sát thương phải chịu từ Serval tăng 15%, Tấn Công Thường của Serval chỉ nhắm vào mục tiêu này, kéo dài 6 giây; nếu mục tiêu chết trong thời gian đó, thời gian hồi chiêu còn lại của Song Hình Thiểm Hồi giảm một nửa.",
+   "en": "Takes 15% more damage from Serval, and Serval's Normal Attacks only target it. Lasts 6s. If it dies meanwhile, the remaining cooldown of Serval's Dual-Form Flashback is halved."
+  },
+  "BuffName.400103": {
+   "zh": "撕裂",
+   "vi": "Xé Toạc",
+   "en": "Laceration"
+  },
+  "BuffDes.400103": {
+   "zh": "每层每秒受到瑟瓦尔攻击力20%的物理伤害，最多3层，持续4秒。",
+   "vi": "Mỗi tầng khiến mục tiêu mỗi giây chịu Sát Thương Vật Lý bằng 20% Tấn Công của Serval, tối đa 3 tầng, kéo dài 4 giây.",
+   "en": "Each stack deals Physical DMG equal to 20% of Serval's ATK every second. Up to 3 stacks, lasts 4s."
+  },
+  "BuffDes.400602": {
+   "zh": "可被约书亚的大招引爆，每层额外造成伤害，最多3层，持续8秒。",
+   "vi": "Có thể bị Tuyệt Kỹ của Joshua kích nổ, mỗi tầng gây thêm sát thương, tối đa 3 tầng, kéo dài 8 giây.",
+   "en": "Can be detonated by Joshua's Ultimate, and each stack deals extra damage. Up to 3 stacks, lasts 8s."
+  },
+  "BuffName.400901": {
+   "zh": "以攻代守",
+   "vi": "Lấy Công Thay Thủ",
+   "en": "Attack as Defense"
+  },
+  "BuffDes.400901": {
+   "zh": "物理、法术抗性各提高3%，最多10层，持续6秒。",
+   "vi": "Mỗi tầng tăng 3% Kháng Vật Lý và 3% Kháng Phép, tối đa 10 tầng, kéo dài 6 giây.",
+   "en": "Physical RES and Magic RES each +3% per stack, up to 10 stacks, for 6s."
+  },
+  "BuffDes.400902": {
+   "zh": "横剑防御：期间受到攻击时反击，对攻击者造成物理伤害，并获得2层骑士礼仪。",
+   "vi": "Đưa ngang kiếm phòng thủ: trong thời gian này, khi bị tấn công sẽ phản kích, gây Sát Thương Vật Lý lên kẻ tấn công và nhận 2 tầng Lễ Nghi Kỵ Sĩ.",
+   "en": "Sword held crosswise to guard: when attacked meanwhile, he counterattacks, dealing Physical DMG to the attacker and gaining 2 stacks of Knightly Etiquette."
+  },
+  "BuffName.400903": {
+   "zh": "骑士礼仪",
+   "vi": "Lễ Nghi Kỵ Sĩ",
+   "en": "Knightly Etiquette"
+  },
+  "BuffDes.400903": {
+   "zh": "攻击、暴击各提高2%，最多5层，持续10秒。",
+   "vi": "Mỗi tầng tăng 2% Tấn Công và 2% Tỷ Lệ Bạo Kích, tối đa 5 tầng, kéo dài 10 giây.",
+   "en": "ATK and CRIT Rate each +2% per stack, up to 5 stacks, for 10s."
+  },
+  "BuffName.400904": {
+   "zh": "决斗",
+   "vi": "Quyết Đấu",
+   "en": "Duel"
+  },
+  "BuffDes.400904": {
+   "zh": "被F.发起决斗，优先攻击F.。",
+   "vi": "Bị F. thách quyết đấu, ưu tiên tấn công F.",
+   "en": "Challenged to a duel by F.; attacks F. first."
+  },
+  "BuffName.400905": {
+   "zh": "凝视",
+   "vi": "Ánh Nhìn",
+   "en": "Stare"
+  },
+  "BuffDes.400905": {
+   "zh": "决斗期间攻击其他友方时，攻击力降低3%。",
+   "vi": "Trong lúc quyết đấu, khi tấn công đồng minh khác, Tấn Công giảm 3%.",
+   "en": "During the duel, ATK is lowered by 3% when attacking other allies."
+  },
+  "BuffName.500101": {
+   "zh": "印记",
+   "vi": "Ấn Ký",
+   "en": "Mark"
+  },
+  "BuffDes.500101": {
+   "zh": "每层使零的大招对其造成的伤害提高10%，最多3层，持续8秒。",
+   "vi": "Mỗi tầng khiến sát thương từ Tuyệt Kỹ của Zero lên mục tiêu tăng 10%, tối đa 3 tầng, kéo dài 8 giây.",
+   "en": "Each stack raises the damage of Zero's Ultimate to the target by 10%. Up to 3 stacks, lasts 8s."
+  },
+  "BuffDes.500102": {
+   "zh": "无法移动，持续5秒。",
+   "vi": "Không thể di chuyển, kéo dài 5 giây.",
+   "en": "Cannot move for 5s."
+  },
+  "BuffDes.500201": {
+   "zh": "只能攻击利齿，持续4秒。",
+   "vi": "Chỉ có thể tấn công Fang, kéo dài 4 giây.",
+   "en": "Can only attack Fang for 4s."
+  },
+  "BuffDes.500202": {
+   "zh": "只能攻击利齿，持续6秒。",
+   "vi": "Chỉ có thể tấn công Fang, kéo dài 6 giây.",
+   "en": "Can only attack Fang for 6s."
+  },
+  "BuffName.500401": {
+   "zh": "点燃",
+   "vi": "Thiêu Đốt",
+   "en": "Ignite"
+  },
+  "BuffDes.500401": {
+   "zh": "每秒受到西维林攻击力50%的法术伤害，持续4秒。",
+   "vi": "Mỗi giây chịu Sát Thương Phép bằng 50% Tấn Công của Severin, kéo dài 4 giây.",
+   "en": "Takes Magic DMG equal to 50% of Severin's ATK every second for 4s."
+  },
+  "BuffDes.500402": {
+   "zh": "无法行动，持续1.5秒。",
+   "vi": "Không thể hành động, kéo dài 1,5 giây.",
+   "en": "Cannot act for 1.5s."
+  },
+  "BuffName.500403": {
+   "zh": "血焰",
+   "vi": "Huyết Diễm",
+   "en": "Blood Flame"
+  },
+  "BuffDes.500403": {
+   "zh": "最多3层；释放大招时消耗全部血焰，每层额外造成西维林攻击力20%的法术伤害。",
+   "vi": "Tối đa 3 tầng; khi tung Tuyệt Kỹ sẽ tiêu hao toàn bộ Huyết Diễm, mỗi tầng gây thêm Sát Thương Phép bằng 20% Tấn Công của Severin.",
+   "en": "Up to 3 stacks. Using the Ultimate spends all Blood Flame, and each stack deals extra Magic DMG equal to 20% of Severin's ATK."
+  },
+  "BuffDes.500601": {
+   "zh": "只能攻击AXE，持续3秒。",
+   "vi": "Chỉ có thể tấn công AXE, kéo dài 3 giây.",
+   "en": "Can only attack AXE for 3s."
+  },
+  "BuffName.600801": {
+   "zh": "攻击提升",
+   "vi": "Tăng Tấn Công",
+   "en": "ATK Up"
+  },
+  "BuffDes.600801": {
+   "zh": "攻击力提高20%，持续5秒。",
+   "vi": "Tăng 20% Tấn Công trong 5 giây.",
+   "en": "Raises ATK by 20% for 5s."
+  },
+  "BuffName.600901": {
+   "zh": "护盾",
+   "vi": "Khiên",
+   "en": "Shield"
+  },
+  "BuffDes.600901": {
+   "zh": "吸收相当于自身攻击力15倍的伤害，持续5秒；护盾被击破时打断技能。",
+   "vi": "Hấp thụ sát thương bằng 15 lần Tấn Công của bản thân, kéo dài 5 giây; khiên bị phá thì kỹ năng bị ngắt.",
+   "en": "Absorbs damage equal to 15 times its own ATK for 5s. If the shield is broken, the skill is interrupted."
+  },
+  "BuffDes.800901": {
+   "zh": "吸收相当于施加者最大生命5%的伤害，直到被击破。",
+   "vi": "Hấp thụ sát thương bằng 5% HP Tối Đa của người tạo khiên, cho đến khi bị phá.",
+   "en": "Absorbs damage equal to 5% of the caster's Max HP until it is broken."
+  },
+  "BuffDes.601901": {
+   "zh": "吸收相当于诡影术士最大生命10%的伤害，持续5秒；结束后回复护盾所承受伤害10%的生命。",
+   "vi": "Hấp thụ sát thương bằng 10% HP Tối Đa của Thuật Sĩ Quỷ Ảnh, kéo dài 5 giây; khi kết thúc, hồi HP bằng 10% sát thương mà khiên đã chịu.",
+   "en": "Absorbs damage equal to 10% of the Shadow Warlock's Max HP for 5s. When it ends, restores HP equal to 10% of the damage the shield took."
+  },
+  "BuffName.602001": {
+   "zh": "不容协定",
+   "vi": "Thỏa Thuận Không Thể Khước Từ",
+   "en": "Unyielding Pact"
+  },
+  "BuffDes.602001": {
+   "zh": "吸收相当于自身最大生命5%的伤害，直到被击破。",
+   "vi": "Hấp thụ sát thương bằng 5% HP Tối Đa của bản thân, cho đến khi bị phá.",
+   "en": "Absorbs damage equal to 5% of its own Max HP until it is broken."
+  },
+  "BuffDes.603301": {
+   "zh": "每秒回复相当于石头人最大生命2%的生命。",
+   "vi": "Mỗi giây hồi HP bằng 2% HP Tối Đa của Người Đá.",
+   "en": "Restores HP equal to 2% of the Stone Golem's Max HP every second."
+  },
+  "BuffName.700101": {
+   "zh": "伤害提升",
+   "vi": "Tăng Sát Thương",
+   "en": "DMG Up"
+  },
+  "BuffDes.700101": {
+   "zh": "造成的伤害提高10%。",
+   "vi": "Sát thương gây ra tăng 10%.",
+   "en": "Deals 10% more damage."
+  },
+  "BuffName.700201": {
+   "zh": "易伤",
+   "vi": "Dễ Tổn Thương",
+   "en": "Vulnerable"
+  },
+  "BuffDes.700201": {
+   "zh": "受到的伤害提高10%。",
+   "vi": "Sát thương phải chịu tăng 10%.",
+   "en": "Takes 10% more damage."
+  },
+  "BuffDes.703101": {
+   "zh": "满6层时隐身5秒，现身时对所有敌人造成伤害并回复生命，随后清空。",
+   "vi": "Đủ 6 tầng thì tàng hình 5 giây, lúc hiện thân gây sát thương lên mọi kẻ địch và hồi HP, sau đó xóa hết số tầng.",
+   "en": "At 6 stacks, turns invisible for 5s. On reappearing, deals damage to all enemies, restores HP and clears the stacks."
+  },
+  "BuffName.704501": {
+   "zh": "掩护",
+   "vi": "Yểm Trợ",
+   "en": "Cover"
+  },
+  "BuffDes.704501": {
+   "zh": "每层受到的伤害降低3%，最多5层。",
+   "vi": "Mỗi tầng giảm 3% sát thương phải chịu, tối đa 5 tầng.",
+   "en": "Takes 3% less damage per stack, up to 5 stacks."
+  },
+  "BuffDes.723101": {
+   "zh": "防御降低20%，技能冷却变慢50%，持续12秒。",
+   "vi": "Giảm 20% Phòng Ngự, tốc độ hồi chiêu Kỹ Năng chậm đi 50%, kéo dài 12 giây.",
+   "en": "Lowers DEF by 20% and slows Skill cooldown by 50% for 12s."
+  },
+  "BuffDes.800201": {
+   "zh": "每层每秒受到施加者攻击力4%的伤害，并使受到的物理伤害提高3%，最多2层，持续4秒。",
+   "vi": "Mỗi tầng khiến mục tiêu mỗi giây chịu sát thương bằng 4% Tấn Công của người gây hiệu ứng và Sát Thương Vật Lý phải chịu tăng 3%, tối đa 2 tầng, kéo dài 4 giây.",
+   "en": "Each stack deals damage equal to 4% of the applier's ATK every second and raises Physical DMG taken by 3%. Up to 2 stacks, lasts 4s."
+  },
+  "BuffName.802101": {
+   "zh": "无敌",
+   "vi": "Bất Bại",
+   "en": "Invincible"
+  },
+  "BuffDes.802101": {
+   "zh": "免疫所有伤害和负面状态，持续3秒。",
+   "vi": "Miễn nhiễm mọi sát thương và trạng thái bất lợi, kéo dài 3 giây.",
+   "en": "Immune to all damage and debuffs for 3s."
+  },
+  "BuffDes.809004": {
+   "zh": "防御降低5%。",
+   "vi": "Giảm 5% Phòng Ngự.",
+   "en": "Lowers DEF by 5%."
+  },
+  "BuffDes.809005": {
+   "zh": "每秒受到50点伤害，并且受到的物理伤害提高10%，持续10秒。",
+   "vi": "Mỗi giây chịu 50 sát thương, Sát Thương Vật Lý phải chịu tăng 10%, kéo dài 10 giây.",
+   "en": "Takes 50 damage per second and 10% more Physical DMG for 10s."
+  },
+  "BuffDes.809006": {
+   "zh": "每秒受到50点伤害，并且受到的法术伤害提高10%，持续10秒。",
+   "vi": "Mỗi giây chịu 50 sát thương, Sát Thương Phép phải chịu tăng 10%, kéo dài 10 giây.",
+   "en": "Takes 50 damage per second and 10% more Magic DMG for 10s."
   }
  }
 }

@@ -51,15 +51,17 @@
         {/if}
         <div class="flex flex-wrap gap-1.5 text-2xs">
           {#if stage.recommendedLevel}<span class="chip">{t(locale, 'abyss.recommended')}: {stage.recommendedLevel}</span>{/if}
-          <span class="chip chip-gold">{t(locale, 'abyss.buffSlots')}: {stage.buffSlots}</span>
+          {#if stage.buffSlots}<span class="chip chip-gold">{t(locale, 'abyss.buffSlots')}: {stage.buffSlots}</span>{/if}
         </div>
       </div>
-      <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.goals')}</p>
-      <ul class="mt-1 space-y-0.5 text-xs text-foam-300">
-        {#each stage.goals as goal, index (index)}
-          <li class="flex items-start gap-1.5"><Icon name="star" size={12} className="mt-0.5 shrink-0 text-brass-300" /><RubyText text={display(goal.text, locale).text} /></li>
-        {/each}
-      </ul>
+      {#if stage.goals.length}
+        <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.goals')}</p>
+        <ul class="mt-1 space-y-0.5 text-xs text-foam-300">
+          {#each stage.goals as goal, index (index)}
+            <li class="flex items-start gap-1.5"><Icon name="star" size={12} className="mt-0.5 shrink-0 text-brass-300" /><RubyText text={display(goal.text, locale).text} /></li>
+          {/each}
+        </ul>
+      {/if}
       {#if stage.enemies.length}
         <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.enemies')}</p>
         <ul class="mt-1 flex flex-wrap gap-1.5">

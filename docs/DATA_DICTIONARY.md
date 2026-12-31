@@ -29,22 +29,22 @@ and `enSource` stay in every record.
 | File | Records | Notes |
 | --- | --- | --- |
 | `meta.json` | — | Build metadata, generatedAt, source hashes, counts |
-| `tables-index.json` | 159 | Index of every source table with row count and build disposition |
+| `tables-index.json` | 160 | Index of every source table with row count and build disposition |
 | `characters.json` | 26 | The 22 of `Hero`, and `5012`, `5009`, `4009` and `3008`, whom only the text map has: description, skills, talents and Reconstruction from their texts (`scripts/lib/records/upcoming.ts`), `raw: null`, no `levels`, no class and no position. Their `rareLevel` is read from the first digit of the ID, which holds for every ID of the tables that starts with 4 or 5. A skill with levels has `scaling: {node, levels, values}`: the two multipliers of each level, and `values`, the numbers of its description they are for (`scripts/lib/skill-values.ts`; written into the text by `src/lib/skill-scaling.ts`). The description itself has the numbers of level 1 |
 | `tidemarks.json` | 24 | The 20 of `SubCard`, and `501201`, `501101`, `501001` and `500901` from the text map: name and equipment effect, no `levels`, `talents` or story |
-| `upcoming.json` | 29 | What only the text map has: 3 characters (`5008`, `4008`, `4007`) and 3 Tidemarks (`500801`, `500701`, `300701`) with a name but no skills or effect yet, and 23 `enemies` with a name and a description or `skills`, but no stats, tier, picture or stage |
+| `upcoming.json` | 6 | What only the text map has: 3 characters (`5008`, `4008`, `4007`) and 3 Tidemarks (`500801`, `500701`, `300701`) with a name but no skills or effect yet |
 | `skills.json` | 279 | Hero skills |
 | `equipment.json` | 54 | Equipment |
 | `items.json` | 412 | 165 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 247 names of the text map no table uses yet. Built by `scripts/lib/items.ts` |
 | `redirects.json` | 1,497 | Addresses of the two older item lists and of the former drop packs (`/drops/[id]`) → page that shows the thing now |
-| `enemies.json` | 59 | 28 enemies and 31 event or stage versions of them (`copyOf`, `mode`, `versions`). `drops` is filled for the 13 enemies of field battles only: every other `MonsterLevel` row names pack 1, whose pools do not exist. A skill with `upcoming: true` stands in the text map only (`101202`, `201102`) |
+| `enemies.json` | 82 | The 59 of `Monster` (28 enemies and 31 event or stage versions of them: `copyOf`, `mode`, `versions`), and 23 that only the text map and the enemy settings have: `raw: null`, no tier, role, `levels` or picture. `unit` (range, speed, resistances) and `cooldowns` come from `data/archive-overlay/enemy-settings.json`, which is newer and more exact than `Unit` and `Skill`; the tables fill in where it has nothing. `stages` are those whose waves bring the enemy (`scripts/lib/records/stages.ts`). `drops` is filled for the 13 enemies of field battles only: every other `MonsterLevel` row names pack 1, whose pools do not exist. A skill with `upcoming: true` stands in the text map only (`101202`, `201102`) |
 | `buffs.json` | 9 | Abyss buffs |
 | `recipes.json` | 72 | `group.key`: `cooking` 22, `crafting` 20 (`Recipe`), `synthesis` 15, `dismantle` 15 (`ItemCompose`) |
-| `stages.json` | 108 | Stages with `cost` (Vigor), `cree`, `playerExp` and `rewards: {first, repeat}` from their `Drop` packs (`scripts/lib/drops.ts`); 9 have unresolved `MonsterPreview` references. `waves` holds the enemies of each wave with their number, from `data/archive-overlay/stage-waves.json` (`scripts/lib/waves.ts`): the 43 battles of the story, the 10 floors of the Shallow Survey and the 15 floors of the open resource dungeons. They are used only where they name exactly the enemies of `MonsterPreview`; a dungeon floor has no `MonsterPreview`, so its `monsters` are those of its waves |
+| `stages.json` | 108 | Stages with `cost` (Vigor), `cree`, `playerExp` and `rewards: {first, repeat}` from their `Drop` packs (`scripts/lib/drops.ts`); 9 have unresolved `MonsterPreview` references. `waves` holds the enemies of each wave with their number, from `data/archive-overlay/stage-waves.json` (`scripts/lib/waves.ts`): the 43 battles of the story, the 10 floors of the Shallow Survey the table has and the 27 floors of the five resource dungeons. `monsters` are the enemies of the waves; `MonsterPreview`, which is older and names others for 29 stages, stands only for the stages without a fight |
 | `story.json` | 994 | Story records across 9 kinds; the 4 chapters come from `StageChapter`. The 137 scripts (`avg`: 90 of `AvgConfig`, 27 of another version of the opening, whose place is `script.arc`, `"1-10"`, 2 of a tutorial, and 18 that no table names yet: 9 of the spring event, `script.event`, and 9 of characters) carry `script: {cast, bgmSrc, part, stage, affinity, arc?, event?}` and `lines: [{type, who, textValue, sceneSrc?, branch?}]`, where `type` is `narration`, `speech` or `choice`, `who` an index into `cast`, `sceneSrc` marks a new background, and `branch` (1, 2…) stands on an option and its answers where the options of a choice lead to different lines. The 34 text message conversations (`hobby`) and 7 crew talks are one record each, with `cast` and the same `lines` (`scripts/lib/conversations.ts`); a line with `aside` is an opening used at other hours or a line the player can cut in with A `moment` carries `post: {reason, level, chapter, private, sceneSrc, item, comments}` |
 | `systems.json` | 24 keys | `achievements`, `tasks`, `gacha`, `textBanners` (banners 20–25, which only the text map describes: rates, pity, UP and pools are read from `Gacha.GachaDescription*` and `Gacha.Gacha{5,4,3}StarHeroDes*`; `rates`, and `rate4` and `pity4` where the rules name none, from the odds texts of the new banners, `Gacha.Gacha{5,4,3}StarV3OddDes`; `pityGroup` joins banners that share their pity; they lead `/gacha`, and `gacha`, the banners of the second test, stands in a section of its own below), `limitedBanners` (rules of the two limited kinds, of which the game has no banner yet: shared exchange points, what becomes of those left over and the pity that is kept, from `UI.Gacha.Spark.*` and `GachaSparkMail.ExpireContent`), `abyss`, `life`, `sdeck` (each card with its `rules`, and with `beats` and `fears`, whom it is good against and whom it fears), `expedition`, `lemonKitchen`, `blockGame`, `scratchCards` (`howTo`: how a card is won), `miniGames` (told by the text map only: hide-and-seek, claw machine, Spring Festival event), `resDungeons`, `resourceTotals`, `topUp` (tiers from the tables; month card, Voyage Journal, gift packs and top-up events from the text map, without prices), `gachaOdds` (curve `new`: the one `textBanners` state), `shops`, `playerLevel`, `cabinLive`, `phone` (each entry of `tidemarks` has the opening message, its `scene` and three replies), `customization`, `guides`, `equipment` (how equipment works, from the `Equip*` tables: rules, rarities, main and sub-stats, EXP, materials, the designers' recommendation) |
-| `search-index.json` | 2,107 | Search documents `{key, type, path, name, snippet, iconSrc, text}` (`scripts/lib/search-index.ts`); developer comments are left out. Besides the entities: banners, cards of Deck Defense, the Abyss, achievements, missions and guides, whose `path` names the entry on its page (`/tasks#task-main-1030`, opened by `src/lib/named-entry.ts`). `getSearchDocs()` puts the pages of the menu in front |
-| `localization.json` | 13,406 `vi` / 13,462 `en` | Merged localization map with per-key provenance |
+| `search-index.json` | 2,126 | Search documents `{key, type, path, name, snippet, iconSrc, text}` (`scripts/lib/search-index.ts`); developer comments are left out. Besides the entities: banners, cards of Deck Defense, the Abyss, achievements, missions and guides, whose `path` names the entry on its page (`/tasks#task-main-1030`, opened by `src/lib/named-entry.ts`). `getSearchDocs()` puts the pages of the menu in front |
+| `localization.json` | 13,834 `vi` / 13,909 `en` | Merged localization map with per-key provenance |
 
 `split/` holds `characters.json` and `story.json` once more in the form the server reads
 (`writeSplit` in `scripts/lib/sources.ts`): `split/characters.json` and `split/story.json` with
@@ -54,10 +54,18 @@ just started then answers after reading a small part of the data. `getCharacters
 `getStory()` give the list rows, `getCharacter(id)` and `getStoryEntry(slug)` the whole record.
 A list that needs another field gets it through `LIST_FIELDS` in `scripts/build-data.ts`.
 
+Two things about the waves are read from the files, not stated by a table (`scripts/lib/waves.ts`):
+
+- Which battlefield a stage uses, where it has one in the corridor of the ship and one at the place
+  of the story: the latter. Only that one was edited in the package of 2026-12-31, and the resource
+  catalog of 0.1.3 lists exactly these scenes. The dungeons are matched by the place in their names.
+- `SAME_AS`: three settings no text names. The boss of dungeon 2004 still carries the settings of the
+  boss before it, while its text names Pride (`3122`), who is shown.
+
 Every entity record carries `provenance` (`sourceFile`, `sourceTable`, `originalId`/row)
 and its `raw` source row. Localization provenance values:
-`crowdin` (10,447), `repository` (2,111), `reuse-crowdin` (788), `legacy` (46), `reuse-legacy` (14);
-6,058 keys, most of which no page shows, remain missing and
+`crowdin` (10,447), `repository` (2,527), `reuse-crowdin` (800), `legacy` (46), `reuse-legacy` (14);
+5,634 keys, most of which no page shows, remain missing and
 fall back to Chinese. Corrections applied: 3 (`万景墨 → Vạn Cảnh Đình`, `闫么么 → Diêm Yêu Yêu`,
 `魔暗 → Lộc Âm`).
 Conflict keys excluded from automated reuse: `DesIgna_Attack_1`, `DesServal_Ultimate_1`,

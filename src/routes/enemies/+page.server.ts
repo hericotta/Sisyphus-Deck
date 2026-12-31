@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getEnemies, getUpcoming } from '#lib/server/data';
+import { getEnemies } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
@@ -31,14 +31,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   });
 
   const page = paginate(filtered, url.searchParams.get('page'), 36);
-  // Enemies the textmap describes and no table holds yet close the unfiltered list.
-  const upcoming =
-    !q && !rating && !role && page.page >= page.totalPages
-      ? getUpcoming().enemies.map(({ id, path, name, description }: any) => ({ id, path, name, description }))
-      : [];
   return {
     ...page,
-    upcoming,
     items: page.items.map((item) => ({
       id: item.id,
       path: item.path,

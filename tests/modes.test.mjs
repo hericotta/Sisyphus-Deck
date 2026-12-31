@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { register } from 'node:module';
 import path from 'node:path';
 import { averageReturn, profitChance, scratch } from '../src/lib/scratch.ts';
 import { table } from './support/tables.mjs';
+
+register('./ts-extension-hook.mjs', import.meta.url);
+const { display } = await import('../src/lib/format.ts');
 
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
 const texts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'StringCn_zh-Hans.textmap.json'), 'utf8'));
@@ -97,11 +101,20 @@ test('the mini-games page tells the rules, odds and prizes the text map holds, i
 test('the Abyss tells the rules, courses, supplies and upgrades of its newest version', () => {
   const { routes, upgrades } = systems.abyss;
   const [permanent, seasonal] = ['permanent', 'seasonal'].map((kind) => routes.find((route) => route.kind === kind));
-  assert.equal(permanent.rules.length, 4);
-  assert.equal(seasonal.rules.length, 4);
+  // Four of each are the rules of the battle, the same for both routes.
+  assert.deepEqual([permanent.rules.length, seasonal.rules.length], [8, 11]);
+  assert.deepEqual(permanent.rules.slice(-4).map((rule) => rule.text.key), seasonal.rules.slice(-4).map((rule) => rule.text.key));
+  // "01 关卡挑战\n全塔共 12 关…": the first line is the title, in every language.
+  for (const rule of [...permanent.rules, ...seasonal.rules]) {
+    for (const language of ['zh', 'vi', 'en', 'ja', 'ru']) {
+      const [title, told] = [rule.title, rule.text].map((part) => display(part, language).text);
+      assert.ok(title.length < 45 && !/^\d\d |\n/.test(title), `${language}: ${title}`);
+      assert.ok(told && !told.startsWith('0'), `${language}: ${told}`);
+    }
+  }
   // The tower the rules talk about is the one the route shows.
   assert.match(permanent.rules[0].text.zh, new RegExp(`共 ${permanent.tower.stages.length} 关`));
-  assert.match(seasonal.rules[2].text.zh, /500 枚灯塔徽/);
+  assert.match(seasonal.rules[0].text.zh, /500 枚灯塔徽/);
   // AbyssTowerDetail.1002 told the numbers of the version before, and is gone since 2026-12-31.
   assert.equal(seasonal.detail, null);
   assert.equal(permanent.courses.length + permanent.supplies.length, 0);

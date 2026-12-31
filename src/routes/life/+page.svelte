@@ -132,7 +132,7 @@
               {#if item.theme}<span class="chip chip-gold text-2xs"><RubyText text={display(item.theme, locale).text} /></span>{/if}
             </div>
             {#if display(item.description, locale).text}<ClampText text={display(item.description, locale).text ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
-            <p class="mt-2 text-2xs text-foam-500">{t(locale, 'life.size')}: {item.size[0]} × {item.size[1]}</p>
+            {#if item.size}<p class="mt-2 text-2xs text-foam-500">{t(locale, 'life.size')}: {item.size[0]} × {item.size[1]}</p>{/if}
           </li>
         {/each}
       </ul>

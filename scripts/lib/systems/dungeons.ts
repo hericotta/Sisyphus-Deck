@@ -6,10 +6,8 @@ import type { Needs } from '../types.ts';
 type Dungeon = GameTables['ResDungeon'][number];
 
 export function buildResourceDungeons({
-  tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull
-}: Needs<'tableData' | 'avatarSrc' | 'mediaSrc' | 'packContents' | 'dropRef' | 'stages' | 'textOrNull'>) {
-  // The boss is named only in the table's comments.
-  const BOSS: Record<number, string> = { 2001: 'Ricochet', 2002: 'Scorpion', 2004: 'Coviello' };
+  tableData, mediaSrc, packContents, dropRef, stages, textOrNull
+}: Needs<'tableData' | 'mediaSrc' | 'packContents' | 'dropRef' | 'stages' | 'textOrNull'>) {
   // Player level 999 is how the client says "not open yet".
   const CLOSED = 999;
   const levelOf = (row: Dungeon) => Number((row.UnlockList || []).find((rule) => rule.EventType === 1)?.Num) || null;
@@ -26,7 +24,6 @@ export function buildResourceDungeons({
       id: row.ID,
       name: textOrNull(row.Name),
       subtitle: textOrNull(row.SubTitle),
-      bossSrc: avatarSrc(BOSS[row.ID]),
       artSrc: mediaSrc('scenes', row.BannerIcon),
       description: textOrNull(row.Des),
       locked: levelOf(row)! >= CLOSED,

@@ -45,7 +45,9 @@ test('module counts match metadata', () => {
   // 2026-12-31 data refresh: 6 materials and 2 packs more, 412.
   assert.equal(items.length, 412);
   assert.equal(items.filter((item) => item.inGame).length, 165);
-  assert.equal(enemies.length, 59);
+  // 59 have a row in Monster; the 23 that only the text map names are listed with them since 2026-12-31.
+  assert.equal(enemies.length, 82);
+  assert.equal(enemies.filter((enemy) => enemy.raw).length, 59);
   assert.equal(buffs.length, 9);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
@@ -75,8 +77,10 @@ test('characters and Tidemarks without a table row are listed with all their ski
     for (const talent of hero.talents.slice(2)) assert.ok(complete(talent.name) && complete(talent.description), talent.name.zh);
     // What only the tables say is left open, not guessed.
     assert.deepEqual([hero.role, hero.formation, hero.levels, hero.breaks], [null, null, [], []]);
-    assert.ok(hero.damage && hero.outfits.length === 1);
+    assert.ok(hero.damage);
   }
+  // The outfit of the Tidemark comes with it.
+  assert.deepEqual(written.flatMap((hero) => hero.outfits.map((outfit) => outfit.id)).sort(), [300801, 400901, 500901, 500902, 501201, 501202]);
   const cards = tidemarks.filter((card) => !card.raw);
   assert.deepEqual(cards.map((card) => [card.id, card.hero.id]).sort(), [[500901, 5009], [501001, 5010], [501101, 5011], [501201, 5012]]);
   for (const { equipDesc } of cards) {
@@ -121,14 +125,18 @@ test('upcoming entries have no skills or effects yet, and no text of another cha
   assert.deepEqual(upcoming.characters.find((row) => row.id === 4007).profile, []);
 });
 
-test('enemies that only the text map has are listed apart from those a beta ships', () => {
+test('enemies that only the text map names have pages like the others, without the numbers no table gives', () => {
+  const written = enemies.filter((row) => !row.raw);
   assert.deepEqual(
-    upcoming.enemies.map((row) => row.id).sort((a, b) => a - b),
+    written.map((row) => row.id),
     [1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 2016, 2017, 3101, 3102, 3103, 3104, 3111, 3112, 3113, 3121, 3122, 3123, 3124, 3125, 3128]
   );
-  const shipped = new Set(enemies.map((row) => row.id));
-  for (const row of upcoming.enemies) {
-    assert.ok(!shipped.has(row.id) && (row.description || row.skills.length), row.path);
+  assert.equal('enemies' in upcoming, false);
+  for (const row of written) {
+    assert.ok(row.description || row.skills.length, row.path);
+    assert.deepEqual([row.rating, row.levels, row.drops], [null, [], []], row.path);
+    // Resistances and speed come from the game's own settings.
+    assert.ok(row.unit, row.path);
     for (const skill of row.skills) assert.ok(skill.name && skill.description, `${row.path}: ${skill.id}`);
   }
   // Skills the texts describe and the row of the enemy does not list.

@@ -12,7 +12,7 @@
 
   let dungeonRows = $derived(
     data.dungeons.map((dungeon: any) => ({
-      from: [{ path: `/resource-dungeons#res-${dungeon.id}`, label: text(dungeon.name), iconSrc: dungeon.bossSrc }],
+      from: [{ path: `/resource-dungeons#res-${dungeon.id}`, label: text(dungeon.name) }],
       note: `${text(dungeon.subtitle)} · ${tf(locale, 'res.floors', { n: dungeon.floors.join('–') })}`,
       rewards: dungeon.rewards.repeat
     }))

@@ -34,7 +34,7 @@
       .trim();
   const titleOf = (value: any) => (value ? clean(value) : '');
 
-  const matches = (item: any) => matchesQuery(`${titleOf(item.title)} ${clean(item.text)}`, query);
+  const matches = (item: any) => matchesQuery(`${titleOf(item.title)} ${titleOf(item.owner)} ${clean(item.text)} ${titleOf(item.more)}`, query);
   let filtered = $derived(
     categories
       .map((category) => ({
@@ -86,8 +86,8 @@
                 <dl class="space-y-2 text-sm leading-6">
                   {#each group.items as item, index (index)}
                     <div>
-                      <dt class="font-semibold text-foam-100"><RubyText text={titleOf(item.title)} /></dt>
-                      <dd class="whitespace-pre-line text-foam-300"><RubyText text={clean(item.text)} /></dd>
+                      <dt class="font-semibold text-foam-100"><RubyText text={titleOf(item.title)} />{#if item.owner}<span class="ml-2 text-xs font-normal text-foam-500"><RubyText text={titleOf(item.owner)} /></span>{/if}</dt>
+                      <dd class="whitespace-pre-line text-foam-300"><RubyText text={clean(item.text)} />{#if item.more}<span class="block text-foam-400">{t(locale, 'guide.stronger')} <RubyText text={clean(item.more)} /></span>{/if}</dd>
                     </div>
                   {/each}
                 </dl>

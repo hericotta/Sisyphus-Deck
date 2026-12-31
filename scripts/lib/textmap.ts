@@ -111,18 +111,23 @@ const UNFILLED = /^(?:（待策划填写）|待补|待文案)$/;
 /** Their note behind a finished text: "深渊浅层的第一道关口。（占位）", "(Tạm thời)", "(Placeholder)". */
 const DESIGN_NOTE = /（(?:占位|待策划)[^）]*）/;
 
-/** A text of the game without the designers' notes. */
-function withoutDesignNotes(text: GameText & { translations: Record<string, string> }): GameText {
-  if (UNFILLED.test(text.zh ?? '')) return { ...text, zh: null, vi: null, en: null, viSource: null, enSource: null, translations: {}, translationSources: {} };
-  if (!DESIGN_NOTE.test(text.zh ?? '')) return text;
-  const cut = <T>(part: T) => (typeof part === 'string' ? part.replace(/\s*\([^()]*\)/, '') : part);
+/** The same change made to a text in every language it has. */
+export function changeText(text: GameText, change: (part: string) => string): GameText {
+  const changed = <T>(part: T) => (typeof part === 'string' ? change(part) : part);
   return {
     ...text,
-    zh: text.zh!.replace(DESIGN_NOTE, ''),
-    vi: cut(text.vi),
-    en: cut(text.en),
-    translations: Object.fromEntries(Object.entries(text.translations).map(([language, part]) => [language, cut(part)]))
+    zh: changed(text.zh),
+    vi: changed(text.vi),
+    en: changed(text.en),
+    translations: Object.fromEntries(Object.entries(text.translations ?? {}).map(([language, part]) => [language, changed(part)]))
   };
+}
+
+/** A text of the game without the designers' notes. */
+function withoutDesignNotes(text: GameText): GameText {
+  if (UNFILLED.test(text.zh ?? '')) return { ...text, zh: null, vi: null, en: null, viSource: null, enSource: null, translations: {}, translationSources: {} };
+  if (!DESIGN_NOTE.test(text.zh ?? '')) return text;
+  return { ...changeText(text, (part) => part.replace(/\s*\([^()]*\)/, '')), zh: text.zh!.replace(DESIGN_NOTE, '') };
 }
 
 export function localized(key: unknown, zhMap: TextMap, viMap: TextMap, enMap: TextMap = new Map()): GameText {

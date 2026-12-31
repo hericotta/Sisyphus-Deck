@@ -61,14 +61,14 @@ data/
   secondary/                     immutable secondary translations (hash-pinned)
   crowdin/                       the Vietnamese and English text maps, corrected here
   archive-overlay/               story scripts and character chapters of the fan archive;
-                                 waves of enemies from the game's spawn settings
+                                 waves of enemies and their numbers from the game's own settings
   localization/                  language registry, intelligence, candidates, story literals,
                                  ja/ and ru/ (the Japanese and Russian of the site,
                                  docs/JAPANESE.md, docs/RUSSIAN.md)
   assets/                        R2 listings + registries
   normalized/                    generated read model (git-ignored, 17 files)
   reference/                     reference archive only
-tests/                           41 node:test files
+tests/                           49 node:test files
 qa/                              autonomous Playwright QA harness (separate package)
 tools/zeroera/                   Rust CLI (contracts/v1 JSON output)
 contracts/v1/                    JSON Schemas for the Rust tool

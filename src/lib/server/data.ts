@@ -72,12 +72,12 @@ export function getTidemark(id: string | number): any | null {
   return lookup('Tidemarks', getTidemarks(), 'id', id);
 }
 
-/** Characters, Tidemarks and enemies named in the textmap but not in this beta's tables. */
-export function getUpcoming(): { characters: any[]; tidemarks: any[]; enemies: any[] } {
+/** Characters and Tidemarks named in the textmap but not in this beta's tables. */
+export function getUpcoming(): { characters: any[]; tidemarks: any[] } {
   return normalized('upcoming.json');
 }
 
-export function getUpcomingEntry(kind: 'characters' | 'tidemarks' | 'enemies', id: string | number): any | null {
+export function getUpcomingEntry(kind: 'characters' | 'tidemarks', id: string | number): any | null {
   return getUpcoming()[kind].find((entry: any) => String(entry.id) === String(id)) ?? null;
 }
 

@@ -36,7 +36,8 @@ test('synthesis and dismantling mirror each other', () => {
 });
 
 test('enemies list one stat row per level', () => {
-  for (const enemy of read('enemies.json')) {
+  // No table gives the levels of the enemies that only the text map names.
+  for (const enemy of read('enemies.json').filter((row) => row.raw)) {
     assert.ok(enemy.levels.length, `${enemy.id} has levels`);
     assert.deepEqual(enemy.levels.map((row) => row.level), enemy.levels.map((_, index) => index + 1), `${enemy.id} levels`);
   }

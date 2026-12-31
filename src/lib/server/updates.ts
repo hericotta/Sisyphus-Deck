@@ -143,6 +143,48 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'enemies-spring-stages',
+    date: '2026-12-31',
+    title: {
+      vi: 'Kẻ địch, ải Sự Kiện Tân Xuân và luật Vực Thẳm mới',
+      en: 'Enemies, Spring Festival stages and new Abyss rules',
+      ja: '敵の情報、新春イベントのステージ、深淵の新ルール',
+      ru: 'Враги, этапы Праздника весны и новые правила Бездны',
+      zh: '敌人资料、新春活动关卡与深渊新规则'
+    },
+    points: [
+      {
+        vi: '23 kẻ địch trước đây chỉ có mô tả nay có trang đầy đủ như những kẻ địch khác, kèm kháng và tốc độ. Hồi chiêu và kháng của mọi kẻ địch theo số mới nhất trong game.',
+        en: '23 enemies that had only a description now have full pages like the others, with resistances and speed. The cooldowns and resistances of every enemy follow the newest numbers of the game.',
+        ja: '説明しかなかった敵23体のページが、ほかの敵と同じ形になり、耐性と速度も見られます。すべての敵のクールタイムと耐性は、ゲームの最新の数値に合わせました。',
+        ru: 'У 23 врагов, о которых было известно только описание, теперь такие же полные страницы, как у остальных, со стойкостью и скоростью. Перезарядка и стойкость всех врагов приведены к новейшим числам игры.',
+        zh: '23名原本仅有描述的敌人现在也有完整页面，并列出抗性与速度。全部敌人的冷却时间与抗性已按游戏最新数值更新。'
+      },
+      {
+        vi: 'Đợt quái của các ải cốt truyện và phó bản tài nguyên theo bản mới, cả năm phó bản đều có trùm. Trang Mini-Game có thêm 15 ải chính của Sự Kiện Tân Xuân, mỗi ải hai độ khó, cùng kẻ địch và nhiệm vụ.',
+        en: 'The waves of the story stages and the resource dungeons follow the new version, and all five dungeons name their boss. The Mini-Games page has the 15 main stages of the Spring Festival Event in both difficulties, with their enemies and tasks.',
+        ja: 'ストーリーのステージと資源ダンジョンの敵の編成を最新版に合わせ、5つのダンジョンすべてのボスを載せました。ミニゲームのページには、新春イベントのメインステージ全15面を、2つの難易度の敵と任務つきで追加しました。',
+        ru: 'Волны врагов в сюжетных этапах и ресурсных подземельях приведены к новой версии, у всех пяти подземелий указан босс. На странице мини-игр появились 15 основных этапов Праздника весны на обеих сложностях, с врагами и заданиями.',
+        zh: '剧情关卡与资源副本的敌人波次已按新版更新，五个副本均已列出首领。小游戏页新增新春活动的15个主线关卡，含两种难度的敌人与任务。'
+      },
+      {
+        vi: 'Bí Cảnh Vực Thẳm có luật mới và đủ 12 tầng. Tuyến giới hạn đổi tên thành "Vực Thẳm Cực Hiểm".',
+        en: 'The Abyss has its new rules and all 12 floors. The limited route is now called "Perilous Abyss".',
+        ja: '深淵秘境のルールを最新のものに差し替え、全12層を載せました。期間限定ルートの名前は「深淵極危」に変わりました。',
+        ru: 'В Бездне обновлены правила и показаны все 12 этажей. Временный маршрут теперь называется «Гибельная Бездна».',
+        zh: '深渊秘境已换上新规则，并列出全部12层。限时路线更名为“深渊极危”。'
+      },
+      {
+        vi: 'Farrar, Yuri, Luo Wuyuan và F. có lời thoại riêng. Trang Hướng dẫn giải thích 39 hiệu ứng trạng thái, Đời sống trên tàu có thêm nội thất mới, Thẻ Bài Boong Tàu có Chế độ băng chuyền.',
+        en: 'Farrar, Yuri, Luo Wuyuan and F. have voice lines of their own. The Guide explains 39 status effects, Life Aboard lists new furniture, and Deck Defense has its Conveyor Mode.',
+        ja: 'ファラー、ユーリ、洛无愿、F.のボイスのセリフを読めます。ガイドでは39種類の状態効果を説明し、船上生活には新しい家具を、甲板防衛戦にはコンベアモードを追加しました。',
+        ru: 'У Фаррара, Юрия, Ло Уюаня и F. появились собственные реплики. В руководстве описаны 39 эффектов состояния, на странице «Жизнь на борту» — новая мебель, а в «Обороне палубы» — режим конвейера.',
+        zh: '法拉尔、尤里、洛无愿与F.有了各自的语音台词。指南页说明了39种状态效果，船上生活新增家具，甲板保卫战新增传送带模式。'
+      }
+    ],
+    link: { href: '/mini-games', label: { vi: 'Xem Sự Kiện Tân Xuân', en: 'Open the Spring Festival Event', ja: '新春イベントを見る', ru: 'Открыть Праздник весны', zh: '查看新春活动' } }
+  },
+  {
     id: 'spring-stories',
     date: '2026-12-31',
     title: {

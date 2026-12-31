@@ -137,7 +137,7 @@ function main() {
   const textBanners = buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, tidemarkById, textOrNull });
   addTeamBonus({ tableData, textOrNull, characters });
-  const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull });
+  const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, enemyById, textOrNull });
   const life = buildLife({ tableData, zhMap, mediaSrc, iconSrc, textOrNull });
   const sdeck = buildDeckBattle({
     tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
@@ -146,9 +146,9 @@ function main() {
   const lemonKitchen = buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyById, rewardsOf, textOrNull });
   const blockGame = buildBlockGame({ tableData, mediaSrc, characterById, enemyById, upcoming, rewardsOf, textOrNull });
   const scratchCards = buildScratchCards({ tableData, zhMap, mediaSrc, rewardRef, textOrNull });
-  const miniGames = buildMiniGames({ zhMap, characterById, heroBrief, textOrNull });
+  const miniGames = buildMiniGames({ tableData, zhMap, characterById, enemyById, heroBrief, textOrNull });
   const resDungeons = buildResourceDungeons({
-    tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull
+    tableData, mediaSrc, packContents, dropRef, stages, textOrNull
   });
   const { keyShopRow, resourceTotals } = buildResourceTotals({
     tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons, achievementTypes
@@ -160,7 +160,7 @@ function main() {
   const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull, mediaSrc });
   const phone = buildPhone({ tableData, zhMap, tidemarks, characterById, heroBrief, rewardRef, textOrNull });
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
-  const guides = buildGuides({ zhMap, tableData, textOrNull });
+  const guides = buildGuides({ zhMap, tableData, characterById, textOrNull });
   const systems = {
     achievements: achievementTypes, tasks, checkIn, gacha: gachaBanners, textBanners, abyss,
     limitedBanners: buildLimitedBanners({ zhMap, rewardRef, textOrNull }), life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,

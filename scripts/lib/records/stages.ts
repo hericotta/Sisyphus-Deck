@@ -1,6 +1,6 @@
 /** Stages of the story, the Abyss and the resource dungeons. */
 import type { GameText, Needs, Src } from '../types.ts';
-import { readWaves, spawnTable } from '../waves.ts';
+import { readWaves } from '../waves.ts';
 
 /** The chapter of a stage: of the story, or the route or dungeon it belongs to. */
 interface Chapter {
@@ -13,7 +13,7 @@ export function buildStages({
   tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents,
   dropRef, characterById, heroBrief
 }: Needs<'tableData' | 'zhMap' | 'gameText' | 'textOrNull' | 'mediaSrc' | 'enemyById' | 'rewardRef' | 'packContents' | 'dropRef' | 'characterById' | 'heroBrief'>) {
-  const { Stage: stageRows, Monster: monsterRows } = tableData;
+  const { Stage: stageRows } = tableData;
   console.log('Building stages...');
   const resDungeonName = (id: number) => textOrNull((tableData.ResDungeon || []).find((entry) => entry.ID === id)?.Name);
   // Story chapters: Stage.Chapter is the ID of a StageChapter row (number, title,
@@ -55,21 +55,16 @@ export function buildStages({
     2004: mediaSrc('scenes', 'AVG_SCENE_020'),
     2005: mediaSrc('scenes', 'AVG_SCENE_033')
   };
-  const spawnTables = readWaves();
+  const { wavesOf } = readWaves(tableData);
   const enemyOf = (id: string | number) => {
     const { id: enemyId = null, path = null, name = null, iconSrc = null } = enemyById.get(String(id)) ?? {};
     return { id: enemyId, path, name, iconSrc };
   };
   const stages = stageRows.map((stage) => {
     const chapter: Chapter = storyChapterById.get(stage.Chapter) ?? { id: stage.Chapter, number: null, name: modeLabel(stage.Chapter), description: null, artSrc: MODE_SCENE[stage.Chapter] ?? null, iconSrc: null };
-    const previewIds = Array.isArray(stage.MonsterPreview) ? stage.MonsterPreview : [];
-    // The table does not name the enemies of the resource dungeons; what appears there does.
-    const spawns = spawnTables[spawnTable(stage) ?? ''] ?? [];
-    const idByDataName = new Map((previewIds.length ? monsterRows.filter((row) => previewIds.includes(String(row.ID))) : monsterRows).map((row) => [row.DataName, row.ID]));
-    const spawned = [...new Set(spawns.flatMap(Object.keys))];
-    const agree = spawned.every((dataName) => idByDataName.has(dataName)) && (!previewIds.length || spawned.length === previewIds.length);
-    const waves = agree ? spawns.map((wave) => Object.entries(wave).map(([dataName, count]) => ({ ...enemyOf(idByDataName.get(dataName)!), count }))) : [];
-    const monsters = (previewIds.length ? previewIds : [...new Set(waves.flat().map((enemy) => String(enemy.id)))]).map((rawId) => {
+    const waves = wavesOf(stage.ID).map((wave) => [...wave].map(([id, count]) => ({ ...enemyOf(id), count })));
+    // The waves are newer than the enemies the table lists, which stand for the stages without a fight only.
+    const monsters = (waves.length ? [...new Set(waves.flat().map((enemy) => String(enemy.id)))] : stage.MonsterPreview ?? []).map((rawId) => {
       const enemy = enemyOf(rawId);
       const count = waves.flat().reduce((sum, entry) => sum + (entry.id === enemy.id ? entry.count : 0), 0);
       return { rawId, resolved: enemy.id !== null, ...enemy, count: count || null };
@@ -99,7 +94,7 @@ export function buildStages({
       baseCond: stage.BaseCond || null,
       avgIds: [stage.Avg1, stage.Avg2].filter(Boolean),
       monsters,
-      // What each wave brings; empty where the stage has no fight, or its spawn settings are not known.
+      // What each wave brings; empty where the stage has no fight.
       waves,
       rewards: {
         first: packContents(stage.DropID).map(dropRef),
@@ -125,10 +120,8 @@ export function buildStages({
 
   for (const row of stageRows) for (const id of row.FirstClearHeroes ?? []) characterById.get(id)!.freeFrom = stageBrief(row);
 
-  // The table lists the enemies of the other stages itself (records/enemies.ts).
   for (const stage of stages) {
-    if (stage.raw.MonsterPreview?.length) continue;
-    for (const { id } of stage.monsters) {
+    for (const { id } of stage.monsters.filter((monster) => monster.resolved)) {
       const enemy = enemyById.get(String(id))!;
       enemy.stages.push({ id: stage.id, stageIndex: stage.stageIndex, chapter: stage.chapter.id, name: stage.name!, path: stage.path });
       enemy.counts.stages += 1;
