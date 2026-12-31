@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { readStoryFiles } from '../scripts/lib/story-files.ts';
 
 // LQA technical layer for in-repo translations:
 // TECH-001 placeholders, TECH-002 numbers, TECH-003 no Han in vi/en targets,
@@ -21,8 +22,8 @@ const numbers = (text) => [...canonicalNumbers(text).matchAll(/\d+(?:\.\d+)?/g)]
 
 // The narration speaks to the reader: where the Chinese has {Player} it says "bạn" / "you"
 // (owner, 2026-12-22). A line that somebody says keeps {Player}, and so does every other text.
-const script = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
-const lines = [...Object.values(script.chapters), ...Object.values(script.extraChapters)].flatMap((chapter) => chapter.lines);
+const script = readStoryFiles('.');
+const lines = [...script.chapters, ...script.extraChapters].flatMap((chapter) => chapter.lines);
 const spoken = new Set(lines.filter((line) => line.label).map((line) => line.text));
 const narrated = new Set(lines.filter((line) => !line.label && !spoken.has(line.text)).map((line) => line.text));
 const READER = { vi: /(?<!\p{L})bạn(?!\p{L})/iu, en: /\byou(?:r|rs|rself)?\b/i };

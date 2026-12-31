@@ -37,13 +37,14 @@
     'npc-voice': 'speaker'
   };
 
-  let scripts = $derived(contents ? [...[...contents.chapters, ...contents.characters, ...contents.arcs].flatMap((group: any) => group.scripts), ...contents.unused] : []);
+  let scripts = $derived(contents ? [...[...contents.chapters, ...contents.characters, ...contents.events, ...contents.arcs].flatMap((group: any) => group.scripts), ...contents.unused] : []);
   const count = (scripts: { scripts: unknown[] }[]) => scripts.reduce((sum, group) => sum + group.scripts.length, 0);
   let sections = $derived(
     contents
       ? [
           { id: 'main', label: t(locale, 'story.main'), count: count(contents.chapters) },
           { id: 'characters', label: t(locale, 'story.characterStories'), count: count(contents.characters) },
+          ...contents.events.map((event: any) => ({ id: event.id, label: t(locale, `story.event.${event.id as 'spring'}`), count: event.scripts.length })),
           { id: 'arc', label: t(locale, 'story.arc'), count: count(contents.arcs) },
           { id: 'more', label: t(locale, 'story.more') },
           { id: 'unused', label: t(locale, 'story.unused'), count: contents.unused.length }
@@ -174,6 +175,13 @@
       {/each}
     </EntityGrid>
   </section>
+
+  {#each contents.events as event (event.id)}
+    <section id={event.id} class="anchor-target mt-8">
+      <h2 class="section-title mb-3"><RubyText text={t(locale, `story.event.${event.id as 'spring'}`)} /></h2>
+      <ScriptLinks scripts={event.scripts} {locale} hideRead={reading.hideRead} columns />
+    </section>
+  {/each}
 
   <section id="arc" class="anchor-target mt-8">
     <h2 class="section-title">{t(locale, 'story.arc')}</h2>

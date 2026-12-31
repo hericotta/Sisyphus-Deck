@@ -65,19 +65,24 @@ function buildIndex() {
     })
     .sort((a, b) => b.hero.rareLevel - a.hero.rareLevel || b.hero.id - a.hero.id);
   // In the game's list of scripts, but no stage and no character opens them.
-  const unused = scripts.filter((entry) => !entry.script.stage && !entry.script.affinity && !entry.script.arc).map(reference);
+  const unused = scripts.filter(({ script }) => !script.stage && !script.affinity && !script.arc && !script.event).map(reference);
+  // The chapters of an event, numbered as they are read.
+  const events = [...Map.groupBy(scripts.filter((entry) => entry.script.event), (entry) => entry.script.event)].map(([id, entries]) => ({
+    id: id as 'spring',
+    scripts: entries.sort((a, b) => a.id - b.id).map((entry, index) => ({ ...reference(entry), stageIndex: String(index + 1) }))
+  }));
   // Another version of the opening, by part ("1-10" is in part 1); the ids rise in reading order.
   const arc = scripts.filter((entry) => entry.script.arc).sort((a, b) => a.id - b.id);
   const arcs = [...Map.groupBy(arc, (entry) => entry.script.arc.split('-')[0])].map(([part, entries]) => ({
     part,
     scripts: entries.map(reference)
   }));
-  return { main, contents: { chapters, characters, arcs, unused } };
+  return { main, contents: { chapters, characters, events, arcs, unused } };
 }
 
 let index: ReturnType<typeof buildIndex> | null = null;
 
-/** Table of contents: the main story by chapter, the stories of each character, the other version, the scripts nothing opens. */
+/** Table of contents: the main story by chapter, the stories of each character, the events, the other version, the scripts nothing opens. */
 export function getStoryContents() {
   return (index ??= buildIndex()).contents;
 }
@@ -109,23 +114,25 @@ export function getCharacterPosts(heroId: number) {
     .map(postCard);
 }
 
-/** The list a script is read in: its chapter, its character's stories, its part of the other version, or the unused scripts. */
+/** The list a script is read in: its chapter, its character's stories, its event, its part of the other version, or the unused scripts. */
 export function getScriptGroup(entry: any) {
-  const { chapters, characters, arcs, unused } = getStoryContents();
+  const { chapters, characters, events, arcs, unused } = getStoryContents();
   const has = (scripts: { path: string }[]) => scripts.some((script) => script.path === entry.path);
   const chapter = chapters.find((group) => has(group.scripts));
   const character = characters.find((group) => has(group.order));
+  const event = events.find((group) => has(group.scripts));
   const arc = arcs.find((group) => has(group.scripts));
   // Both versions of the main story read on across their parts; the other lists stop at their end.
   const parts = chapter ? chapters : arc ? arcs : null;
-  const order = parts ? parts.flatMap((group: { scripts: ReturnType<typeof reference>[] }) => group.scripts) : (character?.order ?? unused);
+  const order = parts ? parts.flatMap((group: { scripts: ReturnType<typeof reference>[] }) => group.scripts) : (character?.order ?? event?.scripts ?? unused);
   const at = order.findIndex((script) => script.path === entry.path);
   return {
-    kind: chapter ? 'main' : character ? 'character' : arc ? 'arc' : 'unused',
+    kind: chapter ? 'main' : character ? 'character' : event ? 'event' : arc ? 'arc' : 'unused',
     chapter: chapter ? { path: chapter.path, number: chapter.number, title: chapter.title, artSrc: chapter.artSrc } : null,
     arc: arc?.part ?? null,
+    event: event?.id ?? null,
     hero: character?.hero ?? null,
-    scripts: chapter?.scripts ?? character?.order ?? arc?.scripts ?? unused,
+    scripts: chapter?.scripts ?? character?.order ?? event?.scripts ?? arc?.scripts ?? unused,
     place: at < 0 ? null : { at: at + 1, of: order.length },
     previous: order[at - 1] ?? null,
     next: order[at + 1] ?? null

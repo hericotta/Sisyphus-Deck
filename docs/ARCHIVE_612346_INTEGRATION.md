@@ -118,19 +118,27 @@ npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archiv
   `sprites` are the figures on screen, `dim` marks those who are not talking.
 - `scripts/archive/build-story-overlay.ts` keeps only exact `FileName` matches against
   `AvgConfig` (with the rows of the later build) and writes `data/archive-overlay/story-lines.json`
-  (committed; **90 chapters, 5,171 lines**, plus `bg`/`bgFile`/`bgm` references). A line
-  carries `bg` only where the background changes (150) and `art`, the sprite of the one
-  figure who is lit (3,140).
+  (committed; **75 chapters, 3,978 lines**, plus `bg`/`bgFile`/`bgm` references). A line
+  carries `bg` only where the background changes and `art`, the sprite of the one
+  figure who is lit.
 - `data/archive-overlay/story-edits.json` holds what the game's own script files (CSV, read on
-  2026-12-28) say differently from the archive's copy: 47 scripts, 168 lines in, 112 lines out.
+  2026-12-28) say differently from the archive's copy: 37 scripts, 126 lines in, 84 lines out.
   The archive keeps only the first option of a choice and runs the answers to all options
   together; the game's files have every option and where each one leads. They also correct slips
   of the pen and tell parts of `3001ps` and `3002bb` anew. The builder applies them
   (`scripts/archive/story-edits.ts`) and throws when a line it should take out is not there.
   Where the options of a choice lead to different lines, `branch` (1, 2…) stands on the option and
-  on its answers (24 choices in 17 scripts); options that all lead to the next line have none.
-  All 107 scripts that exist on both sides then read exactly like the game's files.
-- `extraChapters` in the same file holds the 27 scripts `01001001bb` … `01002009ps` (827 lines): another version of
+  on its answers (13 choices in 10 scripts); options that all lead to the next line have none.
+- `data/archive-overlay/story-game.json` holds the game's own files of the package of 2026-12-31:
+  the 15 scripts that it has in another version (`chapters`, 1,246 lines; six at the start of the main
+  story are written anew) and 19 that are new (`newChapters`, 1,279 lines). A script stands in one of the
+  two files only: the builder leaves out what stands here, and `scripts/lib/story-files.ts` reads both.
+  No table names the new ones yet, so each says itself where it belongs: `event` (nine chapters of the
+  spring event, `A1N01ps` … `A1N15ps`), `affinity` (character and level, from the file name) or `arc`
+  (`01002008bb`), with the TextMap keys of its title and summary. Eleven scripts begin in a scene whose
+  picture is in no source, and the music of eight chapters of the event is missing too. One script is left
+  out (`scripts/lib/withheld.ts`).
+- `extraChapters` in `story-lines.json` holds the 26 scripts `01001001bb` … `01002009ps` that are not in `story-game.json`: another version of
   the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.ts` gives them
   ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes
   out their colour tags and unifies `{{Player}}` and `领航者`. Only the scenes on deck have a
@@ -147,7 +155,7 @@ npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archiv
 - The merge is optional and reversible: delete the overlay file (or don't commit it) and
   the build output is unchanged.
 - `node scripts/archive/build-story-overlay.ts --check` fails on drift.
-- Verified: `data:build` PASS (all 83 AVG records now carry 4,785 lines),
+- Verified: `data:build` PASS (all 83 AVG records then carried 4,785 lines),
   `data:validate` PASS with the same 2 warnings, 28/28 targeted tests PASS.
 
 ## 5b. Tables and texts of the later build

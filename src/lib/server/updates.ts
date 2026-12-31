@@ -143,6 +143,41 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'spring-stories',
+    date: '2026-12-31',
+    title: {
+      vi: '18 kịch bản mới và phần mở đầu được viết lại',
+      en: '18 new stories and a rewritten opening',
+      ja: '新しいストーリー18本と、書き直された序章',
+      ru: '18 новых историй и переписанное начало',
+      zh: '新增18段剧情，开篇剧情改写'
+    },
+    points: [
+      {
+        vi: 'Trang Cốt truyện có thêm mục Sự Kiện Tân Xuân với chín chương về Luo Wuyuan và cái Tết trên tàu.',
+        en: 'The Story page has a new section, the Spring Festival Event: nine chapters about Luo Wuyuan and the New Year aboard.',
+        ja: 'ストーリーのページに「新春イベント」を追加しました。洛无愿と艦内で迎える春節を描く、全9章です。',
+        ru: 'На странице сюжета появился раздел «Праздник весны»: девять глав о Ло Уюане и новогодних днях на борту.',
+        zh: '剧情页新增“新春活动”，共九章，讲述洛无愿与船上的新春。'
+      },
+      {
+        vi: 'F., Yuri, Luo Wuyuan và Coviello có câu chuyện Độ Thân Thiết của riêng mình.',
+        en: 'F., Yuri, Luo Wuyuan and Coviello have Affinity stories of their own.',
+        ja: 'F.、ユーリ、洛无愿、コヴィエロの好感度ストーリーを読めます。',
+        ru: 'У F., Юрия, Ло Уюаня и Ковьелло появились собственные истории привязанности.',
+        zh: 'F.、尤里、洛无愿与科维耶洛有了各自的好感度剧情。'
+      },
+      {
+        vi: 'Sáu chương đầu của cốt truyện chính theo bản game vừa viết lại, một số chương sau cũng đổi vài câu.',
+        en: 'Six chapters at the start of the main story follow the version the game has rewritten, and a few later ones have changed lines.',
+        ja: 'メインストーリー序盤の6章を、ゲームで書き直された最新版に差し替えました。その後のいくつかの章でも、一部のセリフが変わっています。',
+        ru: 'Шесть глав в начале основного сюжета приведены к версии, которую игра переписала, а в нескольких следующих изменились отдельные реплики.',
+        zh: '主线开头六章已换成游戏改写后的版本，后面几章也有个别台词变动。'
+      }
+    ],
+    link: { href: '/story', label: { vi: 'Mở trang Cốt truyện', en: 'Open the Story page', ja: 'ストーリーを見る', ru: 'Открыть сюжет', zh: '查看剧情' } }
+  },
+  {
     id: 'farrar-yuri-new-data',
     date: '2026-12-31',
     title: {

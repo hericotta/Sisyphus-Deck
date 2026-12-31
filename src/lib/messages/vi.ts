@@ -463,6 +463,7 @@ const vi = {
   "story.characterStories": "Truyện nhân vật",
   "story.unused": "Kịch bản không dùng",
   "story.unusedNote": "Những đoạn này có trong dữ liệu game nhưng không màn chơi nào mở ra. Vài câu trùng với cốt truyện hiện tại, nên nhiều khả năng đây là bản cũ.",
+  "story.event.spring": "Sự Kiện Tân Xuân",
   "story.arc": "Bản khác của cốt truyện",
   "story.arcPart": "Phần {part}",
   "story.arcNote": "Trong bản này, tàu Sisyphus gặp bão rồi dạt vào Atlas, nơi Zero và Ipharos đối đầu một Hóa Thân Thiên Tai. Không màn chơi nào của bản beta mở các đoạn này, nên nhiều khả năng đây là một bản cũ. Tựa đề do trang này đặt.",

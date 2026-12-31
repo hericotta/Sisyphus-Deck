@@ -46,10 +46,10 @@ export const load: PageServerLoad = localizedLoad(({ locals }) => {
     }));
   // What the visitor's own marks are counted against: the addresses of the scripts and the marks
   // of the one-time achievements and tasks, in the order of their pages.
-  const { chapters, characters: stories, arcs, unused } = getStoryContents();
+  const { chapters, characters: stories, events, arcs, unused } = getStoryContents();
   const { achievements, tasks } = getSystems();
   const progress = {
-    scripts: [...[...chapters, ...stories, ...arcs].flatMap((group: any) => group.scripts), ...unused].map((script: any) => script.path),
+    scripts: [...[...chapters, ...stories, ...events, ...arcs].flatMap((group: any) => group.scripts), ...unused].map((script: any) => script.path),
     achievements: achievements.flatMap((group: any) => group.entries.map((entry: any) => `ach:${entry.id}`)),
     tasks: [...tasks.main, ...tasks.novice].map((task: any) => `task:${task.id}`)
   };
