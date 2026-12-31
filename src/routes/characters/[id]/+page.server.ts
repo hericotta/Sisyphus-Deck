@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { formatBirthday } from '#lib/format';
+import { roundHead } from '#lib/hero-screen';
 import { getCharacter, getCharacters, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 import { byRarity, neighbours, placeOf } from '#lib/server/neighbours';
@@ -38,6 +39,6 @@ export const load: PageServerLoad = localizedLoad(({ params, locals }) => {
   const roster = getCharacters()
     .slice()
     .sort(byRarity)
-    .map((entry: any) => ({ id: entry.id, path: entry.path, name: entry.name, base: entry.assets.avatarSrc ? entry.assets.base : null, rarity: entry.rareLevel }));
+    .map((entry: any) => ({ id: entry.id, path: entry.path, name: entry.name, headSrc: roundHead(entry.assets), rarity: entry.rareLevel }));
   return { character, roster, near: neighbours(getCharacters(), full.id, byRarity), place: placeOf(getCharacters(), full.id, byRarity), scripts: getCharacterScripts(full.id), posts: getCharacterPosts(full.id) };
 });

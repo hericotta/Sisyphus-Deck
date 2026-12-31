@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:13:50.398Z",
+  "generatedAt": "2026-12-31T01:47:50.904Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -6615,6 +6615,12 @@
       "farewell_photo_severin": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Severin.png",
         "bytes": 542783,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_yuri": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261231/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Yuri.png",
+        "bytes": 340880,
         "width": 600,
         "height": 600
       },

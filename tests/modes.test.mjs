@@ -23,8 +23,8 @@ test('tower-defense expedition is built from UI.TDGame strings with vi/en for wh
   // What an event costs is only in the client code: the texts name no price rather than a slot.
   assert.doesNotMatch(JSON.stringify(ex.mapEvents), /\{\d\}/);
   for (const member of ex.crew) assert.match(member.path, /^\/characters\/\d+$/);
-  // 2026-12-28 data refresh: the newest export adds 13 breakthroughs (74 → 87).
-  assert.equal(ex.breakthroughs.items.length, 87);
+  // 2026-12-28 data refresh: the newest export adds 13 breakthroughs (74 → 87); 2026-12-31: the speed bump.
+  assert.equal(ex.breakthroughs.items.length, 88);
   const shown = [ex.name, ex.rules, ...ex.stages.flatMap((s) => [s.name, s.intro]), ...ex.breakthroughs.items.flatMap((i) => [i.name, i.description]), ...ex.crew.map((c) => c.description), ...ex.enemies.flatMap((e) => [e.name, e.quip ?? e.name]), ...ex.mapEvents.flatMap((e) => [e.name, e.description])];
   for (const value of shown) {
     assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
@@ -101,8 +101,8 @@ test('the Abyss tells the rules, courses, supplies and upgrades of its newest ve
   assert.equal(seasonal.rules.length, 4);
   // The tower the rules talk about is the one the route shows.
   assert.match(permanent.rules[0].text.zh, new RegExp(`共 ${permanent.tower.stages.length} 关`));
-  assert.match(seasonal.rules[2].text.zh, /500 代币/);
-  // AbyssTowerDetail.1002 tells the numbers of the version before.
+  assert.match(seasonal.rules[2].text.zh, /500 枚灯塔徽/);
+  // AbyssTowerDetail.1002 told the numbers of the version before, and is gone since 2026-12-31.
   assert.equal(seasonal.detail, null);
   assert.equal(permanent.courses.length + permanent.supplies.length, 0);
   assert.equal(seasonal.courses.length, 11);
@@ -159,7 +159,7 @@ test('top-up page lists the nine recharge tiers, the cards, packs and events of 
   // The shop sells a key for 150; a pull paid in crystal costs 160 and 120.
   assert.equal(topUp.crystalPerKey, 150);
   assert.deepEqual(topUp.crystalPerPull, { character: 160, tidemark: 120 });
-  assert.equal(topUp.monthCard.name.zh, '潮汐补给令');
+  assert.equal(topUp.monthCard.name.zh, '远航保修授凭');
   assert.equal(topUp.monthCard.rules.zh.split('\n').length, 8);
   assert.equal(topUp.pass.name.zh, '航行手记');
   assert.deepEqual(topUp.pass.tiers.map((tier) => tier.path), ['/items/390203', '/items/390204']);
@@ -168,24 +168,39 @@ test('top-up page lists the nine recharge tiers, the cards, packs and events of 
   assert.equal(topUp.firstGift.days.length, 3);
   for (const pack of [...topUp.firstGift.days, ...topUp.giftPacks]) {
     assert.equal(pack.path, `/items/${pack.id}`);
-    assert.equal(pack.contents.length, texts[`BoxDes.${pack.id}`].split('、').length, `pack ${pack.id} misses something`);
-    for (const reward of pack.contents) assert.ok(reward.path, `${reward.name.zh} of pack ${pack.id} has no page`);
+    const text = texts[`BoxDes.${pack.id}`];
+    assert.equal(pack.contents.length, text.split('+').length, `pack ${pack.id} misses something`);
+    for (const reward of pack.contents) {
+      assert.ok(reward.path, `${reward.name.zh} of pack ${pack.id} has no page`);
+      assert.ok(text.includes(reward.num ? `${reward.name.zh}×${reward.num}` : `${reward.name.zh}+`), `${reward.name.zh} of pack ${pack.id}`);
+    }
   }
+  assert.equal(topUp.firstGift.days[0].contents[0].path, '/characters/5012');
   // The colours and sizes of the game's rules are not text.
   assert.doesNotMatch(JSON.stringify(topUp), /<\/?(?:color|size)/);
 });
 
 test('banners the game only describes are read from their rules', () => {
-  const banners = systems.textBanners;
-  assert.deepEqual(banners.map((banner) => banner.id), [21, 22, 23, 24, 25]);
-  assert.ok(!systems.gacha.some((banner) => banners.some((other) => other.id === banner.id)), 'a banner of the table is not repeated');
+  const [first, ...banners] = systems.textBanners;
+  assert.deepEqual([first, ...banners].map((banner) => banner.id), [20, 21, 22, 23, 24, 25]);
+  assert.ok(!systems.gacha.some((banner) => systems.textBanners.some((other) => other.id === banner.id)), 'a banner of the table is not repeated');
+  // The first one is pulled by tens only, 50 times, and then gives a 5★ of choice. Its texts have no list
+  // of what it holds and no 70th pull, and neither is taken from the standard banner.
+  assert.deepEqual([first.kind, first.tenCost, first.lasts, first.freePick.after, first.base5, first.rate4], ['beginner', 7, 50, 50, 0.024, 0.185]);
+  assert.deepEqual([first.pity5, first.total5, first.costCrystal, first.costItem.num, first.costItem.path], [null, null, null, 7, '/items/250001']);
+  assert.ok(Object.values(first.pools).every((pool) => pool.length === 0));
+  // The standard one gives a choice of the same eight after 300.
+  assert.deepEqual(banners.map((banner) => banner.freePick?.after ?? null), [300, null, null, null, null]);
+  for (const { freePick } of [first, banners[0]]) {
+    assert.deepEqual(freePick.members.map((member) => member.path), [5003, 5002, 5001, 5005, 5007, 5004, 5006, 5010].map((id) => `/characters/${id}`));
+  }
   for (const banner of banners) {
     assert.deepEqual([banner.pity5, banner.base5, banner.softStart, banner.step, banner.total5], [70, 0.024, 61, 0.03, 0.03]);
     assert.equal(banner.costCrystal.num, 160);
     // No name of a list is lost: "角色：零/利齿/…；汐痕：…".
     for (const rare of [5, 4, 3]) {
-      // The text map still has the working title of Coviello's Tidemark (scripts/lib/texts.ts).
-      const text = texts[`Gacha.Gacha${rare}StarHeroDes${banner.id}`].replace(/（[^）]*）/g, '').replace('捆绑销售', '迷声夜袭');
+      // The text map has another title for Coviello's Tidemark (scripts/lib/texts.ts).
+      const text = texts[`Gacha.Gacha${rare}StarHeroDes${banner.id}`].replace(/（[^）]*）/g, '').replace('惊魂玩具屋', '迷声夜袭');
       const names = text.split('；').flatMap((part) => part.replace(/^(?:【[^】]*】|[^：]*：)/, '').split('/'));
       assert.deepEqual(banner.pools[rare].map((member) => member.name.zh), names, `${banner.id}, ${rare}★`);
     }
@@ -211,7 +226,8 @@ test('the limited kinds of banner have the rules of the texts, and no banner', (
   for (const value of [...kinds, name, text]) for (const locale of ['vi', 'en', 'ja', 'ru']) assert.ok(value[locale], `${value.zh} lacks ${locale}`);
   // "1 点 = 5 深海化石（250003）", "70 抽保底计数已完整继承".
   assert.deepEqual([leftover.points, leftover.reward.num, leftover.reward.path, keptPity], [1, 5, '/items/250003', 70]);
-  for (const banner of systems.textBanners) assert.match(banner.description.zh, /不设限定共用井/, `${banner.id} has exchange points`);
+  // Until 2026-12-30 the rules of every banner said it has none; since then they do not name them at all.
+  for (const banner of systems.textBanners) assert.doesNotMatch(banner.description.zh, /共用井/, `${banner.id} has exchange points`);
 });
 
 test('the first banner of the second test gives a 5★ of choice after 50 pulls', () => {

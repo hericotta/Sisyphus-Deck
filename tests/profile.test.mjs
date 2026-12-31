@@ -9,7 +9,9 @@ const characters = read('characters.json');
 const CJK = /[\u3400-\u9fff]/;
 
 test('every character has a profile card, translated in full', () => {
-  for (const { id, profile } of characters) {
+  // The texts have no Heroinfo of Yuri.
+  assert.deepEqual(characters.filter((hero) => !hero.profile.length).map((hero) => hero.id), [3008]);
+  for (const { id, profile } of characters.filter((hero) => hero.profile.length)) {
     assert.ok(profile.length >= 5, `${id}: ${profile.length} rows`);
     assert.equal(new Set(profile.map((row) => row.key)).size, profile.length, `${id}: repeated row`);
     for (const row of profile) {

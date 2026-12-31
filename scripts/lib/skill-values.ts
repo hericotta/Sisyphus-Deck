@@ -35,20 +35,19 @@ export const SKILL_VALUES: Record<string, SkillValue[]> = {
   Andoni_Attack_2: [percent(54), percent(50), percent(10), percent(150, [2])],
   Oday_Attack_1: [percent(75)],
   Oday_Attack_2: [{ value: 0.67, unit: 's', rates: [1] }, { value: 10, unit: '', rates: [2] }],
-  // The claw is the stab with 20% of ATK on top, and those 20% do not use the level of the skill.
-  // The Laceration and the 15% against the prey stay.
-  Serval_Attack_1: [percent(135), percent(95, [1], 20)],
+  // The claw adds a fixed 20% of ATK. That, the Laceration and the 15% against the prey stay.
+  Serval_Attack_1: [percent(135)],
   Serval_Attack_2: [percent(270)],
   Opray_Attack_1: [percent(75)],
   Opray_Attack_2: [percent(7.5)],
   Heming_Attack_1: [percent(75)],
   Heming_Attack_2: [percent(70)],
   Liufeng_Attack_1: [percent(45), percent(25, [2])],
-  Liufeng_Attack_2: [percent(80)],
+  Liufeng_Attack_2: [percent(60)],
   Laimont_Attack_1: [percent(75)],
   Laimont_Attack_2: [percent(40, [2])],
-  Joshua_Attack_1: [percent(50)],
-  Joshua_Attack_2: [percent(50)],
+  Joshua_Attack_1: [percent(100)],
+  Joshua_Attack_2: [percent(150)],
   Zero_Attack_1: [percent(75), percent(25, [2])],
   Zero_Attack_2: [percent(45)],
   Fang_Attack_1: [percent(100)],
@@ -66,7 +65,7 @@ export const SKILL_VALUES: Record<string, SkillValue[]> = {
   // Not the 25% DEF.
   Ricochet_Attack_2: [percent(58)],
   Coviello_Attack_1: [percent(45)],
-  // The landing and the Bomb Doll, then the Acrobat.
+  // The landing and the blue rabbit, then the red one.
   Coviello_Attack_2: [percent(42, [1, 1]), percent(17, [2])],
   Mikololo_Attack_1: [percent(80)],
   // The table is from before this skill was changed and has one multiplier. Damage always grows with

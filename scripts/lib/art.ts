@@ -97,7 +97,7 @@ export function loadArt(root: string) {
   }
 
   /** The game's square portraits, used wherever a small avatar is shown. */
-  const avatarSrc = (base: string | null | undefined) => (base ? mediaSrc('roles', `Role_List2_${base}_1`) : null);
+  const avatarSrc = (base: string | null | undefined) => (base ? mediaSrc('roles', `Role_List2_${base}_1`) ?? mediaSrc('head', base) : null);
   const subAvatarSrc = (base: string | null) => (base ? mediaSrc('roles', `Role_List2_${base}Sub1_1`) ?? mediaSrc('head', `Fight_Role_Head_${base}Sub1_1`) : null);
 
   /** Head cut from a story figure, for the people the game has no portrait of (card-thumbs.py). */
@@ -109,7 +109,7 @@ export function loadArt(root: string) {
     const find = (scope: string, mode: string) => entries.find((entry) => entry.scope === scope && entry.mode === mode)?.path ?? null;
     const animatedSrc = find('character', 'dynamic');
     // No splash yet: the character photo (farewell_photo_{Base}, a scene) stands in.
-    const staticSrc = find('character', 'static') ?? find('character', 'photo');
+    const staticSrc = find('character', 'static') ?? find('character', 'photo') ?? mediaSrc('photos', `farewell_photo_${base}`);
     // Affinity CG ({Base}_FavorCG_HQ): wide illustration, with its size for the layout box.
     const cg = entries.find((entry) => entry.scope === 'character' && entry.mode === 'favor-cg');
     const subAnimatedSrc = find('tidemark', 'dynamic');

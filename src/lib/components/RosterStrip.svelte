@@ -7,9 +7,9 @@
   import Icon from './Icon.svelte';
   import { t, type Locale } from '#lib/i18n';
   import { rarityLabel } from '#lib/format';
-  import { roundHead, rosterPlate } from '#lib/hero-screen';
+  import { rosterPlate } from '#lib/hero-screen';
 
-  type Member = { id: number; path: string; name: string; /** Name in the picture files; null: the game has no portrait yet. */ base: string | null; rarity: number };
+  type Member = { id: number; path: string; name: string; /** null: the game has no portrait yet. */ headSrc: string | null; rarity: number };
   let { members, current, section = '', locale }: { members: Member[]; current: number; section?: string; locale: Locale } = $props();
 
   let open = $state(false);
@@ -37,7 +37,7 @@
 
 {#snippet head(member: Member, lazy: boolean)}
   <img src={rosterPlate(member.rarity)} alt="" width="94" height="100" loading={lazy ? 'lazy' : undefined} decoding="async" />
-  {#if member.base}<img src={roundHead(member.base)} alt="" width="128" height="128" loading={lazy ? 'lazy' : undefined} decoding="async" />
+  {#if member.headSrc}<img src={member.headSrc} alt="" width="128" height="128" loading={lazy ? 'lazy' : undefined} decoding="async" />
   {:else}<span class="roster-nobody"><Icon name="users" size={18} /></span>{/if}
 {/snippet}
 

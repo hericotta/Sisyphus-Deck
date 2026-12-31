@@ -175,8 +175,11 @@ test('stage 0-1 and the rules of the board games keep the title for every visito
   assert.equal(stage.stageIndex, '0-1');
   for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) {
     const page = { stage: { name: stage.name, description: stage.description }, title: script.titleValue, place: script.script.stage };
+    // Until 2026-12-31 the stage was called "Navigator"; a stage of that name is no mention of the player.
+    const named = { key: stage.name.key, [locale]: PLAYER_WORDS[locale] };
+    assert.equal(personalize({ named }, locale, player).named[locale], PLAYER_WORDS[locale]);
     const personal = personalize(page, locale, player);
-    for (const name of [personal.stage.name, personal.title, personal.place.name]) assert.equal(name[locale], PLAYER_WORDS[locale]);
+    for (const name of [personal.stage.name, personal.title, personal.place.name]) assert.equal(name[locale], stage.name[locale]);
     assert.equal(personal.stage.description[locale], stage.description[locale], '"the Navigator who … is that you?" asks about the title');
   }
   const { expedition, sdeck } = read('systems.json');

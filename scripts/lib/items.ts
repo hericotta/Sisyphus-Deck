@@ -382,7 +382,8 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
   }
   for (const banner of [...systems.textBanners, ...systems.gacha]) {
     const entry = { name: banner.name, path: `/gacha#banner-${banner.id}`, iconSrc: null, rareLevel: null };
-    if (banner.costItem) add(itemById.get(String(banner.costItem.id)), 'uses', 'recruit', { ...entry, num: banner.costItem.num });
+    // The seven keys of a banner for tens only are not the price of one pull, which this number is.
+    if (banner.costItem) add(itemById.get(String(banner.costItem.id)), 'uses', 'recruit', { ...entry, num: 'tenCost' in banner && banner.tenCost ? undefined : banner.costItem.num });
     if (banner.costCrystal) add(crystal, 'uses', 'recruit', { ...entry, num: banner.costCrystal.num });
   }
   // Two shops exist only inside a mini-game, which sells through them.

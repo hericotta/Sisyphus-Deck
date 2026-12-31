@@ -36,6 +36,7 @@ const ROW_KEYS = new Map([
   ['体质', 'constitution'],
   ['重要的人', 'important'],
   ['重视的事', 'values'],
+  ['想做的事', 'wish'],
   ['特长', 'specialty'],
   ['爱好', 'hobby'],
   ['爱物', 'likes'],

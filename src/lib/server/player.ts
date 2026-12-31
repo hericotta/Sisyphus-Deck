@@ -35,9 +35,9 @@ export function keepPlayer(cookies: Cookies, url: URL, player: Player): PlayerPr
 }
 
 /**
- * Texts by their key that keep the game's word throughout: stage 0-1 is called "Navigator", and in the
- * rules and tips the Navigator is a piece on the board. Piece the cat (TDGame.Guide01) and tips
- * 5005 do speak to the player.
+ * Texts by their key that keep the game's word throughout: stage 0-1 was called "Navigator" until
+ * 2026-12-31, and in the rules and tips the Navigator is a piece on the board. Piece the cat
+ * (TDGame.Guide01) and tips 5005 do speak to the player.
  */
 const FIXED_TEXTS = /^(?:StageName\.|UI\.SDeck\.|UI\.TDGame\.(?!Guide01$)|Guide\.Tip\.(?!5005\.))/;
 

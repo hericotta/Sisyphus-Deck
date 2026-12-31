@@ -65,7 +65,11 @@ def art_urls():
         urls = [modes[mode] for mode in ('static', 'dynamic', 'photo') if mode in modes]
         if urls and scope in ('character', 'tidemark'):
             out['tm' if scope == 'tidemark' else '', base] = urls
-    for entry in asset_json('media-registry.json')['sections']['roles'].values():
+    sections = asset_json('media-registry.json')['sections']
+    for entry in sections['photos'].values():
+        base = re.search(r'/farewell_photo_([^/]+)\.\w+$', entry['path'])[1]
+        out.setdefault(('', base), [entry['path']])
+    for entry in sections['roles'].values():
         match = re.search(r'/Role_List_([^/]+)Sub1_2\.webp$', entry['path'])
         if match:
             out.setdefault(('tm', match[1]), [entry['path']])

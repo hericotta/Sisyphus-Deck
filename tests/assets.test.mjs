@@ -153,8 +153,8 @@ test('the repository ships no game images except the card crops', () => {
     ...readNormalized('characters.json').map((row) => row.assets.cardSrc),
     ...readNormalized('tidemarks.json').map((row) => row.assets.subCardSrc)
   ].filter(Boolean);
-  // The bucket has no picture at all of character 4009 and of the three Tidemarks without a table row.
-  assert.equal(cards.length, 23 + 20);
+  // The bucket has no picture at all of the characters 4009 and 5012 and of the four Tidemarks without a table row.
+  assert.equal(cards.length, 24 + 20);
   const heads = Object.keys(readAssetJson('card-focus.json').cast).filter((name) => name !== '_comment');
   const known = new Set([
     ...cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]),
@@ -270,7 +270,8 @@ test('the pictures of the events, the workshops and the crew that the bucket has
     banners: gacha.map((banner) => banner.artSrc),
     photos: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.assets.photoSrc),
     talents: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.talentArtSrc),
-    breakthroughs: expedition.breakthroughs.items.map((item) => item.iconSrc),
+    // The speed bump came with the export of 2026-12-31, which has no picture for it.
+    breakthroughs: expedition.breakthroughs.items.filter((item) => item.id !== 'TollStrip').map((item) => item.iconSrc),
     // The quarters (7) are the one cabin whose picture the bucket does not have.
     cabins: cabinLive.cabins.filter((cabin) => cabin.id !== 7).map((cabin) => cabin.artSrc),
     stages: readNormalized('stages.json').map((stage) => stage.chapter.artSrc),
@@ -279,7 +280,7 @@ test('the pictures of the events, the workshops and the crew that the bucket has
     assert.ok(sources.length > 0, what);
     assert.deepEqual(sources.filter((src) => !src?.startsWith(R2)), [], what);
   }
-  assert.equal(expedition.breakthroughs.items.length, 87);
+  assert.equal(expedition.breakthroughs.items.length, 88);
   const keys = new Set(readAssetJson('r2-objects.json').objects.map((object) => object.key));
   const icons = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'components', 'RoleIcon.svelte'), 'utf8');
   const list = icons.match(/const LIST = '([^']+)'/)[1];

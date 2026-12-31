@@ -112,11 +112,11 @@ When a slot has both a PNG and a WebP, the PNG is used.
 
 | File | Contents |
 | --- | --- |
-| `r2-objects.json` | Listing snapshot (3,298 objects, 2026-12-29), and under `packages` how many files each unpacked game package has |
+| `r2-objects.json` | Listing snapshot (3,299 objects, 2026-12-31), and under `packages` how many files each unpacked game package has |
 | `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 735 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
-| `media-registry.json` | sections: `icons` 327, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 93, `cg` 19, `skins` 49, `tachie` 18, `photos` 22, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 275, `ui` 287 |
-| `card-focus.json` | face boxes the card crops are framed by: heroes 22, tidemarks 16, story figures 2 |
+| `media-registry.json` | sections: `icons` 327, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 93, `cg` 19, `skins` 49, `tachie` 18, `photos` 23, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 275, `ui` 287 |
+| `card-focus.json` | face boxes the card crops are framed by: heroes 23, tidemarks 16, story figures 2 |
 
 `scripts/build-data.ts` copies registry URLs into each entity's `assets` (R2 URLs
 only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` exists,
@@ -126,10 +126,10 @@ in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropp
 
 ### Unpacked game packages
 
-`clean_0.1.3/` and `backfill_0.1.2/` (10,695 files, uploaded on 2026-12-23) and `resources_0.1.3/`
+`clean_0.1.3/` and `backfill_0.1.2/` (10,766 files, uploaded on 2026-12-23) and `resources_0.1.3/`
 (1,180 files, what the installed app carries itself, first listed on 2026-12-29) are whole game
 versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.ts`
-names the 443 pictures the site takes from them: talent icons, Abyss supports, dungeon and
+names the 444 pictures the site takes from them: talent icons, Abyss supports, dungeon and
 route pictures, currencies, gifts, the portraits and outfits that were missing, the parts of the
 character screen, the signs of the phone, and the pictures of the event pages (breakthroughs, maps,
 kitchen, scratch cards, figures, emotes, banners). A pick
@@ -140,6 +140,11 @@ To find pictures a page still lacks, compare the text columns of the game tables
 names of the bucket: a column such as `ShipCabin.Bg` or `ResDungeon.Background` names its file.
 Pictures no table, text or story script names (menu parts, effects, scenery of the mini-games)
 stay unused.
+
+On 2026-12-31 the owner had the 71 pictures of the game package of that day added which the bucket did not
+have (`clean_0.1.3/hot_update/increment_20261231/`, the folder is named after the day, the package does not
+say its version). 39 more differ from the older files in their bytes only and were left out. The package has
+no sound the bucket lacks. The site uses one of the 71, the photo of Yuri.
 
 Most other pictures there are already on the site in a lighter format (the 2560x1080 scenes
 are 3 MB as PNG and 100 KB as WebP), so nothing in use was replaced.
@@ -202,8 +207,10 @@ Other asset scripts:
    `Opray_*.wav` files, which are copies of `voice/`.
 3. **No file in the bucket** (all 14,733 objects compared with every empty picture slot on
    2026-12-29): furniture; the splash art of 5009 (a story figure stands in for it) and 5008 (figure
-   only); any picture of 4007, 4008 and 4009; any art of the Tidemarks 300701, 500701, 500801, 500901,
-   501001 and 501101; the skill icons and Reconstruction cuts of 4009 and 5009; the icons of 18 recipes
+   only); any picture of 4007, 4008, 4009 and 5012; the splash art of 3008 (his photo, `head/Yuri.webp` and an
+   unused Live2D model are there); any art of the Tidemarks 300701, 500701, 500801, 500901,
+   501001, 501101 and 501201; the skill icons and Reconstruction cuts of 3008, 4009, 5009 and 5012; the icon of
+   the speed bump of the tower defense (`TollStrip`); the icons of 18 recipes
    and 280 items, 48 of them in the game (materials, boxes, blueprints, medicine, equipment, most food); the pictures of
    the enemies 1001, 2014, 3001, 3005 and 3009.
 4. **Pictures nothing in the data points to**: 14 of the 16 dishes `icon_cook_*`. No table says which
