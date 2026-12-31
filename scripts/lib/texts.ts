@@ -41,19 +41,14 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
     const text = zhMap.get(key);
     if (text?.includes(from)) zhMap.set(key, text.replace(from, to));
   }
-  // The official artwork calls the Tidemark of Coviello (501001) 迷声夜袭 (picture sent by the owner,
-  // 2026-12-30). The text map had 捆绑销售 then and has 惊魂玩具屋 since the export of 2026-12-31.
-  const WORKING_TITLE = /捆绑销售|惊魂玩具屋/g;
-  const officialTitle = (text: string) => text.replace(WORKING_TITLE, '迷声夜袭');
-  for (const [key, zh] of zhMap) if (/[._](?:501001|501002|265010|Gacha5StarHeroDes21)$/.test(key)) zhMap.set(key, officialTitle(zh));
 
   // The item dump carries the old names; rename its rows so they still match their
   // game-table rows (and so their reviewed translations).
   const itemRows = readJson<{ id: number; type: string; name: string; description?: string }[]>(itemFile);
   const renamed = new Map(later.filter(([key, text]) => !superseded.has(key) && zhObject[key] && zhObject[key] !== text.zh).map(([key, text]) => [`${key.split('.').at(-1)}|${zhObject[key]}`, text.zh]));
   for (const row of itemRows) {
-    row.name = officialTitle(renamed.get(`${row.id}|${row.name}`) ?? row.name);
-    if (typeof row.description === 'string') row.description = officialTitle(row.description).replace(/共鸣等级。$/, '重构等级。');
+    row.name = renamed.get(`${row.id}|${row.name}`) ?? row.name;
+    if (typeof row.description === 'string') row.description = row.description.replace(/共鸣等级。$/, '重构等级。');
   }
 
   const crowdinFileMap = readJson(path.join(ROOT, 'data', 'crowdin', 'file-map.json'));
