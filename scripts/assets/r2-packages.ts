@@ -7,36 +7,49 @@
  * into a section of data/assets/media-registry.json: cut-out pictures (Sprite/), or
  * whole textures where `kind` says so. They fill names that have
  * no picture yet; a file in the bucket's own folders (icons/, roles/, ...)
- * always comes first, as those are the same pictures in a lighter format.
+ * always comes first, as those are the same pictures in a lighter format. Of a name that
+ * several packages hold, the file of the latest one is taken (packageAge).
  */
 const PACKAGE = /^((?:clean|backfill|resources)_[^/]+)\//;
 const PICTURE = /\/(?:bundles|assets_from_serialized)\/(.+)\/(Sprite|Texture2D)\/([^/]+)$/;
 
-const PICKS: { folder: string; file: RegExp; section: string; kind?: string }[] = [
+/** `until`: date of the last package whose file of this name is the picture meant. */
+const PICKS: { folder: string; file: RegExp; section: string; kind?: string; until?: number }[] = [
+  // Everything the game keeps an icon for: the items of the tables (Goods.Icon, Box.Icon, ...) and
+  // those the texts alone name (ITEM_ICON in items.ts).
+  { folder: 'commonart_assets_assets/remote/sprite/itemicon', file: /^[\w-]+\.png$/, section: 'icons' },
+  // Signs of the Tidemarks' own talents (HeroTalentNode.Icon), and the skills of the characters who
+  // are in the texts alone (upcoming.ts).
+  {
+    folder: 'commonart_assets_assets/remote/sprite/skill/skillicon',
+    file: /^(?:(?:Andoni|Fang|Heming|Igna|Joshua|Laimont|Liufeng|Oday|Rydon|Sacador|Scorpion|Serval)Sub1|SkillIcon_(?:F|Yuri|WuyuanLuo|Farrar)_(?:Attack_[12]|Ultimate_[1-6]))\.png$/,
+    section: 'icons'
+  },
   // Class talents (HeroTalentNode.Icon).
   { folder: 'window-herolist_assets_all', file: /^Trait_Icon_\w+\.png$/, section: 'icons' },
-  // Currencies (Res.Icon).
-  { folder: 'ui-sprite-common_assets_all', file: /^(?:cree|psyche)\.png$/, section: 'icons' },
-  // Scarlet Crystal (Res.Icon), Everlight Key and first archive (Goods.Icon): the folder has no name.
-  { folder: '3959510e7aaa9e74a8515b15b7e57c45', file: /^(?:coralite|classic_calling_card|archives_tier1)\.png$/, section: 'icons' },
-  // The phone's own signs for the items used on it (PHONE_ICON in items.ts).
-  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat', file: /^icon_pc_(?:supply|dice|mind|trace|calendar|letter)\.png$/, section: 'icons' },
-  // The two dishes whose file is called what the dish is (DISH_ICON in items.ts).
-  { folder: 'ui-sprite_assets_assets/remote/sprite/avg', file: /^icon_cook_(?:fish_and_fries|seafood_pot)\.png$/, section: 'icons' },
-  // Gifts, named by item ID.
-  { folder: 'ui-sprite_assets_assets/remote/sprite/avg', file: /^item_82\d{4}\.png$/, section: 'icons' },
   // Abyss supports (Buff.Icon) and the route's picture (Tower.Banner).
   { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/abyss', file: /^AbyssBuff_9\d{4}\.png$/, section: 'icons' },
   { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/abyss', file: /^AbyssTower_1001\.png$/, section: 'scenes' },
   // Resource dungeons (ResDungeon.BannerIcon).
   { folder: 'window-stage_assets_all', file: /^ResDungeonBanner_\d{4}\.png$/, section: 'scenes' },
-  { folder: 'spritemonster_assets_assets/remote/sprite/mosterheadicon', file: /^Monster_Square_Head_Coviello\.png$/, section: 'head' },
-  { folder: 'sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist', file: /^Skin_List_(?:KPW-3|RTW-5|Ricochet)Sub1_1\.png$/, section: 'skins' },
+  // Heads of the enemies: one the tables ask for, and those the texts alone name (HEAD_NAME in enemies.ts).
+  {
+    folder: 'spritemonster_assets_assets/remote/sprite/mosterheadicon',
+    file: /^Monster_Square_Head_(?:Coviello|lazhuguai|Pumpkin|Fennu|Xqyz|(?:Tideng|Pianzi|Guishen|NovaOfficer|Yanjiuyuan|Wuran)_AI|(?:StoneMan|GoldToad|Lantern|HotPot|HeixinTanfan|Ditoushe|Liexi|Aoman|Landuo)_placeholder)\.png$/,
+    section: 'head'
+  },
+  { folder: 'sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist', file: /^Skin_List_(?:(?:KPW-3|RTW-5|Ricochet)Sub1|F|Yuri|Farrar)_1\.png$/, section: 'skins' },
+  // Backgrounds of the story chapters (AVG_SCENE_… and CG of story-scripts.ts).
+  {
+    folder: 'ui-sprite_assets_assets/remote/sprite/avg',
+    file: /^(?:AVG_SCENE_(?:013_NIGHT|04[1-36-9]|94[356]|WHITE)|avg_cg_0(?:11|20|30))\.png$/i,
+    section: 'scenes'
+  },
   // Square portraits. The package holds a round and a square file of each under
   // one name, told apart only by a number; these are the square ones.
   {
     folder: 'sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy',
-    file: /^Role_List2_(?:KPW-3Sub1_1|RTW-5Sub1_1|RicochetSub1_1_-1007056053708988529|FavorAXE_1_4417176335275382578|FavorMikololo_1_-1863602403834177145)\.png$/,
+    file: /^Role_List2_(?:KPW-3Sub1_1|RTW-5Sub1_1|RicochetSub1_1_-1007056053708988529|F_1_-6530273417851102292|Yuri_1_-1568596914912417362|Farrar_1|FarrarSub1_1|FavorAXE_1_4417176335275382578|FavorMikololo_1_-1863602403834177145)\.png$/,
     section: 'roles'
   },
   // Emblem of a stage chapter (StageChapter.ChaperIcon).
@@ -80,8 +93,8 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string }[] 
     file: /^farewell_photo_(?:AXE|Andoni|Coviello|Fang|Heming|Joshua|Liufeng|Oday|Opray|Ricochet|Sacador|Scorpion|Serval|Severin|Yuri)\.png$/,
     section: 'photos'
   },
-  // Story figures of the two characters to come (upcoming.ts).
-  { folder: 'commonart_assets_assets/remote/spineasset/tachiespine', file: /^Tachie_(?:Cangqi|LuWuyuan)\.png$/, section: 'tachie', kind: 'Texture2D' },
+  // Story figures of two characters (upcoming.ts). Later packages have a sheet of loose parts under the second name.
+  { folder: 'commonart_assets_assets/remote/spineasset/tachiespine', file: /^Tachie_(?:Cangqi|LuWuyuan)\.png$/, section: 'tachie', kind: 'Texture2D', until: 20261204 },
   // Laimont's Kitchen: what goes into the dishes, done to the right point, and the five stations.
   {
     folder: 'window-lemonkitchenai_assets_all',
@@ -95,11 +108,16 @@ export function packageOf(key: string) {
   return key.match(PACKAGE)?.[1] ?? null;
 }
 
+/** Date of the package a key belongs to (…/increment_20261204/…); 0 for the one the app was installed with. */
+export function packageAge(key: string) {
+  return Number(key.match(/\/(?:increment|full)_(\d{8})\//)?.[1] ?? 0);
+}
+
 /** Library section and game name of a package file the site uses, or null. */
 export function packagePick(key: string) {
   if (!packageOf(key)) return null;
   const [, folder, kind, file] = key.match(PICTURE) ?? [];
-  const pick = folder && PICKS.find((entry) => entry.folder === folder && (entry.kind ?? 'Sprite') === kind && entry.file.test(file!));
+  const pick = folder && PICKS.find((entry) => entry.folder === folder && (entry.kind ?? 'Sprite') === kind && entry.file.test(file!) && packageAge(key) <= (entry.until ?? Infinity));
   return pick ? { section: pick.section, name: file!.replace(/(?:_-?\d{15,})?\.png$/, '') } : null;
 }
 

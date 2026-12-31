@@ -86,7 +86,7 @@ function main() {
   const profileOf = loadProfiles(ROOT);
   const { splashCount, splashForBase, mediaSrc, iconSrc, avatarSrc, castSrc, skillIconSrc, voiceSrc } = loadArt(ROOT);
 
-  const { written, upcoming } = buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase });
+  const { written, upcoming } = buildUpcoming({ tableData, zhMap, gameText, mediaSrc, iconSrc, voiceSrc, profileOf, splashForBase });
   const { tidemarks, tidemarkById } = buildTidemarks({ tableData, gameText, heroById, heroName, iconSrc, splashForBase, written });
 
   // A character's Notes (Hero.SameItemIDs), a Tidemark's Echo (26RNNN -> Tidemark

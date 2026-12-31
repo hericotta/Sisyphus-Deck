@@ -34,7 +34,7 @@ test('items use the names of the text map, in every language', () => {
       assert.equal(item.name[locale], plainText(text, locale), `${item.id} ${locale}`);
     }
   }
-  assert.equal(inGame.get(220004).name.vi, 'Huy Chương Thành Lũy Cao Cấp');
+  assert.equal(inGame.get(220004).name.vi, 'Huy Chương Thủ Hộ Cao Cấp');
 });
 
 test('every Goods, currency, box and guild supply with a name is one item', () => {

@@ -2,8 +2,9 @@
  * Characters and Tidemarks the text map names and no table holds. One whose skills or effect are
  * written stands in the lists with the others (`written`); one with a name only is still to come.
  */
-import { splashBase } from '../art.ts';
+import { splashBase, type Splash } from '../art.ts';
 import type { Needs } from '../types.ts';
+import { clipOf } from '../voices.ts';
 
 /**
  * Their figure in the story, Tachie_{name}. The sheet of Lu Wuyuan holds a second, hornless copy in
@@ -17,9 +18,10 @@ const FIGURE: Record<number, { name: string; w: number; h: number; share: number
 
 /** The name of a character in the keys of the battle texts (Name…_Attack_1, Des…_Ultimate_3). */
 const BATTLE_NAME: Record<number, string> = { 3008: 'Yuri', 4009: 'F', 5009: 'WuyuanLuo', 5012: 'Farrar' };
-/** The name of a character in the files of the pictures, where one is there; art uploaded before the
-    character has a table row goes by the ID (r2-index.ts). */
-const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan', 5012: '5012' };
+/** The name of a character in the files of the voice lines, for those whose lines are shown. */
+const CLIP_NAME: Record<number, string> = { 3008: 'Yuri', 4009: 'F.' };
+/** The name of a character in the files of the pictures, where it is another one. */
+const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan' };
 /**
  * Whose Tidemark it is: the banner texts say it of 500901 and 501101 (Gacha.Gacha5StarHeroDes23,
  * …25), the Echoes 265009–265012 of all four, numbered like the Notes of their characters.
@@ -38,7 +40,9 @@ const SKILLS: ['normal' | 'skill' | 'ultimate', number | null, string][] = [
 const TALENT_NODES = [115, 125];
 const EFFECT_TIERS = [0, 1, 2, 3, 4, 5];
 
-export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase }: Needs<'tableData' | 'zhMap' | 'gameText' | 'mediaSrc' | 'profileOf' | 'splashForBase'>) {
+export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, iconSrc, voiceSrc, profileOf, splashForBase }: Needs<
+  'tableData' | 'zhMap' | 'gameText' | 'mediaSrc' | 'iconSrc' | 'voiceSrc' | 'profileOf' | 'splashForBase'
+>) {
   const { Hero: heroRows, SubCard: subCardRows } = tableData;
   // Characters and Tidemarks whose IDs carry textmap entries (Heroname.{id} /
   // SubCardName.{id}) but have no Hero / SubCard row in this beta. Only their
@@ -72,7 +76,9 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
       zhMap.has(nameKey) && zhMap.has(textKey) ? { name: gameText(nameKey), description: gameText(textKey) } : null;
     const skillsOf = (id: number) => SKILLS.flatMap(([slot, tier, key]) => {
       const text = texts(`Name${BATTLE_NAME[id]}_${key}`, `Des${BATTLE_NAME[id]}_${key}`);
-      return text ? [{ slot, tier, dataName: `${BATTLE_NAME[id]}_${key}`, ...text }] : [];
+      // Yuri and Farrar have one icon for the Ultimate and all it grows into, as released characters do.
+      const icon = iconSrc(`SkillIcon_${BATTLE_NAME[id]}_${key}`) ?? (tier ? iconSrc(`SkillIcon_${BATTLE_NAME[id]}_Ultimate_1`) : null);
+      return text ? [{ slot, tier, dataName: `${BATTLE_NAME[id]}_${key}`, iconSrc: icon, ...text }] : [];
     });
     const talentsOf = (id: number) =>
       TALENT_NODES.flatMap((node) => {
@@ -80,17 +86,17 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         return text ? [{ id: Number(`${id}${node}`), slot: node % 100, ...text }] : [];
       });
     // Lines and records are numbered as for a released character: HeroStory.{id}_{level}, read at that
-    // level of affinity, and VoiceName / VoiceDes.{id}{01…}. The clips are not there yet. The lines of
-    // F. and Yuri are shown; those of Luo Wuyuan (5009) and Farrar (5012) have not been added.
+    // level of affinity, and VoiceName / VoiceDes.{id}{01…}; the clips go by the same numbers
+    // (clipOf in voices.ts). The lines of F. and Yuri are shown; those of Luo Wuyuan (5009) and Farrar (5012) have not been added.
     const chaptersOf = (id: number) =>
       [2, 3, 4, 5, 6].flatMap((level) => {
         const text = texts(`HeroStoryTitle.${level}`, `HeroStory.${id}_${level}`);
         return text ? [{ level, title: text.name, text: text.description }] : [];
       });
     const voicesOf = (id: number) =>
-      Array.from({ length: [4009, 3008].includes(id) ? 99 : 0 }, (_, at) => id * 100 + at + 1).flatMap((line) => {
+      Array.from({ length: CLIP_NAME[id] ? 99 : 0 }, (_, at) => id * 100 + at + 1).flatMap((line) => {
         const text = texts(`VoiceName.${line}`, `VoiceDes.${line}`);
-        return text ? [{ ID: line, HeroID: id, VoiceName: `VoiceName.${line}`, VoiceDes: `VoiceDes.${line}`, ...text, audioSrc: null }] : [];
+        return text ? [{ ID: line, HeroID: id, VoiceName: `VoiceName.${line}`, VoiceDes: `VoiceDes.${line}`, ...text, audioSrc: voiceSrc(clipOf(line, CLIP_NAME[id])) }] : [];
       });
     const figureOf = (id: number) => {
       const { name, ...box } = FIGURE[id] ?? {};
@@ -99,6 +105,14 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
     };
     const heroSeen = { des: releasedText('HeroDes', heroIds), info: releasedText('Heroinfo', heroIds), story: releasedText('HeroStory', heroIds) };
     const pictureName = (id: number) => splashBase(heroRows.find((row) => row.ID === id)?.DataName) ?? PICTURE_NAME[id] ?? BATTLE_NAME[id] ?? String(id);
+    // Splash art uploaded before the character has a table row goes by the ID (r2-index.ts), the
+    // pictures of the game by one of two names.
+    const picturesOf = (id: number) => {
+      const named = splashForBase(pictureName(id));
+      const found = [splashForBase(String(id)), named, splashForBase(BATTLE_NAME[id] ?? null)];
+      const best = (Object.keys(named) as (keyof Splash)[]).map((key) => [key, found.find((art) => art[key])?.[key] ?? null]);
+      return { ...(Object.fromEntries(best) as Splash), base: named.base };
+    };
     const characters = idsFor(/^Heroname\.(\d{4})$/, heroIds).map((id) => {
       const { rows: profile, birthday } = profileOf(id, ownInfo(id), null);
       return {
@@ -117,7 +131,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         voices: voicesOf(id),
         skills: skillsOf(id),
         talents: talentsOf(id),
-        assets: { ...splashForBase(pictureName(id)), figure: figureOf(id) }
+        assets: { ...picturesOf(id), figure: figureOf(id) }
       };
     });
     const subSeen = { des: releasedText('SubCardDes', subIds), info: new Set<string>(), story: releasedText('SubCardStory', subIds) };
@@ -138,7 +152,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         info: info && info.zh !== name.zh ? info : null,
         story: field(`SubCardStory.${id}`, subSeen.story),
         equipDesc: EFFECT_TIERS.filter((tier) => zhMap.has(`SubCardEquipDesc.${id}_${tier}`)).map((tier) => ({ tier, value: gameText(`SubCardEquipDesc.${id}_${tier}`) })),
-        assets: splashForBase(owner ? pictureName(owner) : String(id))
+        assets: owner ? picturesOf(owner) : splashForBase(String(id))
       };
     });
     return { characters, tidemarks };

@@ -51,9 +51,10 @@ export function buildLife({ tableData, zhMap, mediaSrc, iconSrc, textOrNull }: N
     };
   });
   // Furniture the tables do not have yet: UI.Dorm.Furniture.{id}. 31xx is the Victorian set (theme 5), as its texts say.
+  // The names under 1xxx and 2xxx are of an earlier draft: the game has no picture of them.
   const listed = new Set(tableData.Furniture.map((row) => row.Name));
   const newFurniture = [...zhMap.keys()]
-    .flatMap((key) => (listed.has(key) ? [] : Number(/^UI\.Dorm\.Furniture\.(3\d{3})\.Name$/.exec(key)?.[1]) || []))
+    .flatMap((key) => (listed.has(key) ? [] : Number(/^UI\.Dorm\.Furniture\.((?:3|6|18)\d{3})\.Name$/.exec(key)?.[1]) || []))
     .sort((a, b) => a - b);
   const life = {
     plants: gatherRows.filter((row) => row.Type === 1).map(gatherObject),
@@ -69,15 +70,17 @@ export function buildLife({ tableData, zhMap, mediaSrc, iconSrc, textOrNull }: N
         description: textOrNull(row.Desc),
         category: textOrNull(furnitureCategoryById.get(row.Category)?.Name),
         theme: textOrNull(furnitureThemeById.get(row.ThemeID)?.Name),
-        size: [row.SizeX, row.SizeY]
+        size: [row.SizeX, row.SizeY],
+        iconSrc: mediaSrc('icons', `fur_${row.ID}`)
       })),
       ...newFurniture.map((id) => ({
         id,
         name: textOrNull(`UI.Dorm.Furniture.${id}.Name`),
         description: textOrNull(`UI.Dorm.Furniture.${id}.Desc`),
         category: null,
-        theme: id > 3100 ? textOrNull('UI.Dorm.Theme.5.Name') : null,
-        size: null
+        theme: id > 3100 && id < 3200 ? textOrNull('UI.Dorm.Theme.5.Name') : null,
+        size: null,
+        iconSrc: mediaSrc('icons', `fur_${id}`)
       }))
     ]
   };

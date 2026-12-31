@@ -116,7 +116,7 @@ When a slot has both a PNG and a WebP, the PNG is used.
 | `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 735 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
 | `media-registry.json` | sections: `icons` 327, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 93, `cg` 19, `skins` 49, `tachie` 18, `photos` 23, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 275, `ui` 287 |
-| `card-focus.json` | face boxes the card crops are framed by: heroes 23, tidemarks 16, story figures 2 |
+| `card-focus.json` | face boxes the card crops are framed by: heroes 25, tidemarks 16, story figures 1 |
 
 `scripts/build-data.ts` copies registry URLs into each entity's `assets` (R2 URLs
 only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` exists,
@@ -141,10 +141,29 @@ names of the bucket: a column such as `ShipCabin.Bg` or `ResDungeon.Background` 
 Pictures no table, text or story script names (menu parts, effects, scenery of the mini-games)
 stay unused.
 
+Where several packages hold a file of one name, the site takes the one of the latest package
+(`packageAge`, from the date in `increment_YYYYMMDD` or `full_YYYYMMDD`). A pick with `until` stops at
+the package of that day: later ones have something else under the name.
+
 On 2026-12-31 the owner had the 71 pictures of the game package of that day added which the bucket did not
 have (`clean_0.1.3/hot_update/increment_20261231/`, the folder is named after the day, the package does not
 say its version). 39 more differ from the older files in their bytes only and were left out. The package has
 no sound the bucket lacks. The site uses one of the 71, the photo of Yuri.
+
+Later that day the owner supplied the full package of version 0.1.3 and asked for all of it to be put on
+the bucket. Only what the bucket did not have was added, under `clean_0.1.3/hot_update/full_20261231/`
+(pictures, sounds, and the game's data objects as JSON) and `spine/` (new skeletons with their atlas and
+sheets); nothing was replaced. Left out:
+
+- the program library of the game (`Assembly-CSharp.dll`): its makers forbid passing it on;
+- suggestive art and voice lines of characters who look like children: the outfit scenes of the
+  Tidemarks 500101, 500201, 500901, 501001, 501101 and 501201, two posters and the crops made of them.
+  Do not add them later either;
+- objects the unpacking tool could not read (24).
+
+The package has no server tables, so `data/source/game-tables` is unchanged. The full-body art and the
+animation of F. (`4009_*.webp`) and Yuri (`3008_*.webp`) and the animation of Farrar (`5012_idle.webp`)
+are drawn from their skeletons (`Tachie_F`, `Tachie_Yuri`, `Tachie_Farrar`, animation `idle`).
 
 Most other pictures there are already on the site in a lighter format (the 2560x1080 scenes
 are 3 MB as PNG and 100 KB as WebP), so nothing in use was replaced.
@@ -205,18 +224,15 @@ Other asset scripts:
    their own licences); `textures3d/` and `fx/` have no use on the site.
 2. **`unmapped` 735**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
    `Opray_*.wav` files, which are copies of `voice/`.
-3. **No file in the bucket** (all 14,733 objects compared with every empty picture slot on
-   2026-12-29): furniture; the splash art of 5009 (a story figure stands in for it) and 5008 (figure
-   only); any picture of 4007, 4008 and 4009; of 5012 everything but the full-body art (`5012_FullArt-T.webp`, cut out from
-   the picture with a black background the owner supplied on 2026-12-31); the splash art of 3008 (his photo, `head/Yuri.webp` and an
-   unused Live2D model are there); any art of the Tidemarks 300701, 500701, 500801, 500901,
-   501001, 501101 and 501201; the skill icons and Reconstruction cuts of 3008, 4009, 5009 and 5012; the icon of
-   the speed bump of the tower defense (`TollStrip`); the icons of 18 recipes
-   and 280 items, 48 of them in the game (materials, boxes, blueprints, medicine, equipment, most food); the pictures of
-   the enemies 1001, 2014, 3001, 3005 and 3009.
-4. **Pictures nothing in the data points to**: 14 of the 16 dishes `icon_cook_*`. No table says which
-   dish each belongs to; only `fish_and_fries` and `seafood_pot` are called what the dish is. The
-   same goes for `icon_personalskills_*` (the life skills have no names in the table).
+3. **No file in the bucket** (every empty picture slot compared with the package of 2026-12-31): the
+   splash art of 5009 (a story figure stands in for it); the art of the Tidemarks 500901, 501001 and
+   501101, and of 501201 everything but the portrait (left out on purpose, see above); the
+   Reconstruction cuts of 5012 (`synergy_5012_*`); the icon of the speed bump of the tower defense
+   (`TollStrip`); the icons of 90 items, most of them blueprints and enhancement
+   stones that are not in the game yet; the heads of the enemies 1021, 3112, 3113 and 3128.
+4. **Icons without a table**: items that only the texts name have no `Icon` column. `ITEM_ICON` in
+   `scripts/lib/items.ts` gives them the file of the same kind and tier, and only where that is certain.
+   The signs `icon_personalskills_*` stay unused (the life skills have no names in the table).
 5. **Stale docs**: older layout paths (`characters/static_splashart/…`,
    `tidemarks/static_splashart_tm/…`, `skills/{basic_attack,skill,ultimate}/…`) no
    longer match the bucket; the live bucket is flat-key (see §Live bucket inventory).

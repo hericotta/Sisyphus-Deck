@@ -33,8 +33,7 @@ export function buildRecipes({ tableData, zhMap, gameText, mediaSrc, iconSrc, it
       comment: recipe.Comment || null,
       // The one medical recipe (LifeSkillType 5) pays crafting EXP like the crafting ones.
       group: recipeGroup(recipe.LifeSkillType === 3 ? 'cooking' : 'crafting'),
-      // The gifts' recipes name a picture the bucket has only as the gift's own (item_82xxxx).
-      iconSrc: iconSrc(recipe.Icon) ?? rewards.find((reward) => reward.name?.zh === name.zh)?.iconSrc ?? null,
+      iconSrc: iconSrc(recipe.Icon),
       rareLevel: recipe.RareLevel ?? null,
       building: craftBuilding.get(recipe.Building) ?? null,
       timeCost: recipe.Timecost ?? null,

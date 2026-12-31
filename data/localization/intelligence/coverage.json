@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T13:25:24.851Z",
+  "generatedAt": "2026-12-31T16:26:10.216Z",
   "description": "Coverage evidence from the API registry, the committed XLIFF export and the pruned repository locale exports. Exports are not a live API read.",
   "inputs": {
     "languages": "data/localization/languages.json",
@@ -8,7 +8,7 @@
     "xliff": "data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff",
     "xliffSha256": "0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef",
     "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-    "textmapSha256": "d79587d7cd1291012d721679ab133d841f5eda573f2934ae9b5cd16faf74e7c1"
+    "textmapSha256": "7f4885ea751ffe8128239ffad395f7155d8df43ad70850553c84929c903394c4"
   },
   "api": {
     "projectId": 950551,

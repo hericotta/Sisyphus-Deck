@@ -27,6 +27,35 @@ export type Update = {
 
 export const announcements: Update[] = [
   {
+    id: 'thanks-shacui',
+    date: '2027-01-01',
+    title: {
+      vi: 'Lời cảm ơn gửi tới Shacui',
+      en: 'Thank you, Shacui',
+      ja: 'Shacuiさんへの感謝',
+      ru: 'Спасибо, Shacui',
+      zh: '鸣谢 Shacui'
+    },
+    text: [
+      {
+        vi: 'Sisyphus xin gửi lời cảm ơn chân thành tới Shacui vì những tư liệu về ZeroERA đã chia sẻ.',
+        en: 'Sisyphus sincerely thanks Shacui for the ZeroERA material they have shared.',
+        ja: 'ZeroERAの資料を共有してくださったShacuiさんに、心より感謝いたします。',
+        ru: 'Sisyphus искренне благодарит Shacui за материалы о ZeroERA.',
+        zh: 'Sisyphus 衷心感谢 Shacui 分享《赤潮：零纪元》的相关资料。'
+      }
+    ],
+    points: [
+      {
+        vi: 'Credit tư liệu: Shacui.',
+        en: 'Material credit: Shacui.',
+        ja: '資料のクレジット：Shacuiさん',
+        ru: 'Источник материалов: Shacui.',
+        zh: '资料来源：Shacui'
+      }
+    ]
+  },
+  {
     id: 'test-files',
     date: '2026-12-25',
     contact: true,
@@ -142,6 +171,55 @@ export const announcements: Update[] = [
 ];
 
 export const devlog: Update[] = [
+  {
+    id: 'new-art-icons-voices',
+    date: '2027-01-01',
+    title: {
+      vi: 'Thêm hình, giọng nói và nhạc từ bản game mới',
+      en: 'More art, voices and music from the new game version',
+      ja: '最新版のイラスト、ボイス、音楽を追加',
+      ru: 'Новые рисунки, голоса и музыка из свежей версии игры',
+      zh: '新增最新版本的立绘、语音与音乐'
+    },
+    points: [
+      {
+        vi: 'F. và Yuri đã có tranh toàn thân. Tranh của F., Yuri và Farrar có thêm bản động, kỹ năng của cả ba đều có biểu tượng.',
+        en: 'F. and Yuri have their full-body art. The art of F., Yuri and Farrar can be played as an animation, and the skills of all three have their icons.',
+        ja: 'F.とユーリの全身イラストを掲載しました。F.、ユーリ、ファラーのイラストは動く版でも見られ、3人のスキルにはアイコンが付きました。',
+        ru: 'У F. и Юрия появились рисунки в полный рост. Рисунки F., Юрия и Фаррара теперь есть и в анимированном виде, а у навыков всех троих — значки.',
+        zh: '新增F.与尤里的全身立绘。F.、尤里与法拉尔的立绘可切换为动态版本，三人的技能也都有了图标。'
+      },
+      {
+        vi: 'Nghe được 69 câu thoại trước đây chỉ có chữ: toàn bộ lời thoại của F., Yuri, Severin và thêm 11 câu của Mikololo.',
+        en: '69 voice lines that were text only can be heard now: every line of F., Yuri and Severin, and 11 more of Mikololo.',
+        ja: 'これまで文字だけだった69のボイスを再生できます。F.、ユーリ、セヴェリンは全セリフ、ミコロロは11のセリフが加わりました。',
+        ru: 'Теперь можно послушать 69 реплик, у которых был только текст: все реплики F., Юрия и Северина и ещё 11 реплик Микололо.',
+        zh: '69条原本只有文字的语音现在可以播放：F.、尤里与西维林的全部语音，以及米可洛洛的11条语音。'
+      },
+      {
+        vi: 'Thêm biểu tượng cho 201 vật phẩm, 18 công thức và 19 kẻ địch. Mọi món nội thất đều có hình, danh sách có thêm 18 món.',
+        en: '201 more items, 18 recipes and 19 enemies have their icons. Every piece of furniture has a picture, and 18 pieces are new to the list.',
+        ja: 'アイテム201種、レシピ18種、敵19体にアイコンを追加しました。家具はすべて画像付きになり、18点が新たに加わりました。',
+        ru: 'Значки получили ещё 201 предмет, 18 рецептов и 19 врагов. У всей мебели теперь есть изображения, а в списке прибавилось 18 предметов обстановки.',
+        zh: '新增201种道具、18个配方与19名敌人的图标。所有家具均已配图，并新收录18件家具。'
+      },
+      {
+        vi: 'Các chương của Sự Kiện Tân Xuân có cảnh nền và nhạc. Mục nhạc nền trong phần Cài đặt có thêm 26 bài.',
+        en: 'The chapters of the Spring Festival Event have their scenes and music. The background music in the settings has 26 more tracks.',
+        ja: '新春イベントの各章に背景と音楽が付きました。設定のBGMには26曲を追加しました。',
+        ru: 'У глав Праздника весны появились фоны и музыка. В настройках прибавилось 26 композиций фоновой музыки.',
+        zh: '新春活动的各章节已配上场景与音乐。设置中的背景音乐新增26首。'
+      },
+      {
+        vi: 'Kênh Chuyến Đầu Tự Chọn nay quay lẻ được, và chỉ lần quay mười lượt đầu tiên được giảm giá. Nguyên liệu của từng lớp đổi tên theo lớp, ví dụ "Huy Chương Sát Thương Sơ Cấp".',
+        en: 'The Maiden Voyage Selector Banner allows single pulls now, and only its first ten-pull is cheaper. The materials of each class are named after the class, such as "Basic Attack Sigil".',
+        ja: '「初航海セレクトスカウト」は単発でも引けるようになり、割引は初回の10連のみです。クラスごとの素材は「初級アタック徽章」のように、クラスの名前に変わりました。',
+        ru: 'На «Баннере первого плавания с выбором» теперь доступны одиночные попытки, а скидка действует только на первую десятку. Материалы классов названы по классам, например «Базовый знак атаки».',
+        zh: '“首航自选频段”现在可以单抽，折扣仅限首次十连。各职业的素材改以职业命名，例如“初级泯灭证章”。'
+      }
+    ],
+    link: { href: '/characters/4009', label: { vi: 'Xem F.', en: 'Open F.', ja: 'F.を見る', ru: 'Открыть F.', zh: '查看F.' } }
+  },
   {
     id: 'coviello-tidemark-new-name',
     date: '2026-12-31',

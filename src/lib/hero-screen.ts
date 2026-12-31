@@ -6,6 +6,7 @@
 import { R2_PUBLIC_BASE } from './assets';
 
 const LIST = 'backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite';
+const LATER_LIST = 'clean_0.1.3/hot_update/full_20261231/bundles/ui-sprite-herolist_assets_all/Sprite';
 const TREE = 'clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite';
 const FIGHT = 'clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/stagebattle/Sprite';
 const at = (folder: string, name: string) => `${R2_PUBLIC_BASE}/${folder}/${name}.png`;
@@ -184,7 +185,9 @@ export const SHARDS: Shard[] = [
     label: { x: 905, y: 965 }
   }
 ];
-export const shardCut = (heroId: number, cut: number) => at(LIST, `synergy_${heroId}_${cut}`);
+/** Characters whose cuts came with a later package than those of the others. */
+const CUT_LATER = new Set([3008, 4009, 5009]);
+export const shardCut = (heroId: number, cut: number) => at(CUT_LATER.has(heroId) ? LATER_LIST : LIST, `synergy_${heroId}_${cut}`);
 
 /** Loose splinters between the shards. */
 export const SPLINTERS = [

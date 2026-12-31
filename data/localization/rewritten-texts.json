@@ -2182,7 +2182,7 @@
       "en": "Psyche Recovery Reagent ×1"
     },
     "UI.LemonKitchen.Goods.Psyche.Desc": {
-      "zh": "回复精神力。",
+      "zh": "恢复精神力。",
       "vi": "Hồi phục Tinh Thần Lực.",
       "en": "Restores Psyche."
     },
@@ -7422,14 +7422,14 @@
       "en": "To thank the Navigator for all the hard work: remember to claim your reward every day for 3 days~ Today's reward is Farrar + Archived Records · Lv. 1 ×20 + Cree ×100,000."
     },
     "BoxDes.280": {
-      "zh": "领航者，又见面啦~今天的奖励是精神力恢复试剂×2+高级希望之种×20+初级利刃证章×15。",
-      "vi": "Người Dẫn Lối, lại gặp nhau rồi~ Phần thưởng hôm nay là Thuốc Hồi Phục Tinh Thần Lực ×2 + Hạt Giống Hy Vọng Cao Cấp ×20 + Huy Chương Lưỡi Sắc Sơ Cấp ×15.",
-      "en": "Navigator, we meet again~ Today's reward is Psyche Recovery Reagent ×2 + Advanced Seed of Hope ×20 + Basic Blade Sigil ×15."
+      "zh": "领航者，又见面啦~今天的奖励是精神力恢复试剂×2+高级希望之种×20+初级泯灭证章×15。",
+      "vi": "Người Dẫn Lối, lại gặp nhau rồi~ Phần thưởng hôm nay là Thuốc Hồi Phục Tinh Thần Lực ×2 + Hạt Giống Hy Vọng Cao Cấp ×20 + Huy Chương Sát Thương Sơ Cấp ×15.",
+      "en": "Navigator, we meet again~ Today's reward is Psyche Recovery Reagent ×2 + Advanced Seed of Hope ×20 + Basic Attack Sigil ×15."
     },
     "BoxDes.281": {
-      "zh": "之后也要继续努力哦！今天的奖励是精神力恢复试剂×2+中级心意礼盒×1+中级利攻试体×9。",
-      "vi": "Sau này cũng phải tiếp tục cố gắng nhé! Phần thưởng hôm nay là Thuốc Hồi Phục Tinh Thần Lực ×2 + Hộp Quà Tâm Ý Trung Cấp ×1 + Mẫu Thử Tấn Công Trung Cấp ×9.",
-      "en": "Keep up the good work from here on too! Today's reward is Psyche Recovery Reagent ×2 + Intermediate Heartfelt Gift Box ×1 + Intermediate Assault Sample ×9."
+      "zh": "之后也要继续努力哦！今天的奖励是精神力恢复试剂×2+中级心意礼盒×1+中级泯灭试体×9。",
+      "vi": "Sau này cũng phải tiếp tục cố gắng nhé! Phần thưởng hôm nay là Thuốc Hồi Phục Tinh Thần Lực ×2 + Hộp Quà Tâm Ý Trung Cấp ×1 + Mẫu Thử Sát Thương Trung Cấp ×9.",
+      "en": "Keep up the good work from here on too! Today's reward is Psyche Recovery Reagent ×2 + Intermediate Heartfelt Gift Box ×1 + Intermediate Attack Sample ×9."
     },
     "BoxDes.232": {
       "zh": "可自选兑换1个中级天赋试体。",
@@ -9987,9 +9987,9 @@
       "en": "Intermediate Breakthrough Supply Set"
     },
     "BoxDes.293": {
-      "zh": "打开后获得中级坚壁证章、中级利刃证章、中级协助证章，以及它们各自的两种中级突破素材，各1个，共9件。",
-      "vi": "Mở ra để nhận Huy Chương Thành Lũy Trung Cấp, Huy Chương Lưỡi Sắc Trung Cấp, Huy Chương Hỗ Trợ Trung Cấp cùng hai loại nguyên liệu Đột Phá trung cấp của mỗi nhóm, mỗi thứ 1 món, tổng cộng 9 món.",
-      "en": "Open to receive an Intermediate Bulwark Sigil, an Intermediate Blade Sigil and an Intermediate Support Sigil, plus the two intermediate Breakthrough materials of each kind: 1 of each, 9 items in all."
+      "zh": "打开后获得中级铁卫证章、中级泯灭证章、中级谐律证章，以及它们各自的两种中级突破素材，各1个，共9件。",
+      "vi": "Mở ra để nhận Huy Chương Thủ Hộ Trung Cấp, Huy Chương Sát Thương Trung Cấp, Huy Chương Hỗ Trợ Trung Cấp cùng hai loại nguyên liệu Đột Phá trung cấp của mỗi nhóm, mỗi thứ 1 món, tổng cộng 9 món.",
+      "en": "Open to receive an Intermediate Defense Sigil, an Intermediate Attack Sigil and an Intermediate Support Sigil, plus the two intermediate Breakthrough materials of each kind: 1 of each, 9 items in all."
     },
     "StageDes.1003": {
       "zh": "齐零大楼警报大作，有人闯了进来。追上那个狼耳少年！",
@@ -10292,9 +10292,9 @@
       "en": "Clear the Abyss · Shallow Survey 08"
     },
     "Gacha.GachaDescription20": {
-      "zh": "【新手池·首航自选频段】消耗恒光密钥，只能十连（每次十连七折，消耗7把），共可联络50次；可获得5★/4★/3★的失序者和汐痕，概率同常驻池（5★基础概率2.4%；4★基础概率18.5%，每10抽必出4★及以上）。本池保底单独计算，不与常驻池共享。累计联络50次后，可从萨卡多、利齿、零、蝎、弹痕、西维林、AXE、科维耶洛中任选1名5★失序者（限1次）。每次联络还会额外获得：抽到失序者时，3★/4★/5★分别得15琉光火树/3幻海水晶/15幻海水晶（该失序者已满星后改为25/6/35）；抽到汐痕时固定得15琉光火树/3幻海水晶/15幻海水晶。联络满50次并完成自选后本池关闭，开放常驻池「恒光频段」。",
-      "vi": "[Kênh tân thủ · Kênh Chuyến Đầu Tự Chọn] Dùng Chìa Khóa Hằng Quang, chỉ liên lạc được theo lượt 10 (mỗi lượt 10 giảm còn 70%, tốn 7 chìa), tổng cộng được 50 lượt. Có thể nhận Kẻ Dị Biệt và Vết Triều 5★/4★/3★, tỷ lệ giống kênh thường trực (5★ cơ bản 2,4%; 4★ cơ bản 18,5%, mỗi 10 lượt chắc chắn có 4★ trở lên). Bảo hiểm của kênh này tính riêng, không dùng chung với kênh thường trực. Sau khi liên lạc đủ 50 lượt, bạn được chọn 1 Kẻ Dị Biệt 5★ trong số Sacador, Fang, Zero, Paracel, Ricochet, Severin, AXE, Coviello (chỉ 1 lần). Mỗi lượt còn nhận thêm: ra Kẻ Dị Biệt 3★/4★/5★ thì lần lượt được 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải (nếu người đó đã đầy sao thì là 25/6/35); ra Vết Triều thì luôn được 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải. Khi đủ 50 lượt và đã chọn xong, kênh này đóng lại và kênh thường trực \"Kênh Hằng Quang\" mở ra.",
-      "en": "[Beginner Banner · Maiden Voyage Selector Banner] Uses Everlight Keys and allows 10-pulls only (each at 30% off, for 7 keys), 50 pulls in all. You can obtain 5★/4★/3★ Outliers and Tidemarks at the same rates as the standard banner (base 5★ rate 2.4%; base 4★ rate 18.5%, with a 4★ or higher guaranteed every 10 pulls). The pity of this banner is counted separately and not shared with the standard banner. After 50 pulls you can choose 1 5★ Outlier from Sacador, Fang, Zero, Paracel, Ricochet, Severin, AXE and Coviello (1 time only). Each pull also gives: for a 3★/4★/5★ Outlier, 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals (25/6/35 once that Outlier is at full stars); for a Tidemark, always 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals. After 50 pulls and your choice, this banner closes and the standard \"Everlight Banner\" opens."
+      "zh": "【新手池·首航自选频段】消耗恒光密钥，可联络一次或联络十次（第一次联络十次七折，消耗7把），共可联络50次；可获得5★/4★/3★的失序者和汐痕，概率同常驻池（5★基础概率2.4%；4★基础概率18.5%，每10抽必出4★及以上）。本池保底单独计算，不与常驻池共享。累计联络50次后，可从萨卡多、利齿、零、蝎、弹痕、西维林、AXE、科维耶洛中任选1名5★失序者（限1次）。每次联络还会额外获得：抽到失序者时，3★/4★/5★分别得15琉光火树/3幻海水晶/15幻海水晶（该失序者已满星后改为25/6/35）；抽到汐痕时固定得15琉光火树/3幻海水晶/15幻海水晶。联络满50次并完成自选后本池关闭，开放常驻池「恒光频段」。",
+      "vi": "[Kênh tân thủ · Kênh Chuyến Đầu Tự Chọn] Dùng Chìa Khóa Hằng Quang, có thể liên lạc 1 lượt hoặc 10 lượt (lần liên lạc 10 lượt đầu tiên giảm còn 70%, tốn 7 chìa), tổng cộng được 50 lượt. Có thể nhận Kẻ Dị Biệt và Vết Triều 5★/4★/3★, tỷ lệ giống kênh thường trực (5★ cơ bản 2,4%; 4★ cơ bản 18,5%, mỗi 10 lượt chắc chắn có 4★ trở lên). Bảo hiểm của kênh này tính riêng, không dùng chung với kênh thường trực. Sau khi liên lạc đủ 50 lượt, bạn được chọn 1 Kẻ Dị Biệt 5★ trong số Sacador, Fang, Zero, Paracel, Ricochet, Severin, AXE, Coviello (chỉ 1 lần). Mỗi lượt còn nhận thêm: ra Kẻ Dị Biệt 3★/4★/5★ thì lần lượt được 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải (nếu người đó đã đầy sao thì là 25/6/35); ra Vết Triều thì luôn được 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải. Khi đủ 50 lượt và đã chọn xong, kênh này đóng lại và kênh thường trực \"Kênh Hằng Quang\" mở ra.",
+      "en": "[Beginner Banner · Maiden Voyage Selector Banner] Uses Everlight Keys, for single pulls or 10-pulls (the first 10-pull is at 30% off, for 7 keys), 50 pulls in all. You can obtain 5★/4★/3★ Outliers and Tidemarks at the same rates as the standard banner (base 5★ rate 2.4%; base 4★ rate 18.5%, with a 4★ or higher guaranteed every 10 pulls). The pity of this banner is counted separately and not shared with the standard banner. After 50 pulls you can choose 1 5★ Outlier from Sacador, Fang, Zero, Paracel, Ricochet, Severin, AXE and Coviello (1 time only). Each pull also gives: for a 3★/4★/5★ Outlier, 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals (25/6/35 once that Outlier is at full stars); for a Tidemark, always 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals. After 50 pulls and your choice, this banner closes and the standard \"Everlight Banner\" opens."
     },
     "UI.TDGame.LevelRules": {
       "zh": "击败怪物、打爆障碍物得金币 · 领航者剩余血量 ≥18 三星、≥10 两星",
@@ -11532,9 +11532,9 @@
       "en": "Christmas"
     },
     "SkinName.500902": {
-      "zh": "君临",
-      "vi": "Quân Lâm",
-      "en": "Reign"
+      "zh": "幕上春开",
+      "vi": "Xuân Nở Trên Màn",
+      "en": "Spring Blooms on the Curtain"
     },
     "UI.Abyss.V3.V3Cards.81b144": {
       "zh": "深渊极危",
@@ -12765,6 +12765,211 @@
       "zh": "每秒受到50点伤害，并且受到的法术伤害提高10%，持续10秒。",
       "vi": "Mỗi giây chịu 50 sát thương, Sát Thương Phép phải chịu tăng 10%, kéo dài 10 giây.",
       "en": "Takes 50 damage per second and 10% more Magic DMG for 10s."
+    },
+    "Material.220001": {
+      "zh": "初级铁卫证章",
+      "vi": "Huy Chương Thủ Hộ Sơ Cấp",
+      "en": "Basic Defense Sigil"
+    },
+    "Material.220004": {
+      "zh": "高级铁卫证章",
+      "vi": "Huy Chương Thủ Hộ Cao Cấp",
+      "en": "Advanced Defense Sigil"
+    },
+    "Material.220007": {
+      "zh": "初级泯灭证章",
+      "vi": "Huy Chương Sát Thương Sơ Cấp",
+      "en": "Basic Attack Sigil"
+    },
+    "Material.220010": {
+      "zh": "高级泯灭证章",
+      "vi": "Huy Chương Sát Thương Cao Cấp",
+      "en": "Advanced Attack Sigil"
+    },
+    "Material.220013": {
+      "zh": "初级谐律证章",
+      "vi": "Huy Chương Hỗ Trợ Sơ Cấp",
+      "en": "Basic Support Sigil"
+    },
+    "Material.220016": {
+      "zh": "高级谐律证章",
+      "vi": "Huy Chương Hỗ Trợ Cao Cấp",
+      "en": "Advanced Support Sigil"
+    },
+    "Material.310023": {
+      "zh": "高级泯灭试体",
+      "vi": "Mẫu Thử Sát Thương Cao Cấp",
+      "en": "Advanced Attack Sample"
+    },
+    "Material.310022": {
+      "zh": "中级泯灭试体",
+      "vi": "Mẫu Thử Sát Thương Trung Cấp",
+      "en": "Intermediate Attack Sample"
+    },
+    "Material.310021": {
+      "zh": "初级泯灭试体",
+      "vi": "Mẫu Thử Sát Thương Sơ Cấp",
+      "en": "Basic Attack Sample"
+    },
+    "Material.310013": {
+      "zh": "高级铁卫试体",
+      "vi": "Mẫu Thử Thủ Hộ Cao Cấp",
+      "en": "Advanced Defense Sample"
+    },
+    "Material.310012": {
+      "zh": "中级铁卫试体",
+      "vi": "Mẫu Thử Thủ Hộ Trung Cấp",
+      "en": "Intermediate Defense Sample"
+    },
+    "Material.310011": {
+      "zh": "初级铁卫试体",
+      "vi": "Mẫu Thử Thủ Hộ Sơ Cấp",
+      "en": "Basic Defense Sample"
+    },
+    "Material.310033": {
+      "zh": "高级谐律试体",
+      "vi": "Mẫu Thử Hỗ Trợ Cao Cấp",
+      "en": "Advanced Support Sample"
+    },
+    "Material.310032": {
+      "zh": "中级谐律试体",
+      "vi": "Mẫu Thử Hỗ Trợ Trung Cấp",
+      "en": "Intermediate Support Sample"
+    },
+    "Material.310031": {
+      "zh": "初级谐律试体",
+      "vi": "Mẫu Thử Hỗ Trợ Sơ Cấp",
+      "en": "Basic Support Sample"
+    },
+    "Material.220025": {
+      "zh": "中级铁卫证章",
+      "vi": "Huy Chương Thủ Hộ Trung Cấp",
+      "en": "Intermediate Defense Sigil"
+    },
+    "Material.220028": {
+      "zh": "中级泯灭证章",
+      "vi": "Huy Chương Sát Thương Trung Cấp",
+      "en": "Intermediate Attack Sigil"
+    },
+    "Material.220031": {
+      "zh": "中级谐律证章",
+      "vi": "Huy Chương Hỗ Trợ Trung Cấp",
+      "en": "Intermediate Support Sigil"
+    },
+    "BuffName.501201": {
+      "zh": "肃静",
+      "vi": "Im Lặng",
+      "en": "Silence"
+    },
+    "BuffDes.501201": {
+      "zh": "只能普攻，无法释放技能和大招。",
+      "vi": "Chỉ có thể Tấn Công Thường, không thể dùng Kỹ Năng và Tuyệt Kỹ.",
+      "en": "Can only use Normal Attacks; Skills and Ultimates cannot be used."
+    },
+    "UI.Dorm.EditMode": {
+      "zh": "摆放家具",
+      "vi": "Bày nội thất",
+      "en": "Place Furniture"
+    },
+    "UI.Item.GenericFurnitureDesc": {
+      "zh": "可在「布置宿舍」中摆放。",
+      "vi": "Có thể bày trong phần \"Bố trí ký túc xá\".",
+      "en": "Can be placed under \"Decorate Dorm\"."
+    },
+    "UI.BoardViewer.Remind.Energy": {
+      "zh": "精神力已满 {0}/{1}",
+      "vi": "Tinh Thần Lực đã đầy {0}/{1}",
+      "en": "Psyche full {0}/{1}"
+    },
+    "Guide.Tip.5005.1": {
+      "zh": "我们可以主动出击击败深海里的BOSS，这需要一个装置和领航者的精神力",
+      "vi": "Chúng ta có thể chủ động xuất kích đánh bại BOSS dưới biển sâu, muốn vậy cần có một thiết bị và Tinh Thần Lực của Người Dẫn Lối",
+      "en": "We can strike first and defeat the BOSS of the deep — it takes a device and some of the Navigator's Psyche"
+    },
+    "UI.SDeck.Reward.Play3": {
+      "zh": "每日对局 3 局：赤晶×50、基础提升匣×2、精神力恢复试剂×1",
+      "vi": "Chơi 3 trận mỗi ngày: Tinh Thể Đỏ ×50, Hộp Cường Hóa Cơ Bản ×2, Thuốc Hồi Phục Tinh Thần Lực ×1",
+      "en": "Play 3 matches daily: Scarlet Crystal ×50, Basic Enhancement Case ×2, Psyche Recovery Reagent ×1"
+    },
+    "UI.Dorm.Furniture.18001.Name": {
+      "zh": "舷窗折叠凳",
+      "vi": "Ghế Gấp Bên Cửa Sổ Mạn",
+      "en": "Porthole Folding Stool"
+    },
+    "UI.Dorm.Furniture.18001.Desc": {
+      "zh": "收起来只有一掌厚，舷窗边看星星刚好。",
+      "vi": "Gấp lại chỉ dày bằng một bàn tay, ngồi ngắm sao bên cửa sổ mạn là vừa đẹp.",
+      "en": "Folds down to the thickness of a palm. Just right for stargazing by the porthole."
+    },
+    "UI.Dorm.Furniture.18004.Name": {
+      "zh": "水培薄荷盆",
+      "vi": "Chậu Bạc Hà Thủy Canh",
+      "en": "Hydroponic Mint Pot"
+    },
+    "UI.Dorm.Furniture.18004.Desc": {
+      "zh": "生态舱分出来的一小株，闻着提神。",
+      "vi": "Một cây nhỏ tách từ khoang sinh thái, ngửi vào là tỉnh táo.",
+      "en": "A small sprig split off from the Eco-Cabin. One sniff wakes you right up."
+    },
+    "UI.Dorm.Furniture.18005.Name": {
+      "zh": "金属收纳格",
+      "vi": "Ngăn Chứa Đồ Kim Loại",
+      "en": "Metal Storage Cubby"
+    },
+    "UI.Dorm.Furniture.18005.Desc": {
+      "zh": "舰用标准件，螺丝刀就能装。",
+      "vi": "Linh kiện tiêu chuẩn trên tàu, có tua vít là lắp được.",
+      "en": "A standard ship part. All you need to put it up is a screwdriver."
+    },
+    "UI.Dorm.Furniture.18006.Name": {
+      "zh": "软垫坐墩",
+      "vi": "Ghế Đôn Bọc Đệm",
+      "en": "Cushioned Pouf"
+    },
+    "UI.Dorm.Furniture.18006.Desc": {
+      "zh": "随手一拖就能围坐聊天。",
+      "vi": "Tiện tay kéo lại là có chỗ ngồi quây quần trò chuyện.",
+      "en": "Drag a few over and you have a circle to sit and chat in."
+    },
+    "UI.Dorm.Furniture.18007.Name": {
+      "zh": "暖光小夜灯",
+      "vi": "Đèn Ngủ Ánh Vàng Ấm",
+      "en": "Warm Night Light"
+    },
+    "UI.Dorm.Furniture.18007.Desc": {
+      "zh": "夜航时的一点安心。",
+      "vi": "Chút an lòng giữa những chuyến đi đêm.",
+      "en": "A little peace of mind on a night voyage."
+    },
+    "UI.Dorm.Furniture.18008.Name": {
+      "zh": "船员合影相框",
+      "vi": "Khung Ảnh Chụp Chung Thủy Thủ Đoàn",
+      "en": "Crew Photo Frame"
+    },
+    "UI.Dorm.Furniture.18008.Desc": {
+      "zh": "留给下一张合影的位置。",
+      "vi": "Chỗ để dành cho tấm ảnh chụp chung tiếp theo.",
+      "en": "A place saved for the next group photo."
+    },
+    "UI.Dorm.Furniture.18101.Name": {
+      "zh": "胡桃木书桌",
+      "vi": "Bàn Viết Gỗ Óc Chó",
+      "en": "Walnut Desk"
+    },
+    "UI.Dorm.Furniture.18101.Desc": {
+      "zh": "硬木桌面配冷银桌脚，写航海日志的地方。",
+      "vi": "Mặt bàn gỗ cứng đi cùng chân bàn bạc lạnh, là nơi viết nhật ký hàng hải.",
+      "en": "A hardwood top on cool silver legs. This is where the ship's log gets written."
+    },
+    "UI.Dorm.Furniture.18102.Name": {
+      "zh": "星云落地灯",
+      "vi": "Đèn Sàn Tinh Vân",
+      "en": "Nebula Floor Lamp"
+    },
+    "UI.Dorm.Furniture.18102.Desc": {
+      "zh": "灯罩里缓缓转着一团小星云。",
+      "vi": "Trong chụp đèn, một cụm tinh vân nhỏ chầm chậm xoay.",
+      "en": "A tiny nebula turns slowly inside the lampshade."
     }
   }
 }

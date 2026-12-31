@@ -80,7 +80,7 @@ export function buildStory({
     CrewReply: crewReplyRows, HobbyDialogue: hobbyRows, LetterTemplate: letterRows,
     MomentPost: momentRows, TouchLine: touchRows, NPCVoice: npcVoiceRows
   } = tableData;
-  const voiceRows = readVoiceRows({ tableData, earlierRows });
+  const voiceRows = readVoiceRows({ tableData, earlierRows, voiceSrc });
   // The newest export dropped the level rows of some affinity stories and the AvgConfig
   // entries behind them. Closed stories stay readable on this site (see below), so they are
   // read from data/archive-overlay/kept-affinity.json, which holds them unchanged.

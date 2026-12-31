@@ -873,6 +873,30 @@
     }
    ]
   },
+  "RDSeverinBoss_data": {
+   "id": 2008,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 9,
+     "first": 6
+    },
+    {
+     "slot": "skill",
+     "seconds": 12,
+     "first": 12
+    }
+   ]
+  },
   "RDTalentBoss_data": {
    "id": 2008,
    "searchRadius": 20000,

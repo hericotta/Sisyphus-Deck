@@ -46,6 +46,8 @@ FACE_W, FACE_X, FACE_Y = 0.36, 0.5, 0.42
 LIST_CARD_INSET = 0.03
 CAST_SIZE = 160
 R2 = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev'
+# Characters whose splash art goes by the ID (r2-index.ts) and whose photo by the name.
+ART_BY_ID = {'Yuri': '3008'}
 FIGURES = f'{R2}/clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D'
 
 
@@ -68,7 +70,8 @@ def art_urls():
     sections = asset_json('media-registry.json')['sections']
     for entry in sections['photos'].values():
         base = re.search(r'/farewell_photo_([^/]+)\.\w+$', entry['path'])[1]
-        out.setdefault(('', base), [entry['path']])
+        if ('', ART_BY_ID.get(base)) not in out:
+            out.setdefault(('', base), [entry['path']])
     for entry in sections['roles'].values():
         match = re.search(r'/Role_List_([^/]+)Sub1_2\.webp$', entry['path'])
         if match:

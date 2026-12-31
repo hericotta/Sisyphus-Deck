@@ -127,6 +127,7 @@
         {#each cut('furniture', furniture) as item (item.id)}
           <li class="tile">
             <div class="flex flex-wrap items-center gap-1.5">
+              <Portrait src={item.iconSrc} icon="package" size={48} />
               <span class="font-medium text-foam-100"><RubyText text={display(item.name, locale).text} /></span>
               {#if item.category}<span class="chip text-2xs"><RubyText text={display(item.category, locale).text} /></span>{/if}
               {#if item.theme}<span class="chip chip-gold text-2xs"><RubyText text={display(item.theme, locale).text} /></span>{/if}

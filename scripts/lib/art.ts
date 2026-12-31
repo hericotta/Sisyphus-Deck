@@ -139,7 +139,10 @@ export function loadArt(root: string) {
     avatarSrc,
     castSrc,
     skillIconSrc: (skill: GameTables['Skill'][number]) => skillIconById.get(skill.ID) ?? iconSrc(skill.Icon),
-    // Voice FileName is "(HeroVoices_X)File"; the clip is voice/File.mp3.
-    voiceSrc: (fileName: string | null | undefined) => mediaSrc('voice', String(fileName || '').replace(/^\([^)]*\)/, ''))
+    // Voice FileName is "(HeroVoices_X)File"; the clip is voice/File.mp3, or File_v2.mp3 where the line was recorded anew.
+    voiceSrc: (fileName: string | null | undefined) => {
+      const file = String(fileName || '').replace(/^\([^)]*\)/, '');
+      return file ? mediaSrc('voice', `${file}_v2`) ?? mediaSrc('voice', file) : null;
+    }
   };
 }

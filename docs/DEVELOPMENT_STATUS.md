@@ -26,12 +26,10 @@ ones after `npm run data:build`.
 
 **In this project**
 
-- 6,058 keys have no Vietnamese text and would show Chinese with a badge (after the
-  2026-12-31 text refresh the text map has 19,468 keys, 13,406 with Vietnamese).
+- 5,615 keys have no Vietnamese text and would show Chinese with a badge (after the
+  2026-12-31 text refresh the text map has 19,487 keys, 13,874 with Vietnamese).
 - The game tables are of 2026-12-28, the texts of 2026-12-31. The package of that day has no tables: stats,
   levels, rewards and shops of what is new (Farrar, Yuri, the spring event) are not known yet.
-- Eleven story scripts of that package begin in a scene whose picture is in no source, and eight chapters
-  of the spring event have no music (`tests/story-reader.test.mjs` lists the scripts).
 - Many of the 960 in-game phone messages (`UI.PhoneChat.*`) still have a weak English
   translation. No page shows them.
 - 39 more story scripts of the fan archive (about 1,130 lines) wait for a translation

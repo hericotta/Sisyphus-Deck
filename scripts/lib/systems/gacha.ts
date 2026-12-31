@@ -134,8 +134,10 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
     const way = wayTo5(rules);
     const common = JSON.stringify(way) === commonWay;
     const kind = rules.startsWith('【UP失序者池') ? 'character' : rules.startsWith('【UP汐痕池') ? 'tidemark' : rules.startsWith('【新手池') ? 'beginner' : 'standard';
-    // "只能十连（每次十连七折，消耗7把），共可联络50次": it closes before a guaranteed 5★ could come.
-    const tenCost = number(/只能十连（[^）]*消耗(\d+)把）/);
+    // "可联络一次或联络十次（第一次联络十次七折，消耗7把），共可联络50次": it closes before a guaranteed 5★ could come.
+    const firstTen = number(/第一次联络十次[^）]*消耗(\d+)把/);
+    const crystals = number(/（(\d+)赤晶\/抽）/);
+    const key = (num: number) => rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: num });
     const lasts = number(/共可联络(\d+)次/);
     // "累计联络300次后，可从萨卡多、利齿、…中任选1名5★失序者（限1次）"
     const [, after, choice] = /累计联络(\d+)次后，可从(.+?)中任选1名5★失序者/.exec(rules) ?? [];
@@ -160,16 +162,17 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
       upRate: share(/出5★时(?:有)?(\d+)%/),
       upRate4: share(/4★中有(\d+)%/),
       freePick: after ? { after: Number(after), members: choice.split('、').flatMap((name) => byName.get(name) ?? []) } : null,
-      /** Ten-pulls only: the keys one costs, and the pulls after which the banner is gone. */
-      tenCost,
+      /** What the first ten-pull costs, which is sold at a lower price, and the pulls after which the banner is gone. */
+      firstTen: firstTen ? key(firstTen) : null,
       lasts,
       // Nothing to choose from: each has its UP members set.
       featured: [],
       sharedWith: partner ? nameOf(partner) : null,
       // Banners of one group count their pulls to the 5★ together.
       pityGroup: partner ? Math.min(id, partner) : null,
-      costItem: rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: tenCost ?? 1 }),
-      costCrystal: tenCost ? null : rewardRef({ ID: 7, Type: 1, Num: number(/（(\d+)赤晶\/抽）/) ?? 0 }),
+      costItem: key(1),
+      // The one for beginners names no price in crystals.
+      costCrystal: crystals ? rewardRef({ ID: 7, Type: 1, Num: crystals }) : null,
       pools
     };
   });
