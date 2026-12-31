@@ -38,13 +38,13 @@ test('registries point only at readable objects listed in the R2 snapshot', () =
     assert.equal(entry.path, R2 + entry.objectKey.split('/').map(encodeURIComponent).join('/'));
     const object = byKey.get(entry.objectKey);
     assert.ok(object, `${entry.objectKey} is not in the bucket listing`);
-    assert.ok(['PNG', 'WebP', 'Animated WebP'].includes(object.format), `${entry.objectKey} is not a readable image`);
+    assert.ok(['PNG', 'WebP', 'Animated WebP', 'GIF'].includes(object.format), `${entry.objectKey} is not a readable image`);
     assert.equal(entry.md5, object.etag);
   }
   const slots = splash.assets.map((entry) => `${entry.base}|${entry.scope}|${entry.mode}`);
   assert.equal(new Set(slots).size, slots.length, 'one file per splash slot');
   for (const entry of splash.assets) {
-    if (entry.mode === 'dynamic') assert.equal(entry.format, 'Animated WebP', `${entry.objectKey} should be animated`);
+    if (entry.mode === 'dynamic') assert.ok(['Animated WebP', 'GIF'].includes(entry.format), `${entry.objectKey} should be animated`);
   }
 });
 

@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-31T18:41:13.236Z",
+  "listedAt": "2026-12-31T18:51:41.314Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -32882,7 +32882,9 @@
       "etag": "f4cc34e554f70d44a75f19ba0358a10c",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:33:56.095Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_AXE_01.gif",
@@ -32890,7 +32892,9 @@
       "etag": "f5309d53f9a867475f67759da934ba66",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:33:57.048Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Coviello_01.gif",
@@ -32898,7 +32902,9 @@
       "etag": "a0492a1e9ef2008d317edbded0087ed4",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:33:57.789Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Fang_01.gif",
@@ -32906,7 +32912,9 @@
       "etag": "2acc51442a18f8e9c282b6733e0ec589",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:33:58.797Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Farrar_01.gif",
@@ -32914,7 +32922,9 @@
       "etag": "2b31d142e5945fca0d7898d7fedbfc16",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:33:59.786Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Mikololo_01.gif",
@@ -32922,7 +32932,9 @@
       "etag": "0c9698aa6776c16c9ae74ee598b055aa",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:38:33.199Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Ricochet_01.gif",
@@ -32930,7 +32942,9 @@
       "etag": "43a4a3943c055ea8529d1e6025591135",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:00.684Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Sacador_01.gif",
@@ -32938,7 +32952,9 @@
       "etag": "83cea505e6f97a227c9b04cb9cca7dae",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:01.917Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Scorpion_01.gif",
@@ -32946,7 +32962,9 @@
       "etag": "8466e9e83bda04ca2edcf8299e81fb23",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:03.330Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Severin_01.gif",
@@ -32954,7 +32972,9 @@
       "etag": "714a55658d637a33a61cdc4c82f3f80d",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:04.817Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/FavorCG_Zero_01.gif",
@@ -32962,7 +32982,9 @@
       "etag": "405bf7dd95b26abcef34f51e47c01b55",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:05.624Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_AXE.gif",
@@ -32970,7 +32992,9 @@
       "etag": "6b178f443e88cc19ac65320c52992aa4",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:06.684Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_AXESub1.gif",
@@ -32978,7 +33002,9 @@
       "etag": "527749a5a5ea4b79c253c7f8fea7f57b",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:09.577Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Andoni.gif",
@@ -32986,7 +33012,9 @@
       "etag": "544c8482c01a2fd02366d8a7d1ab6842",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:10.507Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_AndoniSub1.gif",
@@ -32994,7 +33022,9 @@
       "etag": "5f8c8f1fe608fe70af6265a323213d1d",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:11.787Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Cangqi.gif",
@@ -33002,7 +33032,9 @@
       "etag": "6ffb963005849eadbe8b8fc9d8df5118",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:12.979Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Chonglan.gif",
@@ -33010,7 +33042,9 @@
       "etag": "138556b5b90ed195be7c57f1d6f6b0f3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:13.952Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Chorus_fa.gif",
@@ -33018,7 +33052,9 @@
       "etag": "2c9d30b0c564f1caf22a6ab0e597ae4d",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:14.735Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Chorus_fb.gif",
@@ -33026,7 +33062,9 @@
       "etag": "a199367ff520e2f3257056daa4877f7a",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:15.726Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Chorus_fc.gif",
@@ -33034,7 +33072,9 @@
       "etag": "0e01191b6ed41733559861842cc498d1",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:16.875Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Chorus_fd.gif",
@@ -33042,7 +33082,9 @@
       "etag": "b5080cc8f9413c3c8a447994a2b5eb21",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:17.742Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Chorus_m.gif",
@@ -33050,7 +33092,9 @@
       "etag": "cb969f83d41311fe2413d4140097edf5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:18.955Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Coviello.gif",
@@ -33058,7 +33102,9 @@
       "etag": "de122af3ba195a412c87136aa6ccb112",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:19.878Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_CovielloSub1.gif",
@@ -33066,7 +33112,9 @@
       "etag": "c7c48fd196b75228d5dafdc0e6278821",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:20.611Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_F.gif",
@@ -33074,7 +33122,9 @@
       "etag": "eefcf2cc3bee90c5d024d04c863247c5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:21.697Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Fang.gif",
@@ -33082,7 +33132,9 @@
       "etag": "d7c8e58c51ffe296bac81c38292d145e",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:23.089Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_FangSub1.gif",
@@ -33090,7 +33142,9 @@
       "etag": "8a36919a372a242a0ebcf5b1bb0b1b48",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:24.300Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Farrar.gif",
@@ -33098,7 +33152,9 @@
       "etag": "32cae6d77c7f0748c9e4939ccfdb0ed2",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:25.417Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_FarrarSub1.gif",
@@ -33106,7 +33162,9 @@
       "etag": "b968949b529d21e1b87a62b536710e44",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:26.458Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Guard_a.gif",
@@ -33114,7 +33172,9 @@
       "etag": "34a98566b61ba4b7b68d9fe358d25efb",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:27.390Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Guard_b.gif",
@@ -33122,7 +33182,9 @@
       "etag": "b260715701a091346dddc4e45ef5e6c6",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:28.541Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Guard_c.gif",
@@ -33130,7 +33192,9 @@
       "etag": "c9b1a393f545455de7f4a7a5c629f293",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:29.268Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Heming.gif",
@@ -33138,7 +33202,9 @@
       "etag": "8ab54e76c604f6500e6f8f6e02ca135f",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:30.383Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_HemingSub1.gif",
@@ -33146,7 +33212,9 @@
       "etag": "84ae05548f24597fd85c00ec6dd82462",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:31.713Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Hurricane.gif",
@@ -33154,7 +33222,9 @@
       "etag": "83d1f75f019c87783cf78fa161539506",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:32.547Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Igna.gif",
@@ -33162,7 +33232,9 @@
       "etag": "1ad9425e720b3a84e3d8e91235bf7fe3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:33.430Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_IgnaSub1.gif",
@@ -33170,7 +33242,9 @@
       "etag": "094227fcdd82e7061aefd07ae1d32f65",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:34.308Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Joshua.gif",
@@ -33178,7 +33252,9 @@
       "etag": "5f5163bb573c9df9aca7d09428c1c773",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:35.764Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_JoshuaSub1.gif",
@@ -33186,7 +33262,9 @@
       "etag": "b08920ba49713c2737ea48d31df2041b",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:36.968Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_KPW-3.gif",
@@ -33194,7 +33272,9 @@
       "etag": "4ed6d7bea0808b4095ea503dca05c9a2",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:38.003Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_KPW-3Sub1.gif",
@@ -33202,7 +33282,9 @@
       "etag": "db612d181c898b1e9b2b60d7653abba5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:39.066Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Katharsis.gif",
@@ -33210,7 +33292,9 @@
       "etag": "28312e9976b1a5b4533bca7291a256c3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:39.990Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Laimont.gif",
@@ -33218,7 +33302,9 @@
       "etag": "5f2cc9c809fd3faab5e9bf69e32d2932",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:41.173Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_LaimontSub1.gif",
@@ -33226,7 +33312,9 @@
       "etag": "cfffd36676ef3a887c4c743a02cab99f",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:42.472Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Liufeng.gif",
@@ -33234,7 +33322,9 @@
       "etag": "daf9aa0086c27ad1e63a7a7a1a97acb5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:43.673Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_LiufengSub1.gif",
@@ -33242,7 +33332,9 @@
       "etag": "2bd4302e73f392184aae9e23db1a9f9f",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:45.312Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_LuWuyuan.gif",
@@ -33250,7 +33342,9 @@
       "etag": "eda768a9df6028e36c4c2ce98e25fbed",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:46.228Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Mechanic.gif",
@@ -33258,7 +33352,9 @@
       "etag": "23067d125de06aac365dbbe05ed506b1",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:47.537Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Merchant.gif",
@@ -33266,7 +33362,9 @@
       "etag": "c6f0b5206eac47e6a7e7420022f1be86",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:48.559Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Mikololo.gif",
@@ -33274,7 +33372,9 @@
       "etag": "aec726aa2930089ba2689661e4039a72",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:49.611Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_MikololoShop.gif",
@@ -33282,7 +33382,9 @@
       "etag": "9c1ddd3a1d3435aca958e88bfe0af138",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:50.694Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_MikololoSub1.gif",
@@ -33290,7 +33392,9 @@
       "etag": "3e660b83590ce686c2a31a4784ee3894",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:52.646Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Mysterious.gif",
@@ -33298,7 +33402,9 @@
       "etag": "92db8d84c4a80183860b56d7c08b70f0",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:53.483Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_NPCSeverinYoung.gif",
@@ -33306,7 +33412,9 @@
       "etag": "1e260ab8d67fb3e39e9813f3a56884bc",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:55.088Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Npcatlas.gif",
@@ -33314,7 +33422,9 @@
       "etag": "ee1bc783b130b3a90afaa2d0eb2843d2",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:55.841Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Npcsailor.gif",
@@ -33322,7 +33432,9 @@
       "etag": "4fafa396782b9bf1e9ad35e360da67e7",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:56.751Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Oday.gif",
@@ -33330,7 +33442,9 @@
       "etag": "8b525ddff50bf8901c54fbd7b83ef4ca",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:57.709Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_OdaySub1.gif",
@@ -33338,7 +33452,9 @@
       "etag": "e8e541180417e2a1878f3e8ef4dc5269",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:58.815Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Opray.gif",
@@ -33346,7 +33462,9 @@
       "etag": "db2f3e27ce648ddb4bd7f668e29b7a56",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:34:59.658Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_OpraySub1.gif",
@@ -33354,7 +33472,9 @@
       "etag": "9d401ce8454c149d5734b6c3bd89569b",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:01.070Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Pathfinder.gif",
@@ -33362,7 +33482,9 @@
       "etag": "a8ba30023754ce18a542073cd07730c3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:02.754Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_PathfinderHalf.gif",
@@ -33370,7 +33492,9 @@
       "etag": "c1acbad4a94cd21b8ca67356716659d6",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:04.149Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Piece.gif",
@@ -33378,7 +33502,9 @@
       "etag": "7269d1cea9c8fedc07ff70e15c0c04a5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:06.382Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_PieceSub1.gif",
@@ -33386,7 +33512,9 @@
       "etag": "5f84ab7481f03d11b0802e9c356ab9e3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:07.377Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Placeholder.gif",
@@ -33394,7 +33522,9 @@
       "etag": "92a3148a8c9d363ec59340d77f0038ed",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:08.315Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Player.gif",
@@ -33402,7 +33532,9 @@
       "etag": "97a4fb5ad78093d97e76ef443a7ee33d",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:09.162Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_RTW-5.gif",
@@ -33410,7 +33542,9 @@
       "etag": "bd76a6e8488fdf354c8489e3751b4abc",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:12.598Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_RTW-5Sub1.gif",
@@ -33418,7 +33552,9 @@
       "etag": "5158612a1ec0ac1f3df94b37c9f96ad5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:13.595Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Ricochet.gif",
@@ -33426,7 +33562,9 @@
       "etag": "b1ec5effa989f22608923a9d795ef1f3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:14.482Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_RicochetSub1.gif",
@@ -33434,7 +33572,9 @@
       "etag": "1c1ea68ec8cb19799573baba4bd01bc5",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:15.471Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Rydon.gif",
@@ -33442,7 +33582,9 @@
       "etag": "48bb4d1776b9e62017a2d5016a27f7c1",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:16.427Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_RydonSub1.gif",
@@ -33450,7 +33592,9 @@
       "etag": "d91fd52d64666a35e6caeec2dc251c86",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:17.639Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Sacador.gif",
@@ -33458,7 +33602,9 @@
       "etag": "55a1877641c08fcc713cd60a7c4e65c2",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:18.539Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_SacadorSub1.gif",
@@ -33466,7 +33612,9 @@
       "etag": "2931579b8b629968c661cda3391bbbec",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:19.757Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Sailor_a.gif",
@@ -33474,7 +33622,9 @@
       "etag": "a3289fd10fb71106c0e56127bfb81f87",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:20.736Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Sailor_b.gif",
@@ -33482,7 +33632,9 @@
       "etag": "035de72c324e8c0ef2a0530f5ce941b4",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:21.828Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Sailor_c.gif",
@@ -33490,7 +33642,9 @@
       "etag": "b04710ad68442c0f27984d5547a3de47",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:22.724Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Sailor_d.gif",
@@ -33498,7 +33652,9 @@
       "etag": "a076be52bb342959c2c0f49801d68707",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:23.591Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Scorpion.gif",
@@ -33506,7 +33662,9 @@
       "etag": "36ffd45b777d1d27fcd03919ff21673e",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:24.684Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_ScorpionSub1.gif",
@@ -33514,7 +33672,9 @@
       "etag": "2bcd57de42ff2e709ab94ccd22e8b2ef",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:25.698Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Serval.gif",
@@ -33522,7 +33682,9 @@
       "etag": "c73c4f2a43bdf4d1b39a8b73df51b7b9",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:26.833Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_ServalSub1.gif",
@@ -33530,7 +33692,9 @@
       "etag": "76c543aa1ff3e8a8297e1a8e3b0d898b",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:27.765Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Severin.gif",
@@ -33538,7 +33702,9 @@
       "etag": "ffd1eb428c772e23e6bde54c5c77b181",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:28.647Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_SeverinSub1.gif",
@@ -33546,7 +33712,9 @@
       "etag": "ba20832d339f1d170c8fbd1bb495f95e",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:29.628Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Trophy.gif",
@@ -33554,7 +33722,9 @@
       "etag": "52d2ff243ee3fb13d287f9bb9dcd8297",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:30.490Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Tyr.gif",
@@ -33562,7 +33732,9 @@
       "etag": "138d30cc7940e42ec5e0eed542d80be6",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:31.449Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Ululare_a.gif",
@@ -33570,7 +33742,9 @@
       "etag": "602216a5993b4d5824b2a751bcb4b639",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:32.587Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Vendor_fa.gif",
@@ -33578,7 +33752,9 @@
       "etag": "89977e0e7ebed2dce69f03c61983944d",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:33.625Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Vendor_fb.gif",
@@ -33586,7 +33762,9 @@
       "etag": "2ec5a95b18d7007e8b9e7d442647bd24",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:34.540Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Vendor_ma.gif",
@@ -33594,7 +33772,9 @@
       "etag": "cc44f5c342f4a4fe17a56311eeb59197",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:35.622Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Vendor_mb.gif",
@@ -33602,7 +33782,9 @@
       "etag": "f3b9fa5b97380ba71fc2542d08a4d583",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:37.091Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Vesperoth.gif",
@@ -33610,7 +33792,9 @@
       "etag": "8d7679adf98910e7a2e72d2b38f77aca",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:38.831Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_WuyuanLuoSub1.gif",
@@ -33618,7 +33802,9 @@
       "etag": "330c06adcf98d2229336317460e7d66a",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:39.738Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Yphalos.gif",
@@ -33626,7 +33812,9 @@
       "etag": "c800a76ed5c6b63744629fa57ae9bdee",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:41.000Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Yuri.gif",
@@ -33634,7 +33822,9 @@
       "etag": "09529b1e66557ed0bfe9b5f8e448f9c3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:42.387Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_Zero.gif",
@@ -33642,7 +33832,9 @@
       "etag": "c3401a12285783f32b097467d3900469",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:43.521Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachie_ZeroSub1.gif",
@@ -33650,7 +33842,9 @@
       "etag": "2ffb8f4e18c78dec9f7968e1e836a1d3",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:44.573Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCKing.gif",
@@ -33658,7 +33852,9 @@
       "etag": "d6210cd94991b9bd3dfeda8ae35aff49",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:45.688Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCLorenzo.gif",
@@ -33666,7 +33862,9 @@
       "etag": "3fcc2903c6956ff70bca1e34232becbd",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:46.975Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCNoble.gif",
@@ -33674,7 +33872,9 @@
       "etag": "59fbae08c59fee5285cc3369a5cbe5b6",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:48.025Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCNoblefemale.gif",
@@ -33682,7 +33882,9 @@
       "etag": "77306cb71aa415234030807520f17eb4",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:49.391Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCOld.gif",
@@ -33690,7 +33892,9 @@
       "etag": "6ac5be544ab713ac18f138aa123382ed",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:50.545Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCPasserby.gif",
@@ -33698,7 +33902,9 @@
       "etag": "68ef3bbaed2a765ae0d0e5651659e9be",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:51.463Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCResercher.gif",
@@ -33706,7 +33912,9 @@
       "etag": "abfac65f6766a97d874727e890f14b26",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:52.429Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCRogueA.gif",
@@ -33714,7 +33922,9 @@
       "etag": "b91e25f6262f6326db6eb87f4b2524f8",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:53.454Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCRogueB.gif",
@@ -33722,7 +33932,9 @@
       "etag": "f03ccf00785b1c3e218cb240160c557b",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:54.679Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCRogueE.gif",
@@ -33730,7 +33942,9 @@
       "etag": "53e749c6d4a02dc6e06809e806726246",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:56.424Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCSailor.gif",
@@ -33738,7 +33952,9 @@
       "etag": "31077d14f7f460c4acf6af7ed37b4db0",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:57.306Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCSoldier.gif",
@@ -33746,7 +33962,9 @@
       "etag": "943e84216c6c425e86ef508eaef13571",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:58.998Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCTeacher.gif",
@@ -33754,7 +33972,9 @@
       "etag": "c76150af16bddbaaff4ffb9225a5dfef",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:35:59.876Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCVendor.gif",
@@ -33762,7 +33982,9 @@
       "etag": "8a1326a107605e3d5261fd3225a70c7a",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:36:01.204Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCWaiter.gif",
@@ -33770,7 +33992,9 @@
       "etag": "ffb790526abf26bb72b4c7d70f1872a2",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:36:02.384Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCWorker.gif",
@@ -33778,7 +34002,9 @@
       "etag": "18ed9c5ea04e397f9f5c3df439293908",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:36:03.670Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NPCYoung.gif",
@@ -33786,7 +34012,9 @@
       "etag": "22e78f7486bad91c4feb61b2519066ec",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:36:04.805Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine-gif/Tachine_NpcNormalman.gif",
@@ -33794,7 +34022,9 @@
       "etag": "991b51d5e6b3a93f1425e0ffc0234b9d",
       "contentType": "image/gif",
       "lastModified": "2026-12-31T18:36:05.790Z",
-      "format": "data"
+      "width": 256,
+      "height": 512,
+      "format": "GIF"
     },
     {
       "key": "spine/AXE/AXE.atlas",
