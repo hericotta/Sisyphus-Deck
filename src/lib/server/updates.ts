@@ -143,6 +143,55 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'farrar-yuri-new-data',
+    date: '2026-12-31',
+    title: {
+      vi: 'Farrar, Yuri và dữ liệu mới của game',
+      en: 'Farrar, Yuri and new game data',
+      ja: 'ファラーとユーリ、ゲームの最新データ',
+      ru: 'Фаррар, Юрий и новые данные игры',
+      zh: '法拉尔、尤里与游戏最新数据'
+    },
+    points: [
+      {
+        vi: 'Farrar (5★) và Yuri (3★) có trang riêng với đủ kỹ năng, thiên phú và Tái Cấu Trúc. Vết Triều của Farrar là "Ngày Tòa Nghỉ".',
+        en: 'Farrar (5★) and Yuri (3★) have pages with all their skills, talents and Reconstructions. The Tidemark of Farrar is "Court in Recess".',
+        ja: 'ファラー（★5）とユーリ（★3）のページができ、スキル、天賦、再構築をすべて見られます。ファラーの汐痕は「休廷日」です。',
+        ru: 'У Фаррара (5★) и Юрия (3★) появились страницы со всеми навыками, талантами и реконструкциями. След прилива Фаррара — «День без заседаний».',
+        zh: '法拉尔（5★）与尤里（3★）有了自己的页面，包含全部技能、天赋与重构。法拉尔的汐痕是“休庭日”。'
+      },
+      {
+        vi: 'Mô tả kỹ năng, thiên phú và hiệu ứng Vết Triều của mọi nhân vật theo bản mới nhất, nhiều con số đã đổi. Trang ghi thêm năng lượng mà mỗi lần ra đòn của Anthony, Oday, Coviello và Mikololo mang lại.',
+        en: 'The skills, talents and Tidemark effects of every character follow the newest version, with many numbers changed. The Energy that Anthony, Oday, Coviello and Mikololo gain with each attack is shown now.',
+        ja: 'すべてのキャラクターのスキル、天賦、汐痕の効果を最新版に合わせました。多くの数値が変わっています。アンソニー、オデイ、コヴィエロ、ミコロロが攻撃ごとに得るエネルギーも載せました。',
+        ru: 'Навыки, таланты и эффекты Следов прилива всех персонажей приведены к новейшей версии, многие числа изменились. Теперь указано, сколько энергии дают атаки Энтони, Одея, Ковьелло и Микололо.',
+        zh: '全部角色的技能、天赋与汐痕效果已按最新版本更新，不少数值有变化。安多尼、咏昼、科维耶洛与米可洛洛每次出手获得的源能也已列出。'
+      },
+      {
+        vi: 'Trang Liên Lạc có thêm Kênh Chuyến Đầu Tự Chọn: chỉ quay mười lượt, 50 lượt là được chọn một nhân vật 5★. Kênh Hằng Quang cũng cho chọn một nhân vật 5★ sau 300 lượt.',
+        en: 'The Recruitment page has the new Maiden Voyage Selector Banner: tens only, and a 5★ character of your choice after 50 pulls. The Everlight Banner gives a choice of a 5★ character after 300 pulls as well.',
+        ja: 'スカウトページに「初航海セレクトスカウト」を追加しました。10連のみで、50回引くと★5キャラクターを1名選べます。恒光スカウトでも300回で★5キャラクターを1名選べます。',
+        ru: 'На странице вербовки появился «Баннер первого плавания с выбором»: только десятки, а после 50 попыток можно выбрать персонажа 5★. «Баннер неугасимого света» тоже даёт выбрать персонажа 5★ после 300 попыток.',
+        zh: '招募页面新增“首航自选频段”：只能十连，累计50次可任选1名5★角色。“恒光频段”累计300次后同样可任选1名5★角色。'
+      },
+      {
+        vi: 'Quà nạp lần đầu nay tặng Farrar. Thẻ tháng có tên mới là "Chứng Nhận Bảo Trì Viễn Dương".',
+        en: 'The gift for the first top-up now includes Farrar. The monthly card has a new name, "Ocean Voyage Maintenance Permit".',
+        ja: '初回チャージの贈り物がファラーになりました。月間カードの名前は「遠洋保守証書」に変わりました。',
+        ru: 'В подарок за первое пополнение теперь входит Фаррар. Месячная карта получила новое название — «Сертификат дальнего обслуживания».',
+        zh: '首充谢礼现在赠送法拉尔。月卡更名为“远航保修授凭”。'
+      },
+      {
+        vi: 'Thêm 6 kẻ địch chỉ mới có mô tả và kỹ năng, 8 vật phẩm và một đột phá trong Viễn Chinh Phòng Thủ Tháp.',
+        en: 'Also new: 6 enemies known by description and skills only, 8 items and one more breakthrough of the Tower Defense Expedition.',
+        ja: 'ほかに、説明とスキルだけが判明している敵6体、アイテム8種、タワーディフェンス遠征の突破1つを追加しました。',
+        ru: 'Кроме того, добавлены 6 врагов, у которых пока есть только описание и навыки, 8 предметов и ещё один прорыв в экспедиции.',
+        zh: '另外新增6名仅有描述与技能的敌人、8种道具，以及塔防远征的1个突破。'
+      }
+    ],
+    link: { href: '/characters/5012', label: { vi: 'Xem Farrar', en: 'Open Farrar', ja: 'ファラーを見る', ru: 'Открыть Фаррара', zh: '查看法拉尔' } }
+  },
+  {
     id: 'matchups-rules-enemies',
     date: '2026-12-30',
     title: {

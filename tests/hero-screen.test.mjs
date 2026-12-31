@@ -18,7 +18,7 @@ test('every picture of the character screen exists on R2', () => {
     ...SPLINTERS.map((entry) => entry.src), ...SHARDS.flatMap((shard) => [shard.glass.src, shard.glow.src]),
     ...characters.flatMap((entry) => [
       rosterPlate(entry.rareLevel),
-      ...(entry.assets.avatarSrc ? [roundHead(entry.assets.base)] : []),
+      ...(entry.assets.avatarSrc ? [roundHead(entry.assets)] : []),
       ...(entry.detail.shardArt ? SHARDS.map((shard) => shardCut(entry.id, shard.cut)) : [])
     ])
   ];

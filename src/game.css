@@ -785,7 +785,7 @@ html[data-theme='light'] .shard-splinter {
     filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.45));
     pointer-events: auto;
   }
-  .roster-toggle > span {
+  .roster-toggle > span:last-child {
     position: absolute;
     right: -0.125rem;
     bottom: -0.125rem;

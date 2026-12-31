@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-29T01:13:50.398Z",
+  "listedAt": "2026-12-31T01:47:50.904Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -9,9 +9,9 @@
       "used": 186
     },
     "clean_0.1.3": {
-      "files": 5813,
-      "bytes": 1398218556,
-      "used": 254
+      "files": 5884,
+      "bytes": 1407122457,
+      "used": 255
     },
     "resources_0.1.3": {
       "files": 1180,
@@ -9538,6 +9538,16 @@
       "lastModified": "2026-12-23T20:51:32.187Z",
       "width": 512,
       "height": 250,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261231/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Yuri.png",
+      "size": 340880,
+      "etag": "b2d27a315e9ab1dd9ae2550a7ca78d4d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-31T01:47:01.735Z",
+      "width": 600,
+      "height": 600,
       "format": "PNG"
     },
     {

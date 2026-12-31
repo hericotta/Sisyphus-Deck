@@ -105,10 +105,18 @@
     {#if banner.pity5}<span class="pity-ticket ticket-red"><RubyText text={tf(locale, 'gacha.pity5', { n: banner.pity5 })} /></span>{/if}
     {#if banner.pity4}<span class="pity-ticket pity-ticket-gold"><RubyText text={tf(locale, 'gacha.pity4', { n: banner.pity4 })} /></span>{/if}
     {#if banner.costItem}
-      <span class="chip">{t(locale, 'gacha.cost')}: <RubyText text={costText(banner.costItem)} />{#if banner.costCrystal}{' / '}<RubyText text={costText(banner.costCrystal)} />{/if}</span>
+      <span class="chip"><RubyText text={t(locale, banner.tenCost ? 'gacha.tenOnly' : 'gacha.cost')} />: <RubyText text={costText(banner.costItem)} />{#if banner.costCrystal}{' / '}<RubyText text={costText(banner.costCrystal)} />{/if}</span>
     {/if}
     {#if banner.discountedTens}<span class="chip"><RubyText text={tf(locale, 'gacha.tenDiscount', { n: banner.discountedTens })} /></span>{/if}
+    {#if banner.lasts}<span class="chip"><RubyText text={tf(locale, 'gacha.lasts', { n: banner.lasts })} /></span>{/if}
     {#if banner.sharedWith}<span class="chip"><RubyText text={tf(locale, 'gacha.sharedPity', { name: display(banner.sharedWith, locale).text ?? '' })} /></span>{/if}
+  </div>
+{/snippet}
+
+{#snippet freePick(pick: any)}
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <span class="text-xs font-semibold text-brass-300"><RubyText text={tf(locale, 'gacha.freePick', { n: pick.after })} /></span>
+    {#each pick.members as member (member.id)}{@render memberLink(member)}{/each}
   </div>
 {/snippet}
 
@@ -135,13 +143,14 @@
         {/if}
       {/each}
       {@render tickets(banner)}
+      {#if banner.freePick}{@render freePick(banner.freePick)}{/if}
       {#if desc}{@render rules(desc)}{/if}
       {#if banner.upRate}
         <details class="fold mt-2 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
           <summary class="cursor-pointer text-xs text-foam-300"><RubyText text={t(locale, 'gacha.showPools')} /></summary>
           {@render pools(banner)}
         </details>
-      {:else}
+      {:else if banner.pools[5].length}
         {@render pools(banner)}
       {/if}
     </section>
@@ -200,12 +209,7 @@
               {@render memberLink(banner.firstFixed)}
             </div>
           {/if}
-          {#if banner.freePick}
-            <div class="mt-4 flex flex-wrap items-center gap-2">
-              <span class="text-xs font-semibold text-brass-300"><RubyText text={tf(locale, 'gacha.freePick', { n: banner.freePick.after })} /></span>
-              {#each banner.freePick.members as member (member.id)}{@render memberLink(member)}{/each}
-            </div>
-          {/if}
+          {#if banner.freePick}{@render freePick(banner.freePick)}{/if}
           {#if coveredBy[banner.id]}
             <details class="fold clear-left mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
               <summary class="cursor-pointer text-xs text-foam-300">

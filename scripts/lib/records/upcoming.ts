@@ -4,6 +4,7 @@
  */
 import { splashBase } from '../art.ts';
 import type { Needs } from '../types.ts';
+import { WITHHELD } from '../withheld.ts';
 
 /**
  * Their figure in the story, Tachie_{name}. The sheet of Lu Wuyuan holds a second, hornless copy in
@@ -16,14 +17,14 @@ const FIGURE: Record<number, { name: string; w: number; h: number; share: number
 };
 
 /** The name of a character in the keys of the battle texts (Name…_Attack_1, Des…_Ultimate_3). */
-const BATTLE_NAME: Record<number, string> = { 4009: 'F', 5009: 'WuyuanLuo' };
+const BATTLE_NAME: Record<number, string> = { 3008: 'Yuri', 4009: 'F', 5009: 'WuyuanLuo', 5012: 'Farrar' };
 /** The name of a character in the files of the pictures, where one is there. */
 const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan' };
 /**
  * Whose Tidemark it is: the banner texts say it of 500901 and 501101 (Gacha.Gacha5StarHeroDes23,
- * …25), the Echoes 265009–265011 of all three, numbered like the Notes of their characters.
+ * …25), the Echoes 265009–265012 of all four, numbered like the Notes of their characters.
  */
-const TIDEMARK_OWNER: Record<number, number> = { 500901: 5009, 501001: 5010, 501101: 5011 };
+const TIDEMARK_OWNER: Record<number, number> = { 500901: 5009, 501001: 5010, 501101: 5011, 501201: 5012 };
 /** The first digit of an ID is the rarity of every character and Tidemark of the tables whose ID starts
     with 4 or 5 (tests/data.test.mjs); of the IDs with 3, the cat and the two robots are lower. */
 const rarityOf = (id: number) => Number(String(id)[0]);
@@ -50,7 +51,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
     const subIds = new Set(subCardRows.map((row) => row.ID));
     const placeholderText = (zh: string) => !zh || /^[？?\s]+$/.test(zh) || /描述$|^待(?:文案|补)$/.test(zh.trim());
     const field = (key: string, released: Set<string>) => {
-      if (!zhMap.has(key)) return null;
+      if (!zhMap.has(key) || WITHHELD.has(key)) return null;
       const zh = String(zhMap.get(key));
       if (placeholderText(zh) || released.has(zh)) return null;
       return gameText(key);

@@ -1,5 +1,5 @@
 /** Playable characters (table Hero and the tables around it), and those the text map alone describes (upcoming.ts). */
-import { energyCharge, energyGain, FULL_ENERGY, type EnergyCharge } from '../skill-energy.ts';
+import { energyCharge, energyGain, FULL_ENERGY, objectCooldown, type EnergyCharge } from '../skill-energy.ts';
 import { splashBase, type Splash } from '../art.ts';
 import type { GameTables, Reward } from '../game-tables.ts';
 import type { SkillLevel, SkillValue } from '../../../src/lib/skill-scaling.ts';
@@ -7,6 +7,7 @@ import { SKILL_VALUES } from '../skill-values.ts';
 import { cvPinyin, entityPath } from '../textmap.ts';
 import type { Cost, GameText, Needs, Src, UpgradePlan } from '../types.ts';
 import { OTHER_TAKES, readVoiceRows } from '../voices.ts';
+import { WITHHELD } from '../withheld.ts';
 
 type TalentLevels = GameTables['HeroTalentLevel'];
 type TalentNode = GameTables['HeroTalentNode'][number];
@@ -195,7 +196,7 @@ export function buildCharacters({
     const skillCost = (skill: GameTables['Skill'][number] | null | undefined) => {
       const ultimate = Boolean(skill && /_Ultimate/.test(String(skill.DataName)));
       return {
-        cooldown: Number(skill?.CD) || null,
+        cooldown: (skill && objectCooldown(String(skill.DataName).trim())) ?? (Number(skill?.CD) || null),
         energy: ultimate ? FULL_ENERGY : null,
         charge: ultimate ? energyCharge(unitById.get(hero.UnitID)?.BattleRole) : null,
         energyGain: skill ? energyGain(String(skill.DataName).trim()) : null
@@ -366,7 +367,7 @@ export function buildCharacters({
       .filter((row) => row.Review !== 2 && (row.HeroId ?? Math.floor(row.ID / 100)) === hero.ID && zhMap.has(row.TextKey))
       .map((row) => ({ event: row.Event, text: gameText(row.TextKey) }));
     const voices = voiceRows
-      .filter((row) => row.HeroID === hero.ID)
+      .filter((row) => row.HeroID === hero.ID && !WITHHELD.has(row.VoiceDes))
       .flatMap((row) => {
         // Chinese voice clip on R2 (voice/{File}.mp3; FileName is "(HeroVoices_X)File").
         const line = { ...row, name: gameText(row.VoiceName), description: gameText(row.VoiceDes), audioSrc: voiceSrc(row.FileName) };
@@ -440,7 +441,7 @@ export function buildCharacters({
       dataName: skill.dataName,
       name: skill.name,
       description: skill.description,
-      cooldown: null,
+      cooldown: objectCooldown(skill.dataName),
       energy: null,
       charge: null,
       energyGain: energyGain(skill.dataName),

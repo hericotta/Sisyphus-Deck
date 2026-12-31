@@ -24,13 +24,19 @@ export const energyCharge = (battleRole: number | null | undefined): EnergyCharg
 /** energyOnCastComplete of the basic attack and the skill, by the first part of Skill.DataName. A character who is not here has no such object. */
 const GAIN: Record<string, [attack: number | null, skill: number | null]> = {
   'AXE': [3, 15],
+  'Andoni': [3, 10],
+  'Coviello': [3, 15],
+  'F': [3, 15],
   'Fang': [6, 20],
+  'Farrar': [3, 15],
   'Heming': [3, 15],
   'Igna': [3, 18],
   'Joshua': [3, 18],
   'KPW-3': [null, 15],
   'Laimont': [3, 15],
   'Liufeng': [3, 15],
+  'Mikololo': [3, 15],
+  'Oday': [5, 22],
   'Opray': [3, 15],
   'Piece': [3, 15],
   'RTW-5': [3, 3],
@@ -39,12 +45,30 @@ const GAIN: Record<string, [attack: number | null, skill: number | null]> = {
   'Sacador': [3, 15],
   'Scorpion': [3, 18],
   'Serval': [3, 15],
-  'WuyuanLuo': [6, 30],
+  'WuyuanLuo': [3, 15],
+  'Yuri': [3, 18],
   'Zero': [3, 15]
 };
 
-/** What using a basic attack or a skill adds to the bar; null when the game data does not say. */
-export function energyGain(dataName: string): number | null {
+/**
+ * Seconds between two uses (`cd` of the same objects), for those the table Skill does not have: four
+ * characters without a row, and Mikololo, whose row still has 3 and 9. For all others the two agree.
+ */
+const COOLDOWN: Record<string, [attack: number, skill: number]> = {
+  F: [4, 12],
+  Farrar: [4, 12],
+  Mikololo: [5, 13],
+  WuyuanLuo: [4, 12],
+  Yuri: [4, 12]
+};
+
+const ofSlot = <T>(table: Record<string, [T, T]>, dataName: string): T | null => {
   const [, name, slot] = /^(.+)_Attack_([12])$/.exec(dataName) ?? [];
-  return GAIN[name]?.[Number(slot) - 1] ?? null;
-}
+  return table[name]?.[Number(slot) - 1] ?? null;
+};
+
+/** What using a basic attack or a skill adds to the bar; null when the game data does not say. */
+export const energyGain = (dataName: string): number | null => ofSlot(GAIN, dataName);
+
+/** The cooldown where the game's object is ahead of the table; null everywhere else. */
+export const objectCooldown = (dataName: string): number | null => ofSlot(COOLDOWN, dataName);

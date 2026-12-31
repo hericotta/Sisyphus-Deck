@@ -31,23 +31,26 @@ test('source inventory is complete and valid', () => {
 });
 
 test('module counts match metadata', () => {
-  // Two characters and three Tidemarks come from the text map alone since 2026-12-29.
-  assert.equal(characters.length, 24);
+  // Four characters and four Tidemarks come from the text map alone: two and three since 2026-12-29,
+  // Farrar, Yuri and the Tidemark of Farrar since 2026-12-31.
+  assert.equal(characters.length, 26);
   assert.equal(characters.filter((hero) => hero.raw).length, 22);
-  assert.equal(tidemarks.length, 23);
+  assert.equal(tidemarks.length, 24);
   assert.equal(tidemarks.filter((card) => card.raw).length, 20);
   assert.equal(skills.length, 279);
   assert.equal(equipment.length, 54);
   // 2026-12-28 data refresh: 7 more items (367); the in-game list is unchanged at 165.
   // The 33 boxes and packs only the text map names are listed since 2026-12-29: 400.
   // The 4 rebate vouchers (Useable.390201–390204) of the top-up texts are listed with them: 404.
-  assert.equal(items.length, 404);
+  // 2026-12-31 data refresh: 6 materials and 2 packs more, 412.
+  assert.equal(items.length, 412);
   assert.equal(items.filter((item) => item.inGame).length, 165);
   assert.equal(enemies.length, 59);
   assert.equal(buffs.length, 9);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
-  assert.equal(story.length, 977);
+  // 977 lines until 2026-12-31, when one voice line was withheld (scripts/lib/withheld.ts).
+  assert.equal(story.length, 976);
   assert.equal(search.length, meta.counts.searchDocs);
   assert.equal(meta.counts.tableRecords, 15266);
   assert.equal(meta.counts.tidemarks, tidemarks.length);
@@ -56,7 +59,7 @@ test('module counts match metadata', () => {
 
 test('every box and pack of the text map is listed as a box, with what it holds', () => {
   const packs = items.filter((item) => !item.inGame && /^Box\./.test(item.name.key));
-  assert.equal(packs.length, 33);
+  assert.equal(packs.length, 35);
   for (const pack of packs) assert.ok(pack.category === 'box' && pack.description?.vi && pack.description.en, pack.name.zh);
 });
 
@@ -64,7 +67,7 @@ test('characters and Tidemarks without a table row are listed with all their ski
   const LOCALES = ['zh', 'vi', 'en', 'ja', 'ru'];
   const complete = (text) => LOCALES.every((locale) => text[locale]);
   const written = characters.filter((hero) => !hero.raw);
-  assert.deepEqual(written.map((hero) => hero.id).sort(), [4009, 5009]);
+  assert.deepEqual(written.map((hero) => hero.id).sort(), [3008, 4009, 5009, 5012]);
   for (const hero of written) {
     assert.deepEqual(hero.talents.map((talent) => talent.Slot), [1, 2, 15, 25]);
     // As with every other character, the two small ones have no name.
@@ -74,7 +77,7 @@ test('characters and Tidemarks without a table row are listed with all their ski
     assert.ok(hero.damage && hero.outfits.length === 1);
   }
   const cards = tidemarks.filter((card) => !card.raw);
-  assert.deepEqual(cards.map((card) => [card.id, card.hero.id]).sort(), [[500901, 5009], [501001, 5010], [501101, 5011]]);
+  assert.deepEqual(cards.map((card) => [card.id, card.hero.id]).sort(), [[500901, 5009], [501001, 5010], [501101, 5011], [501201, 5012]]);
   for (const { equipDesc } of cards) {
     assert.deepEqual(equipDesc.map((row) => row.tier), [0, 1, 2, 3, 4, 5]);
     assert.ok(equipDesc.every((row) => complete(row.value)));
@@ -120,7 +123,7 @@ test('upcoming entries have no skills or effects yet, and no text of another cha
 test('enemies that only the text map has are listed apart from those a beta ships', () => {
   assert.deepEqual(
     upcoming.enemies.map((row) => row.id).sort((a, b) => a - b),
-    [1014, 1015, 1016, 1017, 1018, 1019, 1020, 3101, 3102, 3111, 3112, 3113, 3121, 3122, 3123, 3125, 3128]
+    [1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 2016, 2017, 3101, 3102, 3103, 3104, 3111, 3112, 3113, 3121, 3122, 3123, 3124, 3125, 3128]
   );
   const shipped = new Set(enemies.map((row) => row.id));
   for (const row of upcoming.enemies) {

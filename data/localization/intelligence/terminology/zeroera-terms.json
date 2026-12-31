@@ -1476,12 +1476,12 @@
         },
         {
           "sourceKey": "DesHeming_Attack_1",
-          "source": "延迟1秒发射一针麻醉制剂（速度30），对击中的敌人造成75%攻击力的法术伤害。",
+          "source": "射出麻醉针，对当前仇恨最高的目标造成自身攻击力75%的法术伤害",
           "target": "After a 1s delay, fires a shot of anesthetic (speed 30), dealing Magic DMG equal"
         },
         {
           "sourceKey": "DesIgna_Attack_1",
-          "source": "法杖射出一团黛默的雾气，攻击11码内最近的敌人，造成50%攻击力的法术伤害，并附加1层「腐蚀」：防御降低3%，最多5层，",
+          "source": "射出魔法弹，对当前仇恨最高的目标造成自身攻击力50%的法术伤害，并加1层腐蚀（防御降低3%，最多5层，持续6秒）",
           "target": "His staff shoots a ball of Daimo's mist at the nearest enemy within 11m, dealing"
         }
       ],
@@ -1540,17 +1540,17 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1001ps",
-          "source": "你在齐零科技的实验室里醒来，却想不起自己是谁。在发小奥普雷的劝说，以及一个陌生又熟悉的声音的指引下，你决定瞒下失忆，在蝎",
+          "source": "在梦境中，一个模糊的身影将重任委任于你。你追上去想要问清楚，却发现自己从陌生的病房里醒来。身旁自称奥普雷的矮小少年一脸担",
           "target": "You wake up in a Zero-Alignment Technologies lab with no memory of who you are. "
         },
         {
           "sourceKey": "AvgSummary.1002bb",
-          "source": "通过奥普雷的介绍，你大致了解了「齐零科技」以及蝎的身份，不等「补课」结束，灾祸竟突破赤晶防护袭击了齐零科技大楼，在奥普雷",
+          "source": "被齐零科技的工作人员赶出医务室后，你和奥普雷开始盘算接下来的事，没想到竟在防护墙内遇到了灾祸。雪上加霜的是，蝎还临时补充",
           "target": "From Opray you learn the basics about Zero-Alignment Technologies and who Parace"
         },
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
+          "source": "你与奥普雷追上犯人，但时间要来不及了！无奈之下，你们分头行事，你却马上就落入了狼耳少年手中！正当你试图感化他时，却发现他",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         }
       ],
@@ -1563,7 +1563,7 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1002bb",
-          "source": "通过奥普雷的介绍，你大致了解了「齐零科技」以及蝎的身份，不等「补课」结束，灾祸竟突破赤晶防护袭击了齐零科技大楼，在奥普雷",
+          "source": "被齐零科技的工作人员赶出医务室后，你和奥普雷开始盘算接下来的事，没想到竟在防护墙内遇到了灾祸。雪上加霜的是，蝎还临时补充",
           "target": "From Opray you learn the basics about Zero-Alignment Technologies and who Parace"
         },
         {
@@ -1609,7 +1609,7 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1001ps",
-          "source": "你在齐零科技的实验室里醒来，却想不起自己是谁。在发小奥普雷的劝说，以及一个陌生又熟悉的声音的指引下，你决定瞒下失忆，在蝎",
+          "source": "在梦境中，一个模糊的身影将重任委任于你。你追上去想要问清楚，却发现自己从陌生的病房里醒来。身旁自称奥普雷的矮小少年一脸担",
           "target": "You wake up in a Zero-Alignment Technologies lab with no memory of who you are. "
         },
         {
@@ -2161,12 +2161,12 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
+          "source": "你与奥普雷追上犯人，但时间要来不及了！无奈之下，你们分头行事，你却马上就落入了狼耳少年手中！正当你试图感化他时，却发现他",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         },
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
+          "source": "你与奥普雷追上犯人，但时间要来不及了！无奈之下，你们分头行事，你却马上就落入了狼耳少年手中！正当你试图感化他时，却发现他",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         },
         {
@@ -2184,7 +2184,7 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
+          "source": "你与奥普雷追上犯人，但时间要来不及了！无奈之下，你们分头行事，你却马上就落入了狼耳少年手中！正当你试图感化他时，却发现他",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         },
         {
@@ -2253,7 +2253,7 @@
       "examples": [
         {
           "sourceKey": "DesFang_Attack_1",
-          "source": "对目标造成100%自身防御的物理伤害。",
+          "source": "挥爪攻击当前仇恨最高的目标，造成自身防御100%的物理伤害",
           "target": "Deals Physical DMG equal to 100% of his DEF to the target."
         },
         {

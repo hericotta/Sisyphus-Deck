@@ -35,15 +35,15 @@ test('percentages have one decimal, seconds two, as each language writes them', 
 
 test('what does not grow with the level stays', () => {
   // The poison of Paracel, 20% a second, and the lower DEF of Ricochet's bat.
-  assert.match(at(5005, 'skill', 6).text, /150% of ATK.*20% of ATK/s);
-  assert.match(at(5007, 'skill', 6).text, /87% of ATK.*25% for 8s/s);
-  // The claw of Serval: the stab grows, the 20% on top do not.
-  assert.deepEqual(at(4001, 'normal', 6).numbers, ['180%', '120%']);
+  assert.match(at(5005, 'skill', 6).text, /150% of his ATK.*20% of ATK/s);
+  assert.match(at(5007, 'skill', 6).text, /87% of his ATK.*25% for 8s/s);
+  // Every third attack of Serval: the stab grows, the 20% on top do not.
+  assert.deepEqual(at(4001, 'normal', 6).numbers, ['180%']);
   assert.match(at(4001, 'normal', 6).text, /20% of ATK per second for 4s/);
   // The same number twice: the damage grows, the healing of summons is not known to.
   assert.match(at(5011, 'skill', 6).text, /45% of his ATK.*30% of their HP/s);
   // Ranges are no percentages: 1.5 m next to 42%.
-  assert.match(at(5010, 'skill', 6).text, /84% of ATK to enemies within 1\.5m.*84%.*25\.5%/s);
+  assert.match(at(5010, 'skill', 6).text, /84% of his ATK to enemies within 1\.5m.*84%.*25\.5%/s);
 });
 
 test('every skill with levels grows alike in every language, and level 1 is the text of the game', () => {

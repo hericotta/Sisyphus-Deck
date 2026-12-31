@@ -77,7 +77,7 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string }[] 
   // The crew photos that photos/ does not have.
   {
     folder: 'ui-sprite-common_assets_all',
-    file: /^farewell_photo_(?:AXE|Andoni|Coviello|Fang|Heming|Joshua|Liufeng|Oday|Opray|Ricochet|Sacador|Scorpion|Serval|Severin)\.png$/,
+    file: /^farewell_photo_(?:AXE|Andoni|Coviello|Fang|Heming|Joshua|Liufeng|Oday|Opray|Ricochet|Sacador|Scorpion|Serval|Severin|Yuri)\.png$/,
     section: 'photos'
   },
   // Story figures of the two characters to come (upcoming.ts).

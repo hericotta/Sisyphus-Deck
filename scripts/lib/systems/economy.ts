@@ -139,20 +139,21 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
   const rechargeById = new Map((tableData.Recharge || []).map((row) => [row.ID, row]));
   const coreToCrystal = (tableData.ShopRefreshPool || []).find((row) => row.Deduct?.Type === 1 && row.Deduct?.ID === 6 && row.Reward?.Type === 1 && row.Reward?.ID === 7);
   // ---- Month card, pass, gift packs and events: no table has them, only the text ----
-  // A pack says what is in it: "打开获得溯光密钥×1、精神力恢复试剂×3。". One pack holds a character.
+  // A pack says what is in it at the end of a greeting: "准备多点有备无患！即刻领取溯光密钥×1+精神力恢复试剂×3。"
+  // (until 2026-12-30 "打开获得溯光密钥×1、精神力恢复试剂×3。"). One pack holds a character.
   const byName = new Map<string | null, PageRef>([
     ...items.map(({ name, path, iconSrc, rareLevel }) => [name?.zh ?? null, { name, path, iconSrc, rareLevel }] as const),
     ...characters.map(({ name, path, assets, rareLevel }) => [name.zh, { name, path, iconSrc: assets?.avatarSrc ?? null, rareLevel }] as const)
   ]);
   const itemPath = (id: number) => items.find((item) => item.id === id)?.path ?? null;
   const packs = (first: number, last: number) => Array.from({ length: last - first + 1 }, (_, index) => first + index).flatMap((id) => {
-    const contents = /^打开获得(.+)。$/.exec(zhMap.get(`BoxDes.${id}`) ?? '')?.[1];
+    const contents = /(?:即可获得|后可获得|即刻领取|为你准备的|奖励是)([^。！]*×\d+)/.exec(zhMap.get(`BoxDes.${id}`) ?? '')?.[1];
     if (!contents) return [];
     return {
       id,
       name: textOrNull(`Box.${id}`),
       path: itemPath(id),
-      contents: contents.split('、').flatMap((part) => {
+      contents: contents.split('+').flatMap((part) => {
         const [, name, num] = /^(.+?)(?:×(\d+))?$/.exec(part)!;
         const found = byName.get(name);
         return found ? { ...found, num: num ? Number(num) : null } : [];

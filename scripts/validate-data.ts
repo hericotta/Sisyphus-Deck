@@ -179,7 +179,8 @@ assert(tables.every((table) => table.duplicateIds === 0), 'One or more source ta
 console.log('Validating normalized entity identities...');
 // 2026-12-29: two characters (4009, 5009) and three Tidemarks (500901, 501001, 501101) have no table row
 // yet, but the text map has their skills and effects: they are listed with the 22 and 20 of the tables.
-expectCount('characters', characters.length, 24);
+// 2026-12-31 data refresh: the text map now writes the skills and talents of Yuri (3008) and Farrar (5012).
+expectCount('characters', characters.length, 26);
 expectCount('characters in the tables', characters.filter((row) => row.raw).length, 22);
 // Every skill with levels says which numbers of its text grow (scripts/lib/skill-values.ts), and each
 // language has these numbers as often as the table says.
@@ -199,7 +200,8 @@ for (const { id, skills } of characters) {
     }
   }
 }
-expectCount('tidemarks', tidemarks.length, 23);
+// 2026-12-31 data refresh: and the effect of the Tidemark of Farrar (501201).
+expectCount('tidemarks', tidemarks.length, 24);
 expectCount('Tidemarks in the tables', tidemarks.filter((row) => row.raw).length, 20);
 expectCount('skills', skills.length, 279);
 expectCount('equipment', equipment.length, 54);
@@ -207,13 +209,15 @@ expectCount('equipment', equipment.length, 54);
 // shipped item list (in-game items stay at 165).
 // The 33 boxes and packs the text map names (Box.215, 231–290) are listed since 2026-12-29: 400.
 // The 4 rebate vouchers (Useable.390201–390204) of the top-up texts are listed with them: 404.
-expectCount('items', items.length, 404);
+// 2026-12-31 data refresh: 6 materials (213008, 215012, 251001, 252001, 252002, 265012) and boxes 292 and 293: 412.
+expectCount('items', items.length, 412);
 expectCount('items in the game', items.filter((row) => row.inGame).length, 165);
 expectCount('enemies', enemies.length, 59);
 expectCount('buffs', buffs.length, 9);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
-expectCount('story', story.length, 977);
+// One voice line of 977 is withheld since 2026-12-31 (scripts/lib/withheld.ts).
+expectCount('story', story.length, 976);
 expectCount('search documents', searchIndex.length, meta.counts.searchDocs);
 
 assert(meta.counts.characters === characters.length, 'meta character count mismatch');

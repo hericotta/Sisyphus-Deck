@@ -1,5 +1,6 @@
 /** Recruitment banners and their odds. */
 import type { GameTables } from '../game-tables.ts';
+import { literal } from '../textmap.ts';
 import type { Needs } from '../types.ts';
 
 /**
@@ -97,7 +98,7 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
     ...characters.map((hero) => [hero.name.zh, { id: hero.id, name: hero.name, path: hero.path, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null }] as const),
     ...tidemarks.map((card) => [card.name.zh, { id: card.id, name: card.name, path: card.path, rare: card.rareLevel ?? null, image: card.assets?.subAvatarSrc ?? null }] as const)
   ]);
-  /** "【当期UP·50%】洛无愿；【非UP5★纯角色】零/利齿（5★绝不歪汐痕）": the members, and which of them are UP. */
+  /** "【当期UP·50%】洛无愿；【其他5★失序者】零/利齿（5★只出失序者，不出汐痕）": the members, and which of them are UP. */
   const members = (key: string) => (zhMap.get(key) ?? '').replace(/（[^）]*）/g, '').split('；').flatMap((part) => {
     const up = /^【当期UP/.test(part);
     return part.replace(/^(?:【[^】]*】|[^：]*：)/, '').split('/').flatMap((name) => (byName.has(name) ? [{ ...byName.get(name)!, up }] : []));
@@ -132,14 +133,19 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
     const share = (pattern: RegExp) => shareIn(rules, pattern);
     const way = wayTo5(rules);
     const common = JSON.stringify(way) === commonWay;
-    const kind = rules.startsWith('【UP角色池】') ? 'character' : rules.startsWith('【UP汐痕池】') ? 'tidemark' : 'standard';
+    const kind = rules.startsWith('【UP失序者池') ? 'character' : rules.startsWith('【UP汐痕池') ? 'tidemark' : rules.startsWith('【新手池') ? 'beginner' : 'standard';
+    // "只能十连（每次十连七折，消耗7把），共可联络50次": it closes before a guaranteed 5★ could come.
+    const tenCost = number(/只能十连（[^）]*消耗(\d+)把）/);
+    const lasts = number(/共可联络(\d+)次/);
+    // "累计联络300次后，可从萨卡多、利齿、…中任选1名5★失序者（限1次）"
+    const [, after, choice] = /累计联络(\d+)次后，可从(.+?)中任选1名5★失序者/.exec(rules) ?? [];
     const sharedWith = /本池与「(.+?)」共用保底/.exec(rules)?.[1];
     const partner = sharedWith ? ids.find((other) => zhMap.get(`Gacha.GachaTabDes${other}`) === sharedWith)! : null;
     const pools = { 5: members(`Gacha.Gacha5StarHeroDes${id}`), 4: members(`Gacha.Gacha4StarHeroDes${id}`), 3: members(`Gacha.Gacha3StarHeroDes${id}`) };
     return {
       id,
       kind,
-      group: textOrNull(`UI.Gacha.Category.${{ standard: 1, character: 2, tidemark: 3 }[kind]}`),
+      group: kind === 'beginner' ? literal('新手池', 'Kênh tân thủ', 'Beginner banner') : textOrNull(`UI.Gacha.Category.${{ standard: 1, character: 2, tidemark: 3 }[kind]}`),
       name: nameOf(id),
       description: textOrNull(`Gacha.GachaDescription${id}`),
       ...way,
@@ -151,15 +157,19 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
       // stated 20.58% (tests/gacha-sim.test.mjs).
       fiveRestarts4: true,
       // Chance that a 5★ is the UP one, and the share of the UP ones among the 4★.
-      upRate: share(/出5★时(\d+)%/),
-      upRate4: share(/占4★产出(\d+)%/),
+      upRate: share(/出5★时(?:有)?(\d+)%/),
+      upRate4: share(/4★中有(\d+)%/),
+      freePick: after ? { after: Number(after), members: choice.split('、').flatMap((name) => byName.get(name) ?? []) } : null,
+      /** Ten-pulls only: the keys one costs, and the pulls after which the banner is gone. */
+      tenCost,
+      lasts,
       // Nothing to choose from: each has its UP members set.
       featured: [],
       sharedWith: partner ? nameOf(partner) : null,
       // Banners of one group count their pulls to the 5★ together.
       pityGroup: partner ? Math.min(id, partner) : null,
-      costItem: rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: 1 }),
-      costCrystal: rewardRef({ ID: 7, Type: 1, Num: number(/（(\d+)赤晶\/抽）/) ?? 0 }),
+      costItem: rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: tenCost ?? 1 }),
+      costCrystal: tenCost ? null : rewardRef({ ID: 7, Type: 1, Num: number(/（(\d+)赤晶\/抽）/) ?? 0 }),
       pools
     };
   });
@@ -219,9 +229,9 @@ export function buildGachaOdds({ tableData, gachaBanners, textBanners }: Needs<'
     .filter((entry) => entry.curve)
     .map((entry) => ({ ...entry.curve!, id: entry.id, banners: gachaBanners.filter((banner) => banner.pity5 === entry.curve!.hard).map((banner) => ({ id: banner.id, name: banner.name })) }));
 
-  // The banners of the text alone tell their curve in words; all of them have the same one.
+  // The banners of the text alone tell their curve in words; all that can reach a 5★ for sure have the same one.
   // Its consolidated rate comes out as the 3.00% they state (tests/modes.test.mjs).
-  const [first] = textBanners;
+  const first = textBanners.find((banner) => banner.pity5);
   if (first?.pity5 && first.base5 && first.softStart && first.step) {
     const { pity5, base5, softStart, step } = first;
     const chances = Array.from({ length: pity5 }, (_, index) => (index + 1 === pity5 ? 1 : Math.min(1, base5 + Math.max(0, index + 2 - softStart) * step)));

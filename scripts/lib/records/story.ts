@@ -11,6 +11,7 @@ import { collapse, genericTranslations, pickTextTranslation, safeText } from '..
 import { extraTitle } from '../atlas-arc.ts';
 import type { GameText, Needs, PageRef, Src, Text } from '../types.ts';
 import { readVoiceRows } from '../voices.ts';
+import { WITHHELD } from '../withheld.ts';
 
 /** A character as an entry links them. */
 type HeroRef = { id: number } & Pick<PageRef, 'name' | 'path' | 'iconSrc'>;
@@ -373,6 +374,7 @@ export function buildStory({
   }
   for (let i = 0; i < voiceRows.length; i += 1) {
     const row = voiceRows[i];
+    if (WITHHELD.has(row.VoiceDes)) continue;
     addStory('voice', row, i, {
       table: 'Voice',
       title: storyLocalized(row.VoiceName),

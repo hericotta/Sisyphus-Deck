@@ -15,7 +15,9 @@ const at = (folder: string, name: string) => `${R2_PUBLIC_BASE}/${folder}/${name
 const PLATE = ['lv', 'lan', 'zi', 'huang', 'hong'];
 /** Round plate in the colour of a rarity (1 to 5). */
 export const rosterPlate = (rarity: number) => at(LIST, `xihen_btn_touxiangdi_${PLATE[Math.min(5, Math.max(1, rarity)) - 1]}`);
-export const roundHead = (base: string) => `${R2_PUBLIC_BASE}/head/Round_Role_Head_${base}_1.webp`;
+/** The round head goes with the square portrait of the lists; who has only another small picture shows that one. */
+export const roundHead = ({ base, avatarSrc }: { base: string | null; avatarSrc: string | null }) =>
+  avatarSrc?.includes('/roles/') ? `${R2_PUBLIC_BASE}/head/Round_Role_Head_${base}_1.webp` : avatarSrc;
 
 /* ---- Talent tree ---- */
 

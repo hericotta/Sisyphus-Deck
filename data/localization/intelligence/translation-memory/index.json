@@ -3,10 +3,10 @@
   "description": "Parallel source→target pairs from the text maps corrected in this repository and the Crowdin XLIFF snapshot. Observation only; no pair is approved terminology.",
   "sourceLanguage": "zh-CN",
   "inputs": {
-    "data/source/StringCn_zh-Hans.textmap.json": "82a34c3192222fd95f7cb16b63c65e75d0aa2bb2acd32f30cf2c8d5db412d808",
+    "data/source/StringCn_zh-Hans.textmap.json": "d79587d7cd1291012d721679ab133d841f5eda573f2934ae9b5cd16faf74e7c1",
     "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "4535b5568f5863c17660c6b426c9ebf9a9f72469c0be64ea5d3177a11c0ea959",
     "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "cb6ad7d2f772be8b16d3b2505f6888f3d1ca912e36b6f44a07058dd64b3db926",
-    "data/localization/intelligence/vi-corpus.json": "23e01fd6580ef79b49ee634f578f56e7657179605194994da3c8b73b8490b7c1"
+    "data/localization/intelligence/vi-corpus.json": "73e01c17ee7e503d34e5b84cb4bbcc70eaef108e89ee7e5c09e9c99f134effc2"
   },
   "counts": {
     "en": 10354,

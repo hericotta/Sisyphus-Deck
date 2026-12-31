@@ -16,13 +16,19 @@ test('every skill carries the cooldown of the skill table, and an Ultimate its e
   assert.equal(hero(5003).skillGroups.ultimate.cooldown, null);
   for (const { raw, skillGroups } of characters) {
     for (const skill of [skillGroups.normal, skillGroups.skill].filter(Boolean)) {
-      // A character without a table row (upcoming.ts) has no cooldown either: null, not a guess.
+      // A character without a table row (upcoming.ts) has the cooldown of the skill object in the game package.
       if (raw) assert.ok(skill.cooldown > 0 && skill.energy === null, skill.dataName);
-      else assert.ok(skill.cooldown === null && skill.energy === null, skill.dataName);
+      else assert.deepEqual([skill.cooldown, skill.energy], [skill === skillGroups.normal ? 4 : 12, null], skill.dataName);
       // It is not told a second time in the text.
       assert.doesNotMatch(skill.description.zh, /冷却(?:时间)?\s*\d+秒/, skill.dataName);
     }
   }
+});
+
+test('the newer skill objects of the game package go before the cooldowns of the table', () => {
+  // The table of 2026-12-01 says 3 and 9 seconds for Mikololo, his skill objects of 2026-12-31 say 5 and 13.
+  const { normal, skill } = hero(5011).skillGroups;
+  assert.deepEqual([normal.cooldown, skill.cooldown], [5, 13]);
 });
 
 test('the bar of an Ultimate starts and fills by the role, as the official demo shows', () => {
@@ -42,6 +48,9 @@ test('the bar of an Ultimate starts and fills by the role, as the official demo 
   }
   const gain = (id) => [hero(id).skillGroups.normal.energyGain, hero(id).skillGroups.skill.energyGain];
   assert.deepEqual([gain(5002), gain(5007), gain(5005)], [[6, 20], [6, 30], [3, 18]]);
+  // Written into the package of 2026-12-31: Anthony, Oday, Coviello, Mikololo, and those without a table row.
+  assert.deepEqual([3006, 3007, 5010, 5011].map(gain), [[3, 10], [5, 22], [3, 15], [3, 15]]);
+  assert.deepEqual([3008, 4009, 5009, 5012].map(gain), [[3, 18], [3, 15], [3, 15], [3, 15]]);
   // The bundle has no skill object of Severin, and none is made up.
   assert.deepEqual(gain(5004), [null, null]);
 });
