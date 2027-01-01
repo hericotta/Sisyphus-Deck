@@ -170,6 +170,15 @@ test('splash assets are public R2 URLs from the registry, with placeholder fallb
   const opray = characters.find((row) => row.id === 4002);
   assert.match(opray.assets.staticSrc, /^https:\/\/pub-[0-9a-f]+\.r2\.dev\/Opray_FullArt-T\.png$/);
   assert.match(opray.assets.animatedSrc, /\/Opray_idle\.webp$/);
+  // Tidemarks with no table row (upcoming.ts) ship no FullArt-T, so their landscape
+  // splash is rendered from the spine: a still frame and an animated WebP from the
+  // media library. Luo Wuyuan's card art is named WuyuanLuo, not its LuWuyuan base.
+  const coviello = tidemarks.find((row) => row.id === 501001);
+  assert.match(coviello.assets.subStaticSrc, /\/spine-still\/Tachie_CovielloSub1\.webp$/);
+  assert.match(coviello.assets.subAnimatedSrc, /\/spine-anim\/Tachie_CovielloSub1\.webp$/);
+  const luwuyuan = tidemarks.find((row) => row.id === 500901);
+  assert.match(luwuyuan.assets.subStaticSrc, /\/spine-still\/Tachie_WuyuanLuoSub1\.webp$/);
+  assert.match(luwuyuan.assets.subAnimatedSrc, /\/spine-anim\/Tachie_WuyuanLuoSub1\.webp$/);
 });
 
 test('entity identities are unique', () => {

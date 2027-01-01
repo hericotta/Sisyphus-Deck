@@ -107,15 +107,21 @@ export function loadArt(root: string) {
     if (!base) return { ...EMPTY_SPLASH };
     const entries = splashByBase.get(base) ?? [];
     const find = (scope: string, mode: string) => entries.find((entry) => entry.scope === scope && entry.mode === mode)?.path ?? null;
-    const animatedSrc = find('character', 'dynamic');
+    // The splash registry is first; the rendered spine GIF (Tachie_{Base}) stands in
+    // where a character has no idle in the tables (e.g. Fang, Piece).
+    const animatedSrc = find('character', 'dynamic') ?? mediaSrc('spine-gif', `Tachie_${base}`);
     // No splash yet: the character photo (farewell_photo_{Base}, a scene) stands in.
     const staticSrc = find('character', 'static') ?? find('character', 'photo') ?? mediaSrc('photos', `farewell_photo_${base}`);
     // Affinity CG ({Base}_FavorCG_HQ): wide illustration, with its size for the layout box.
     const cg = entries.find((entry) => entry.scope === 'character' && entry.mode === 'favor-cg');
-    const subAnimatedSrc = find('tidemark', 'dynamic');
-    // Without splash art: the scene of the outfit screen (1024x1024), else the list card (393x512).
+    // Likewise for the Tidemark idle (Tachie_{Base}Sub1): the four Tidemarks with no
+    // table row (upcoming.ts) use the landscape animated WebP rendered from the spine,
+    // keyed by their picture/battle name; other GIF-only Tidemarks keep their portrait GIF.
+    const subAnimatedSrc = find('tidemark', 'dynamic') ?? mediaSrc('spine-anim', `Tachie_${base}Sub1`) ?? mediaSrc('spine-gif', `Tachie_${base}Sub1`);
+    // No FullArt-T: the still frame rendered from the spine (landscape, the full scene),
+    // else the outfit-screen scene (1024x1024), else the narrow list card (393x512).
     // Never none next to an animation: the page would load that instead, up to 46 MB.
-    const subStaticSrc = find('tidemark', 'static') ?? mediaSrc('skins', `Skin_Display_${base}Sub1_2`) ?? mediaSrc('roles', `Role_List_${base}Sub1_2`);
+    const subStaticSrc = find('tidemark', 'static') ?? mediaSrc('spine-still', `Tachie_${base}Sub1`) ?? mediaSrc('skins', `Skin_Display_${base}Sub1_2`) ?? mediaSrc('roles', `Role_List_${base}Sub1_2`);
     return {
       base,
       animatedSrc,

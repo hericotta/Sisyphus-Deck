@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-31T18:51:41.314Z",
+  "listedAt": "2027-01-01T01:56:20.444Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
@@ -32967,6 +32967,46 @@
       "format": "WebP"
     },
     {
+      "key": "spine-anim/Tachie_CovielloSub1.webp",
+      "size": 3093598,
+      "etag": "d44db9189b4cb729ce6784320be85758",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:25.622Z",
+      "width": 1024,
+      "height": 434,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "spine-anim/Tachie_FarrarSub1.webp",
+      "size": 3389256,
+      "etag": "8c3e19fc1d285330da63bc5067b10fc7",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:30.185Z",
+      "width": 1024,
+      "height": 650,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "spine-anim/Tachie_MikololoSub1.webp",
+      "size": 3570480,
+      "etag": "f02f463d194f92f4c793206fc0e6b343",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:27.909Z",
+      "width": 1024,
+      "height": 448,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "spine-anim/Tachie_WuyuanLuoSub1.webp",
+      "size": 5720382,
+      "etag": "a3cce0597876279278056ddc4831bbc9",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:32.269Z",
+      "width": 1024,
+      "height": 474,
+      "format": "Animated WebP"
+    },
+    {
       "key": "spine-gif/Dec22_Falar.gif",
       "size": 690346,
       "etag": "f4cc34e554f70d44a75f19ba0358a10c",
@@ -34115,6 +34155,46 @@
       "width": 256,
       "height": 512,
       "format": "GIF"
+    },
+    {
+      "key": "spine-still/Tachie_CovielloSub1.webp",
+      "size": 420210,
+      "etag": "ef01c2dca5767daea03d86bb6817f1b4",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:24.674Z",
+      "width": 3416,
+      "height": 1448,
+      "format": "WebP"
+    },
+    {
+      "key": "spine-still/Tachie_FarrarSub1.webp",
+      "size": 512302,
+      "etag": "0103c4eb249c9be9284d8b41bac9fb37",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:28.783Z",
+      "width": 3416,
+      "height": 2168,
+      "format": "WebP"
+    },
+    {
+      "key": "spine-still/Tachie_MikololoSub1.webp",
+      "size": 458416,
+      "etag": "3a62855e89a42b35381240c52487e6b2",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:26.516Z",
+      "width": 3412,
+      "height": 1492,
+      "format": "WebP"
+    },
+    {
+      "key": "spine-still/Tachie_WuyuanLuoSub1.webp",
+      "size": 721222,
+      "etag": "467e794eee39132d8a6f80d6fdb0bfaa",
+      "contentType": "image/webp",
+      "lastModified": "2027-01-01T01:55:31.196Z",
+      "width": 3408,
+      "height": 1576,
+      "format": "WebP"
     },
     {
       "key": "spine/AXE/AXE.atlas",

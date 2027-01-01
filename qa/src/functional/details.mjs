@@ -642,27 +642,23 @@ export const detailTests = [
     suite: 'details',
     tags: ['regression', 'assets'],
     severity: 'P2',
-    preconditions: 'AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tidemarks/501001 has only a still.',
+    preconditions: 'AXE (character 5006), Tidemark 500601 and Tidemark 501001 all have both animated and still splash art; 501001 takes its landscape pair from the spine render (no table row).',
     steps: [
       'Open /characters/5006 and assert the splash mode toggle exists.',
       'Switch mode and back, checking src, data-splash-mode, localStorage and the image bounding box.',
       'Repeat on /tidemarks/500601.',
-      'Open /tidemarks/501001 and assert no dead toggle is rendered.'
+      'Repeat on /tidemarks/501001, whose landscape pair is rendered from the spine.'
     ],
-    expected: 'The toggle only appears when both forms exist, switches instantly without layout shift and persists the preference.',
+    expected: 'The toggle appears whenever both forms exist, switches instantly without layout shift and persists the preference.',
     async run(ctx) {
       await ctx.goto('/characters/5006');
       const character = await exerciseSplashToggle(ctx.page);
       await ctx.goto('/tidemarks/500601');
       const tidemark = await exerciseSplashToggle(ctx.page);
       await ctx.goto('/tidemarks/501001');
-      assertEqual(
-        await ctx.page.locator('[data-splash-toggle]').count(),
-        0,
-        'Still-only Tidemark page shows a dead toggle'
-      );
+      const rendered = await exerciseSplashToggle(ctx.page);
       ctx.setActual(
-        `Character switched ${character.initial} -> ${character.toggled}; Tidemark switched ${tidemark.initial} -> ${tidemark.toggled}; still-only page had no toggle.`
+        `Character switched ${character.initial} -> ${character.toggled}; Tidemark switched ${tidemark.initial} -> ${tidemark.toggled}; rendered Tidemark switched ${rendered.initial} -> ${rendered.toggled}.`
       );
     }
   },
