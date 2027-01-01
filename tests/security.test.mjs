@@ -79,9 +79,10 @@ test('the shell sets the core security headers', () => {
   const config = fs.readFileSync('vite.config.ts', 'utf8');
   assert.match(config, /'default-src': \['self'\]/);
   assert.doesNotMatch(config.match(/'script-src': .*/)[0], /unsafe|https?:|\*/);
-  // Raw text cannot become markup: only these two named policies exist.
+  // Raw text cannot become markup: only Svelte and JsonLd have HTML policies.
+  // model-runtime mints one same-origin script URL (the Cubism core) and nothing else.
   assert.match(config, /'require-trusted-types-for': \['script'\]/);
-  assert.match(config, /'trusted-types': \['svelte-trusted-html', 'json-ld'\]/);
+  assert.match(config, /'trusted-types': \['svelte-trusted-html', 'json-ld', 'model-runtime'\]/);
 });
 
 test('static files carry the basic security headers on Vercel', () => {

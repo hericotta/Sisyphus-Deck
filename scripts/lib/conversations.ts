@@ -66,31 +66,78 @@ export function readTextMessages({ rows, levels, pushes, hero, localize, playerI
     const told = new Set<number>();
     let action: Text | null = null;
 
+    function reachesTold(startId: number) {
+      const seen = new Set<number>();
+      let row = byId.get(startId);
+      for (let guard = 0; row && guard < 40; guard++) {
+        if (told.has(row.ID)) return true;
+        if (seen.has(row.ID)) return false;
+        seen.add(row.ID);
+        if (row.Class === END) return false;
+        const nextId = row.Class === CHOICE ? byId.get(row.Next[0])?.Next[0] : row.Next[0];
+        if (nextId === undefined || nextId === -1) return false;
+        if (told.has(nextId)) return true;
+        row = byId.get(nextId);
+      }
+      return false;
+    }
+
     function read(start: number, aside?: { aside: true }) {
       const lines: Line[] = [];
-      for (let row = byId.get(start); row && !told.has(row.ID); row = byId.get(row.Next[0])) {
-        told.add(row.ID);
-        if (row.Class === END) {
-          if (row.Text[0] !== GO) action = firstPart(localize(row.Text[0])!);
+      const visit = (startId: number) => {
+        for (let row = byId.get(startId); row && !told.has(row.ID); ) {
+          told.add(row.ID);
+          if (row.Class === END) {
+            if (!aside && row.Text[0] !== GO) action = firstPart(localize(row.Text[0])!);
+            break;
+          }
+          if (row.Class !== CHOICE) {
+            lines.push({ type: 'speech', who: isPlayer(row) ? 1 : 0, text: localize(row.Text[0]), ...aside });
+            const next = row.Next[0];
+            row = next && next !== -1 ? byId.get(next) : undefined;
+            continue;
+          }
+          const choiceId = row.ID;
+          const options = row.Next.map((next) => {
+            const option = byId.get(next);
+            if (!option) throw new Error(`HobbyDialogue ${choiceId}: missing option ${next}`);
+            return option;
+          });
+          for (const option of options) {
+            if (told.has(option.ID)) continue;
+            told.add(option.ID);
+            lines.push({ type: 'choice', who: 1, text: localize(option.Text[0]), ...aside });
+          }
+          const nextIds = [...new Set(options.map((option) => option.Next[0]))];
+          if (nextIds.length <= 1) {
+            const next = nextIds[0];
+            row = next && next !== -1 ? byId.get(next) : undefined;
+            continue;
+          }
+          // The answers are not the same line. Follow each one until it rejoins.
+          for (const next of nextIds) {
+            if (next && next !== -1 && !told.has(next)) visit(next);
+          }
           break;
         }
-        if (row.Class !== CHOICE) {
-          lines.push({ type: 'speech', who: isPlayer(row) ? 1 : 0, text: localize(row.Text[0]), ...aside });
-          continue;
-        }
-        // Each option is a row of its own that repeats the text; all lead to the same answer.
-        const options = row.Next.map((next) => byId.get(next)!);
-        for (const option of options) {
-          told.add(option.ID);
-          lines.push({ type: 'choice', who: 1, text: localize(option.Text[0]), ...aside });
-        }
-        if (new Set(options.map((option) => option.Next[0])).size !== 1) throw new Error(`HobbyDialogue ${row.ID}: the options lead to different answers`);
-        row = options[0];
-      }
+      };
+      visit(start);
       return lines;
     }
 
     const lines = read(group[0].ID);
+    // Some prompts sit beside the chain and step back onto a line already read.
+    // They are still the game's own words, so they stay, marked as asides.
+    let absorbed = true;
+    while (absorbed) {
+      absorbed = false;
+      for (const row of group) {
+        if (told.has(row.ID) || !reachesTold(row.ID)) continue;
+        lines.push(...read(row.ID, { aside: true }));
+        absorbed = true;
+        break;
+      }
+    }
     const push = pushOf.get(id);
     const opening = push ? read(push.DayStartId, { aside: true }) : [];
     const lost = group.filter((row) => !told.has(row.ID));
