@@ -346,9 +346,20 @@ test('text messages are read from the first row to the last, each option once', 
   );
   assert.deepEqual([chat.level, chat.story, chat.action.zh, chat.action.vi, chat.hours], [2, 'Script', 'to the shop', 'vi to the shop', { from: 6, to: 11 }]);
 
-  // A table that changes shape stops the build instead of losing text.
+  // A row nothing reaches, and that leads nowhere already read, still stops the build.
   assert.throws(() => readTextMessages({ rows: [...rows, say(1008, 2, 'lost', -1)], ...source }), /nothing leads to 1008/);
-  assert.throws(() => readTextMessages({ rows: rows.map((row) => (row.ID === 1004 ? { ...row, Next: [1006] } : row)), ...source }), /different answers/);
+  // Options that do not share an answer are both kept, up to where they meet.
+  const [branched] = readTextMessages({ rows: rows.map((row) => (row.ID === 1004 ? { ...row, Next: [1006] } : row)), ...source });
+  assert.deepEqual(
+    branched.lines.map((line) => [line.type, line.who, line.text.zh, Boolean(line.aside)]),
+    [
+      ['speech', 0, 'hello', false],
+      ['choice', 1, 'a', false],
+      ['choice', 1, 'b', false],
+      ['speech', 0, 'bye', false],
+      ['speech', 0, 'good day', true]
+    ]
+  );
   assert.throws(() => readTextMessages({ rows, ...source, levels: [] }), /no character sends it/);
 });
 

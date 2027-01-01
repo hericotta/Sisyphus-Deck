@@ -20,6 +20,7 @@ const templateScripts = [...fs.readFileSync('src/app.html', 'utf8').matchAll(/<s
 );
 
 export default defineConfig({
+  assetsInclude: ['**/*.moc3'],
   plugins: [
     tailwindcss(),
     sveltekit({
@@ -41,13 +42,16 @@ export default defineConfig({
                 'style-src': ['self', 'unsafe-inline'],
                 'img-src': ['self', R2_PUBLIC_BASE],
                 'media-src': ['self', R2_PUBLIC_BASE],
+                // Spine and Live2D players fetch the original model, atlas and textures.
+                'connect-src': ['self', R2_PUBLIC_BASE],
                 'object-src': ['none'],
                 'base-uri': ['self'],
                 'form-action': ['self'],
                 'frame-ancestors': ['none'],
                 // Text becomes markup only through Svelte's own policy or the one of JsonLd.svelte.
+                // model-runtime may only mint the same-origin Cubism core URL (MotionStage.svelte).
                 'require-trusted-types-for': ['script'],
-                'trusted-types': ['svelte-trusted-html', 'json-ld']
+                'trusted-types': ['svelte-trusted-html', 'json-ld', 'model-runtime']
               }
             },
       // Detect a new deploy so the next navigation does a full page load

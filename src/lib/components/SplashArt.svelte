@@ -4,9 +4,11 @@
   import { rarityLabel } from '#lib/format';
   import RubyText from './RubyText.svelte';
   import { r2Src } from '#lib/assets';
+  import { motionFor } from '#lib/motions';
   import Icon from './Icon.svelte';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import StoryFigure from './StoryFigure.svelte';
+  import MotionStage from './MotionStage.svelte';
 
   /** Per-device splash art mode preference (QA contract key; see qa/src/functional/details.mjs DET-001). */
   const STORAGE_KEY = 'st-splash-mode';
@@ -47,6 +49,14 @@
 
   let animatedSrc = $derived(r2Src(kind === 'tidemark' ? assets?.subAnimatedSrc : assets?.animatedSrc));
   let stillSrc = $derived(r2Src(kind === 'tidemark' ? assets?.subStaticSrc : assets?.staticSrc));
+  // GIFs are rendered stand-ins. Where the bucket has the original Live2D or Spine
+  // model, that is what the animated mode plays, at the file's own quality.
+  let motion = $derived(motionFor(animatedSrc));
+  let motionFailed = $state(false);
+  $effect(() => {
+    animatedSrc;
+    motionFailed = false;
+  });
   let broken = $state<Record<string, boolean>>({});
   // Still art is always the default; the animated version is shown only when
   // the visitor asks for it with the toggle. The explicit choice is persisted
@@ -72,6 +82,7 @@
           : null
   );
   let isAnimated = $derived(Boolean(liveSrc && liveSrc === animatedSrc));
+  let showMotion = $derived(Boolean(isAnimated && motion && !motionFailed));
   let modeLabel = $derived(
     liveSrc
       ? isAnimated
@@ -102,6 +113,11 @@
   data-splash-mode={liveSrc ? (isAnimated ? 'animated' : 'still') : 'missing'}
 >
   {#if liveSrc}
+    {#if showMotion && motion}
+      {#key motion.model}
+        <MotionStage {motion} onfail={() => (motionFailed = true)} />
+      {/key}
+    {/if}
     <img
       src={liveSrc}
       alt={title}
@@ -111,7 +127,7 @@
       fetchpriority={loading === 'eager' ? 'high' : undefined}
       decoding="async"
       draggable="false"
-      class="h-full w-full {fit === 'contain' ? 'object-contain object-center' : 'object-cover object-top'}"
+      class="h-full w-full {fit === 'contain' ? 'object-contain object-center' : 'object-cover object-top'} {showMotion ? 'invisible' : ''}"
       onerror={handleImageError}
     />
   {:else if kind === 'hero' && r2Src(assets?.figure?.src)}
