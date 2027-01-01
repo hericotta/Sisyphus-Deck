@@ -423,7 +423,7 @@ test('an outfit and the Tidemark it comes with name each other', () => {
   const characters = read('characters.json');
   const tidemarks = read('tidemarks.json');
   const outfits = characters.flatMap((hero) => hero.outfits.filter((outfit) => outfit.tidemarkPath).map((outfit) => ({ hero, outfit })));
-  assert.equal(outfits.length, 20);
+  assert.equal(outfits.length, 22);
   for (const { hero, outfit } of outfits) {
     const card = tidemarks.find((entry) => entry.path === outfit.tidemarkPath);
     assert.equal(card.heroId, hero.id, `${outfit.id} belongs to another character`);
@@ -431,7 +431,7 @@ test('an outfit and the Tidemark it comes with name each other', () => {
     for (const language of ['zh', 'vi', 'en', 'ja', 'ru']) assert.equal(card.name[language], outfit.name[language], `${outfit.id} ${language}`);
     assert.deepEqual(card.outfit, { path: `${hero.path}#outfits`, imageSrc: outfit.imageSrc });
   }
-  assert.equal(tidemarks.filter((card) => card.outfit).length, 20);
+  assert.equal(tidemarks.filter((card) => card.outfit).length, 22);
 });
 
 test('shops and achievements match the beta screens', () => {
