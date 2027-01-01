@@ -70,5 +70,16 @@ export const SKILL_VALUES: Record<string, SkillValue[]> = {
   Mikololo_Attack_1: [percent(80)],
   // The table is from before this skill was changed and has one multiplier. Damage always grows with
   // the main one; nothing says that the healing of summons (the second 30%) or their 3 seconds do.
-  Mikololo_Attack_2: [percent(30, [1, 0])]
+  Mikololo_Attack_2: [percent(30, [1, 0])],
+  // Yuri, F., Luo Wuyuan, Farrar: HeroTalentLevel of the later build. One multiplier, so the hit grows
+  // and a damage-over-time or a buff written beside it does not. Farrar's first skill has both: the
+  // 50% of 「实」 on the main one, the 80% of 「判」 on the second (1000–1500). His 5% a stack does not.
+  Yuri_Attack_1: [percent(75)],
+  Yuri_Attack_2: [percent(80)],
+  F_Attack_1: [percent(50)],
+  F_Attack_2: [percent(60)],
+  WuyuanLuo_Attack_1: [percent(70)],
+  WuyuanLuo_Attack_2: [percent(285)],
+  Farrar_Attack_1: [percent(50), percent(80, [2])],
+  Farrar_Attack_2: [percent(100)]
 };

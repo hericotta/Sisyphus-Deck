@@ -30,12 +30,12 @@ and `enSource` stay in every record.
 | --- | --- | --- |
 | `meta.json` | — | Build metadata, generatedAt, source hashes, counts |
 | `tables-index.json` | 160 | Index of every source table with row count and build disposition |
-| `characters.json` | 26 | The 22 of `Hero`, and `5012`, `5009`, `4009` and `3008`, whom only the text map has: description, skills, talents and Reconstruction from their texts (`scripts/lib/records/upcoming.ts`), `raw: null`, no `levels`, no class and no position. Their `rareLevel` is read from the first digit of the ID, which holds for every ID of the tables that starts with 4 or 5. A skill with levels has `scaling: {node, levels, values}`: the two multipliers of each level, and `values`, the numbers of its description they are for (`scripts/lib/skill-values.ts`; written into the text by `src/lib/skill-scaling.ts`). The description itself has the numbers of level 1 |
-| `tidemarks.json` | 24 | The 20 of `SubCard`, and `501201`, `501101`, `501001` and `500901` from the text map: name and equipment effect, no `levels`, `talents` or story |
+| `characters.json` | 26 | The 26 of `Hero`, including Yuri (`3008`), F. (`4009`), Luo Wuyuan (`5009`) and Farrar (`5012`) from the later build. A skill with levels has `scaling: {node, levels, values}`: the two multipliers of each level, and `values`, the numbers of its description they are for (`scripts/lib/skill-values.ts`; written into the text by `src/lib/skill-scaling.ts`). The description itself has the numbers of level 1 |
+| `tidemarks.json` | 24 | The 22 of `SubCard` (including `500901` and `501201`), and `501101` and `501001` from the text map: name and equipment effect, no `levels`, `talents` or story of their own beyond the text |
 | `upcoming.json` | 6 | What only the text map has: 3 characters (`5008`, `4008`, `4007`) and 3 Tidemarks (`500801`, `500701`, `300701`) with a name but no skills or effect yet |
 | `skills.json` | 279 | Hero skills |
 | `equipment.json` | 54 | Equipment |
-| `items.json` | 412 | 165 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 247 names of the text map no table uses yet. Built by `scripts/lib/items.ts` |
+| `items.json` | 412 | 171 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 241 names of the text map no table uses yet. Built by `scripts/lib/items.ts` |
 | `redirects.json` | 1,497 | Addresses of the two older item lists and of the former drop packs (`/drops/[id]`) → page that shows the thing now |
 | `enemies.json` | 82 | The 59 of `Monster` (28 enemies and 31 event or stage versions of them: `copyOf`, `mode`, `versions`), and 23 that only the text map and the enemy settings have: `raw: null`, no tier, role, `levels` or picture. `unit` (range, speed, resistances) and `cooldowns` come from `data/archive-overlay/enemy-settings.json`, which is newer and more exact than `Unit` and `Skill`; the tables fill in where it has nothing. `stages` are those whose waves bring the enemy (`scripts/lib/records/stages.ts`). `drops` is filled for the 13 enemies of field battles only: every other `MonsterLevel` row names pack 1, whose pools do not exist. A skill with `upcoming: true` stands in the text map only (`101202`, `201102`) |
 | `buffs.json` | 9 | Abyss buffs |
@@ -145,12 +145,11 @@ The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:
 - **Cooldowns** — `cooldown` of a skill is `Skill.CD`, except where the skill object of the bundle of
   2026-12-31 is newer or the only source (`COOLDOWN` in `scripts/lib/skill-energy.ts`): Mikololo (5/13 s,
   the table 3/9) and the characters without a table row (4/12 s). For everyone else the two agree.
-- **Voices without a table row** — of the characters only the text map has, F. (4009) and Yuri (3008) show
-  their lines (`voicesOf` in `scripts/lib/records/upcoming.ts`); those of 5009 and 5012 have not been added.
+- **Voices** — every character with a `Voice` row, including F. (4009), Yuri (3008), Luo Wuyuan (5009) and Farrar (5012). Three suggestive lines of the last two are not listed.
 - **Packs** — what a pack holds is read from the end of its description (`…即刻领取溯光密钥×1+贝里×200000。`,
   `buildTopUp` in `scripts/lib/systems/economy.ts`).
-- **Tidemarks (20)** — `SubCard` records, separate static/dynamic splash slots, linked
-  to the hero via `HeroID`.
+- **Tidemarks (22)** — `SubCard` records, separate static/dynamic splash slots, linked
+  to the hero via `HeroID`. Coviello (`501001`) and Mikololo (`501101`) still have only the text map.
 - **Skills** — normalized from `Skill`; the 178 named ones are listed and searchable.
 - **Equipment (54)** — `Equip` + localized names (`EquipName.<n>`).
 - **Items** — one record per thing the player can own. Rows of different tables that

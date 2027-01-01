@@ -394,9 +394,33 @@ export function buildCharacters({
       role: heroRole(hero, unitById.get(hero.UnitID)),
       formation: classEntry(HERO_POSITION, unitById.get(hero.UnitID)?.Position),
       damage: classEntry(HERO_DAMAGE, HERO_DAMAGE_FIX[hero.ID] ?? unitById.get(hero.UnitID)?.DamageType),
-      assets: splashForBase(splashBase(hero.DataName)),
-      /** The game's six cuts of the character for the Reconstruction are there (synergy_{id}_{1–6}). */
-      shardArt: true,
+      // Art registered under the ID fills what the data name does not name (3008.webp, the still of 4009).
+      // Yuri, F., Luo Wuyuan and Farrar keep their splash under the id; the data name only finds a GIF or a farewell photo.
+      assets: (() => {
+        const named = splashForBase(splashBase(hero.DataName));
+        const byId = splashForBase(String(hero.ID));
+        const assets = { ...named };
+        const fill = (key: 'animatedSrc' | 'staticSrc' | 'cardSrc' | 'avatarSrc' | 'subAnimatedSrc' | 'subStaticSrc' | 'subCardSrc' | 'subAvatarSrc') => {
+          if (assets[key] == null && byId[key] != null) assets[key] = byId[key];
+        };
+        fill('animatedSrc');
+        fill('staticSrc');
+        fill('cardSrc');
+        fill('avatarSrc');
+        fill('subAnimatedSrc');
+        fill('subStaticSrc');
+        fill('subCardSrc');
+        fill('subAvatarSrc');
+        if (assets.subStaticSize == null && byId.subStaticSize != null) assets.subStaticSize = byId.subStaticSize;
+        if (assets.favorCg == null && byId.favorCg != null) assets.favorCg = byId.favorCg;
+        if (byId.staticSrc && /\/\d+_FullArt/.test(byId.staticSrc)) {
+          assets.staticSrc = byId.staticSrc;
+          if (byId.animatedSrc) assets.animatedSrc = byId.animatedSrc;
+        }
+        return assets;
+      })(),
+      /** The game's six cuts of the character for the Reconstruction, where the bucket has them. */
+      shardArt: Boolean(mediaSrc('ui', `synergy_${hero.ID}_1`)),
       talentArtSrc: mediaSrc('ui', (tableData.HeroTalentLayout || []).find((row) => row.ID === unitById.get(hero.UnitID)?.Occupation)?.Bg),
       skillUnlocks: skillEntries,
       skills: [...uniqueSkills.values()],

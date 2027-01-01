@@ -170,18 +170,17 @@ assert(
 console.log('Validating source table inventory...');
 expectCount('tables', tables.length, 160);
 // 2026-12-28 data refresh: the newest game export has 15,266 records (was 14,843
-// through the archive overlay on the older source); the overlay no longer adds any.
-expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 15266);
+// through the archive overlay on the older source).
+// 2027-01-01: rows of Yuri, F., Luo Wuyuan and Farrar from the later build, their four letters and two Tidemark echoes: 16,351.
+expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 16351);
 uniqueValues(tables, (table) => table.name, 'tables');
 assert(tables.filter((table) => table.empty).length === 6, `Expected 6 empty source tables, found ${tables.filter((table) => table.empty).length}`);
 assert(tables.every((table) => table.duplicateIds === 0), 'One or more source tables contain duplicate IDs');
 
 console.log('Validating normalized entity identities...');
-// 2026-12-29: two characters (4009, 5009) and three Tidemarks (500901, 501001, 501101) have no table row
-// yet, but the text map has their skills and effects: they are listed with the 22 and 20 of the tables.
-// 2026-12-31 data refresh: the text map now writes the skills and talents of Yuri (3008) and Farrar (5012).
+// 2027-01-01: Yuri (3008), F. (4009), Luo Wuyuan (5009) and Farrar (5012) have Hero rows.
 expectCount('characters', characters.length, 26);
-expectCount('characters in the tables', characters.filter((row) => row.raw).length, 22);
+expectCount('characters in the tables', characters.filter((row) => row.raw).length, 26);
 // Every skill with levels says which numbers of its text grow (scripts/lib/skill-values.ts), and each
 // language has these numbers as often as the table says.
 for (const { id, skills } of characters) {
@@ -200,26 +199,28 @@ for (const { id, skills } of characters) {
     }
   }
 }
-// 2026-12-31 data refresh: and the effect of the Tidemark of Farrar (501201).
+// 2027-01-01: the Tidemarks of Luo Wuyuan (500901) and Farrar (501201) have rows. Coviello and Mikololo do not.
 expectCount('tidemarks', tidemarks.length, 24);
-expectCount('Tidemarks in the tables', tidemarks.filter((row) => row.raw).length, 20);
-expectCount('skills', skills.length, 279);
+expectCount('Tidemarks in the tables', tidemarks.filter((row) => row.raw).length, 22);
+expectCount('skills', skills.length, 311);
 expectCount('equipment', equipment.length, 54);
 // 2026-12-28 data refresh: the newest export has 7 more items (367), all outside the game's
 // shipped item list (in-game items stay at 165).
 // The 33 boxes and packs the text map names (Box.215, 231–290) are listed since 2026-12-29: 400.
 // The 4 rebate vouchers (Useable.390201–390204) of the top-up texts are listed with them: 404.
 // 2026-12-31 data refresh: 6 materials (213008, 215012, 251001, 252001, 252002, 265012) and boxes 292 and 293: 412.
+// 2027-01-01: the four letters and the echoes of 幕上春开 and 休庭日 are Goods rows: 171.
 expectCount('items', items.length, 412);
-expectCount('items in the game', items.filter((row) => row.inGame).length, 165);
+expectCount('items in the game', items.filter((row) => row.inGame).length, 171);
 // 59 have a row in Monster. The 23 that only the text map names have pages of their own since 2026-12-31.
 expectCount('enemies in the tables', enemies.filter((row) => row.provenance.sourceTable === 'Monster').length, 59);
 expectCount('enemies', enemies.length, 82);
 expectCount('buffs', buffs.length, 9);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
-// 18 scripts of the package of 2026-12-31 are new: 995 (the withheld line is restored).
-expectCount('story', story.length, 995);
+// 18 scripts of the package of 2026-12-31 are new (the withheld line is restored).
+// 2027-01-01: 107 voice lines of Yuri, F., Luo Wuyuan and Farrar: 1102.
+expectCount('story', story.length, 1102);
 expectCount('search documents', searchIndex.length, meta.counts.searchDocs);
 
 assert(meta.counts.characters === characters.length, 'meta character count mismatch');

@@ -23,13 +23,13 @@ test('every picture of the character screen exists on R2', () => {
     ])
   ];
   assert.deepEqual(wanted.filter((url) => !keys.has(url)), []);
-  // Everyone with a table row, and three of the characters who are in the texts alone.
-  assert.deepEqual(characters.filter((entry) => entry.detail.shardArt).map((entry) => entry.id), characters.filter((entry) => entry.raw || [3008, 4009, 5009].includes(entry.id)).map((entry) => entry.id));
+  // Everyone with reconstruction cuts on the bucket. Farrar's (5012) are not there.
+  assert.deepEqual(characters.filter((entry) => entry.detail.shardArt).map((entry) => entry.id), characters.filter((entry) => entry.id !== 5012).map((entry) => entry.id));
 });
 
 test('the tree has a place for each talent, and a line for each talent that needs another', () => {
   const listed = characters.filter((entry) => entry.raw);
-  assert.equal(listed.length, 22);
+  assert.equal(listed.length, 26);
   assert.deepEqual([...new Set(listed.map((entry) => entry.role.key))].sort(), Object.keys(TREES).sort());
   // Without a table row: the four talents whose texts are written, in places every tree has.
   for (const { detail } of characters.filter((entry) => !entry.raw)) {

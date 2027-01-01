@@ -24,37 +24,39 @@ const upcoming = read('upcoming.json');
 test('source inventory is complete and valid', () => {
   assert.equal(tables.length, 160);
   // 2026-12-28 data refresh: the newest game export has 15,266 records (was 14,843).
-  assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 15266);
+  // 2027-01-01: the later build's rows of Yuri, F., Luo Wuyuan and Farrar (1,079), their four letters and two Tidemark echoes.
+  assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 16351);
   assert.equal(new Set(tables.map((table) => table.name)).size, tables.length);
   assert.equal(tables.filter((table) => table.empty).length, 6);
   assert.equal(tables.reduce((sum, table) => sum + table.duplicateIds, 0), 0);
 });
 
 test('module counts match metadata', () => {
-  // Four characters and four Tidemarks come from the text map alone: two and three since 2026-12-29,
-  // Farrar, Yuri and the Tidemark of Farrar since 2026-12-31.
+  // Yuri, F., Luo Wuyuan and Farrar now have the rows of the later build, with the 22.
   assert.equal(characters.length, 26);
-  assert.equal(characters.filter((hero) => hero.raw).length, 22);
+  assert.equal(characters.filter((hero) => hero.raw).length, 26);
   assert.equal(tidemarks.length, 24);
-  assert.equal(tidemarks.filter((card) => card.raw).length, 20);
-  assert.equal(skills.length, 279);
+  assert.equal(tidemarks.filter((card) => card.raw).length, 22);
+  assert.equal(skills.length, 311);
   assert.equal(equipment.length, 54);
   // 2026-12-28 data refresh: 7 more items (367); the in-game list is unchanged at 165.
   // The 33 boxes and packs only the text map names are listed since 2026-12-29: 400.
   // The 4 rebate vouchers (Useable.390201–390204) of the top-up texts are listed with them: 404.
   // 2026-12-31 data refresh: 6 materials and 2 packs more, 412.
+  // 2027-01-01: the four letters, and the echoes of 幕上春开 and 休庭日, are rows of Goods: 171.
   assert.equal(items.length, 412);
-  assert.equal(items.filter((item) => item.inGame).length, 165);
+  assert.equal(items.filter((item) => item.inGame).length, 171);
   // 59 have a row in Monster; the 23 that only the text map names are listed with them since 2026-12-31.
   assert.equal(enemies.length, 82);
   assert.equal(enemies.filter((enemy) => enemy.raw).length, 59);
   assert.equal(buffs.length, 9);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
-  // 18 scripts of the 2026-12-31 package are new: 995 (the withheld line is restored).
-  assert.equal(story.length, 995);
+  // 18 scripts of the 2026-12-31 package are new (the withheld line is restored).
+  // 2027-01-01: the 107 voice lines of Yuri, F., Luo Wuyuan and Farrar that the tables name: 1102.
+  assert.equal(story.length, 1102);
   assert.equal(search.length, meta.counts.searchDocs);
-  assert.equal(meta.counts.tableRecords, 15266);
+  assert.equal(meta.counts.tableRecords, 16351);
   assert.equal(meta.counts.tidemarks, tidemarks.length);
   assert.equal(meta.counts.stages, stages.length);
 });
@@ -65,26 +67,32 @@ test('every box and pack of the text map is listed as a box, with what it holds'
   for (const pack of packs) assert.ok(pack.category === 'box' && pack.description?.vi && pack.description.en, pack.name.zh);
 });
 
-test('characters and Tidemarks without a table row are listed with all their skills, talents and effects', () => {
+test('Yuri, F., Luo Wuyuan and Farrar have the rows of the later build', () => {
   const LOCALES = ['zh', 'vi', 'en', 'ja', 'ru'];
-  const complete = (text) => LOCALES.every((locale) => text[locale]);
+  const complete = (text) => text && LOCALES.every((locale) => text[locale]);
   const written = characters.filter((hero) => !hero.raw);
-  assert.deepEqual(written.map((hero) => hero.id).sort(), [3008, 4009, 5009, 5012]);
-  for (const hero of written) {
-    assert.deepEqual(hero.talents.map((talent) => talent.Slot), [1, 2, 15, 25]);
-    // As with every other character, the two small ones have no name.
-    for (const talent of hero.talents.slice(2)) assert.ok(complete(talent.name) && complete(talent.description), talent.name.zh);
-    // What only the tables say is left open, not guessed.
-    assert.deepEqual([hero.role, hero.formation, hero.levels, hero.breaks], [null, null, [], []]);
-    assert.ok(hero.damage);
+  assert.deepEqual(written.map((hero) => hero.id), []);
+  const promoted = characters.filter((hero) => [3008, 4009, 5009, 5012].includes(hero.id)).sort((a, b) => a.id - b.id);
+  assert.deepEqual(promoted.map((hero) => hero.id), [3008, 4009, 5009, 5012]);
+  assert.deepEqual(promoted.map((hero) => hero.levels.length), [80, 80, 80, 80]);
+  assert.deepEqual(promoted.map((hero) => hero.voices.length), [23, 23, 33, 28]);
+  for (const hero of promoted) {
+    assert.ok(hero.role && hero.formation && hero.damage, hero.id);
+    assert.equal(hero.talents.length, 14, hero.id);
+    for (const talent of hero.talents.filter((row) => row.NodeType === 3)) assert.ok(complete(talent.name) && complete(talent.description), talent.name?.zh);
   }
-  // The outfit of the Tidemark comes with it.
-  assert.deepEqual(written.flatMap((hero) => hero.outfits.map((outfit) => outfit.id)).sort(), [300801, 400901, 500901, 500902, 501201, 501202]);
+  assert.deepEqual(promoted.flatMap((hero) => hero.outfits.map((outfit) => outfit.id)).sort(), [300801, 400901, 500901, 500902, 501201, 501202]);
+  // Coviello and Mikololo still have no Tidemark row. Luo Wuyuan's and Farrar's do.
   const cards = tidemarks.filter((card) => !card.raw);
-  assert.deepEqual(cards.map((card) => [card.id, card.hero.id]).sort(), [[500901, 5009], [501001, 5010], [501101, 5011], [501201, 5012]]);
+  assert.deepEqual(cards.map((card) => [card.id, card.hero.id]).sort(), [[501001, 5010], [501101, 5011]]);
   for (const { equipDesc } of cards) {
     assert.deepEqual(equipDesc.map((row) => row.tier), [0, 1, 2, 3, 4, 5]);
     assert.ok(equipDesc.every((row) => complete(row.value)));
+  }
+  for (const id of [500901, 501201]) {
+    const card = tidemarks.find((row) => row.id === id);
+    assert.equal(card.levels.length, 80, id);
+    assert.equal(card.equipDesc.length, 6, id);
   }
 });
 
@@ -110,9 +118,13 @@ test('each chapter after the first names the stage that opens it', () => {
 
 test('the Affinity bonus of a character grows with every level', () => {
   const rows = characters.map((hero) => hero.affinityStats).filter((list) => list.length);
-  assert.equal(rows.length, 21);
+  const early = rows.filter((list) => list.length === 6);
+  const full = rows.filter((list) => list.length === 70);
+  assert.equal(early.length, 21);
+  assert.equal(full.length, 4);
+  for (const list of early) assert.deepEqual(list.map((row) => row.Level), [2, 3, 4, 5, 6, 7]);
+  for (const list of full) assert.deepEqual(list.map((row) => row.Level), Array.from({ length: 70 }, (_, index) => index + 1));
   for (const list of rows) {
-    assert.deepEqual(list.map((row) => row.Level), [2, 3, 4, 5, 6, 7]);
     for (const field of ['AttrTypeAtt', 'AttrTypeHp', 'AttrTypeDef']) assert.ok(list.every((row, index) => !index || row[field] > list[index - 1][field]));
   }
 });

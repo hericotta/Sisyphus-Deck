@@ -58,7 +58,8 @@ test('every skill with levels grows alike in every language, and level 1 is the 
         for (const rate of new Set(entry.rates)) {
           if (!rate) continue;
           const numbers = scaling.levels.map((level) => valueAt(entry, rate, level));
-          for (let i = 1; i < 6; i += 1) assert.ok(numbers[i] > numbers[i - 1], `${dataName}: ${entry.value} is ${numbers.join(', ')}`);
+          // A multiplier can stay for the last level (Farrar's second rate holds at 1500). It still has to grow.
+          assert.ok(numbers[5] > numbers[0] && numbers.every((number, index) => !index || number >= numbers[index - 1]), `${dataName}: ${entry.value} is ${numbers.join(', ')}`);
         }
       }
       for (const locale of LOCALES) {
@@ -69,7 +70,7 @@ test('every skill with levels grows alike in every language, and level 1 is the 
       assert.equal(new Set(last).size, 1, `${dataName}: ${last.join(' / ')}`);
     }
   }
-  assert.equal(skills, 44);
+  assert.equal(skills, 52);
 });
 
 test('a text without levels stays whole', () => {
