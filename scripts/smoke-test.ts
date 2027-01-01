@@ -182,10 +182,15 @@ try {
   assert.match(tideHtml, /data-splash-toggle/, 'Tidemark page with both modes has no animated/still toggle');
   checks.push('/tidemarks/500601 shows the R2 still by default with an animated/still toggle');
 
-  const stillOnlyHtml = await (await expectStatus(origin, '/tidemarks/501001', 200)).text();
-  assert.doesNotMatch(stillOnlyHtml, /data-splash-toggle/, 'Tidemark page with only a still image shows a dead toggle');
-  checks.push('/tidemarks/501001 has no dead toggle');
-  for (const html of [characterHtml, tideHtml, stillOnlyHtml]) {
+  // The four Tidemarks with no table row (upcoming.ts: Coviello 501001, Mikololo, Farrar,
+  // Luo Wuyuan) once had only a narrow list card. Their full-scene splash is now rendered
+  // from the spine — a landscape still plus a landscape animation — so each shows the still
+  // by default with a working toggle, like any other Tidemark that has both forms.
+  const renderedHtml = await (await expectStatus(origin, '/tidemarks/501001', 200)).text();
+  assert.match(renderedHtml, /spine-still\/Tachie_CovielloSub1\.webp/, 'Tidemark 501001 does not show its rendered landscape still');
+  assert.match(renderedHtml, /data-splash-toggle/, 'Tidemark 501001 with both modes has no animated/still toggle');
+  checks.push('/tidemarks/501001 shows its rendered landscape still with an animated/still toggle');
+  for (const html of [characterHtml, tideHtml, renderedHtml]) {
     assert.doesNotMatch(html, /src="\/assets\//, 'page references a repository-local image');
   }
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T18:51:41.314Z",
+  "generatedAt": "2027-01-01T01:56:20.444Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -17837,6 +17837,750 @@
         "bytes": 92978,
         "width": 392,
         "height": 1080
+      }
+    },
+    "spine-gif": {
+      "dec22_falar": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Dec22_Falar.gif",
+        "bytes": 690346,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_axe_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_AXE_01.gif",
+        "bytes": 419947,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_coviello_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Coviello_01.gif",
+        "bytes": 863945,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_fang_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Fang_01.gif",
+        "bytes": 423531,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_farrar_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Farrar_01.gif",
+        "bytes": 436103,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_mikololo_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Mikololo_01.gif",
+        "bytes": 603291,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_ricochet_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Ricochet_01.gif",
+        "bytes": 455675,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_sacador_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Sacador_01.gif",
+        "bytes": 409111,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_scorpion_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Scorpion_01.gif",
+        "bytes": 424763,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_severin_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Severin_01.gif",
+        "bytes": 437979,
+        "width": 256,
+        "height": 512
+      },
+      "favorcg_zero_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/FavorCG_Zero_01.gif",
+        "bytes": 364059,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_andoni": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Andoni.gif",
+        "bytes": 1838176,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_andonisub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_AndoniSub1.gif",
+        "bytes": 472275,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_axe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_AXE.gif",
+        "bytes": 897988,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_axesub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_AXESub1.gif",
+        "bytes": 970942,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_cangqi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Cangqi.gif",
+        "bytes": 428295,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_chonglan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Chonglan.gif",
+        "bytes": 2190201,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_chorus_fa": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Chorus_fa.gif",
+        "bytes": 857415,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_chorus_fb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Chorus_fb.gif",
+        "bytes": 705795,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_chorus_fc": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Chorus_fc.gif",
+        "bytes": 590925,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_chorus_fd": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Chorus_fd.gif",
+        "bytes": 673965,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_chorus_m": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Chorus_m.gif",
+        "bytes": 696045,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_coviello": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Coviello.gif",
+        "bytes": 2167408,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_coviellosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_CovielloSub1.gif",
+        "bytes": 813805,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_f": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_F.gif",
+        "bytes": 1891520,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_fang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Fang.gif",
+        "bytes": 1122070,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_fangsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_FangSub1.gif",
+        "bytes": 1257658,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_farrar": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Farrar.gif",
+        "bytes": 1504205,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_farrarsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_FarrarSub1.gif",
+        "bytes": 699637,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_guard_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Guard_a.gif",
+        "bytes": 579465,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_guard_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Guard_b.gif",
+        "bytes": 876255,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_guard_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Guard_c.gif",
+        "bytes": 748995,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_heming": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Heming.gif",
+        "bytes": 1617818,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_hemingsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_HemingSub1.gif",
+        "bytes": 786945,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_hurricane": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Hurricane.gif",
+        "bytes": 577095,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_igna": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Igna.gif",
+        "bytes": 1075223,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_ignasub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_IgnaSub1.gif",
+        "bytes": 474975,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_joshua": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Joshua.gif",
+        "bytes": 1335855,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_joshuasub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_JoshuaSub1.gif",
+        "bytes": 457905,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_katharsis": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Katharsis.gif",
+        "bytes": 568725,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_KPW-3.gif",
+        "bytes": 557992,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_kpw_3sub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_KPW-3Sub1.gif",
+        "bytes": 678855,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_laimont": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Laimont.gif",
+        "bytes": 1503910,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_laimontsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_LaimontSub1.gif",
+        "bytes": 662715,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Liufeng.gif",
+        "bytes": 1458949,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_liufengsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_LiufengSub1.gif",
+        "bytes": 709995,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_luwuyuan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_LuWuyuan.gif",
+        "bytes": 234285,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_mechanic": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Mechanic.gif",
+        "bytes": 884475,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_merchant": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Merchant.gif",
+        "bytes": 745005,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_mikololo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Mikololo.gif",
+        "bytes": 1636062,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_mikololoshop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_MikololoShop.gif",
+        "bytes": 1350129,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_mikololosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_MikololoSub1.gif",
+        "bytes": 837702,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_mysterious": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Mysterious.gif",
+        "bytes": 65127,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_npcatlas": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Npcatlas.gif",
+        "bytes": 139215,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_npcsailor": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Npcsailor.gif",
+        "bytes": 787245,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_npcseverinyoung": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_NPCSeverinYoung.gif",
+        "bytes": 1421822,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_oday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Oday.gif",
+        "bytes": 1397068,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_odaysub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_OdaySub1.gif",
+        "bytes": 721104,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_opray": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Opray.gif",
+        "bytes": 2084564,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_opraysub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_OpraySub1.gif",
+        "bytes": 437895,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_pathfinder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Pathfinder.gif",
+        "bytes": 1565202,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_pathfinderhalf": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_PathfinderHalf.gif",
+        "bytes": 1029683,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_piece": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Piece.gif",
+        "bytes": 688026,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_piecesub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_PieceSub1.gif",
+        "bytes": 513795,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_placeholder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Placeholder.gif",
+        "bytes": 154755,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_player": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Player.gif",
+        "bytes": 681315,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_ricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Ricochet.gif",
+        "bytes": 932954,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_ricochetsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_RicochetSub1.gif",
+        "bytes": 484485,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_rtw_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_RTW-5.gif",
+        "bytes": 454113,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_rtw_5sub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_RTW-5Sub1.gif",
+        "bytes": 523515,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_rydon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Rydon.gif",
+        "bytes": 1595824,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_rydonsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_RydonSub1.gif",
+        "bytes": 953054,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_sacador": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Sacador.gif",
+        "bytes": 548775,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_sacadorsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_SacadorSub1.gif",
+        "bytes": 795176,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_sailor_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Sailor_a.gif",
+        "bytes": 865785,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_sailor_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Sailor_b.gif",
+        "bytes": 1040475,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_sailor_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Sailor_c.gif",
+        "bytes": 853755,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_sailor_d": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Sailor_d.gif",
+        "bytes": 737055,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_scorpion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Scorpion.gif",
+        "bytes": 893097,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_scorpionsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_ScorpionSub1.gif",
+        "bytes": 690075,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_serval": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Serval.gif",
+        "bytes": 1025657,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_servalsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_ServalSub1.gif",
+        "bytes": 750216,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_severin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Severin.gif",
+        "bytes": 811723,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_severinsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_SeverinSub1.gif",
+        "bytes": 473914,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_trophy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Trophy.gif",
+        "bytes": 972795,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_tyr": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Tyr.gif",
+        "bytes": 411495,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_ululare_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Ululare_a.gif",
+        "bytes": 375495,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_vendor_fa": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Vendor_fa.gif",
+        "bytes": 926055,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_vendor_fb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Vendor_fb.gif",
+        "bytes": 776475,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_vendor_ma": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Vendor_ma.gif",
+        "bytes": 643365,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_vendor_mb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Vendor_mb.gif",
+        "bytes": 708975,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_vesperoth": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Vesperoth.gif",
+        "bytes": 609945,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_wuyuanluosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_WuyuanLuoSub1.gif",
+        "bytes": 848941,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_yphalos": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Yphalos.gif",
+        "bytes": 463815,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_yuri": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Yuri.gif",
+        "bytes": 1542000,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_zero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_Zero.gif",
+        "bytes": 1736361,
+        "width": 256,
+        "height": 512
+      },
+      "tachie_zerosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachie_ZeroSub1.gif",
+        "bytes": 449505,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcking": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCKing.gif",
+        "bytes": 1761322,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npclorenzo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCLorenzo.gif",
+        "bytes": 1299606,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcnoble": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCNoble.gif",
+        "bytes": 1729578,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcnoblefemale": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCNoblefemale.gif",
+        "bytes": 1621174,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcnormalman": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NpcNormalman.gif",
+        "bytes": 1583615,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcold": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCOld.gif",
+        "bytes": 1044915,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcpasserby": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCPasserby.gif",
+        "bytes": 1528604,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcresercher": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCResercher.gif",
+        "bytes": 937185,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcroguea": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCRogueA.gif",
+        "bytes": 1620292,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcrogueb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCRogueB.gif",
+        "bytes": 1463817,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcroguee": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCRogueE.gif",
+        "bytes": 2179677,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcsailor": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCSailor.gif",
+        "bytes": 669765,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcsoldier": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCSoldier.gif",
+        "bytes": 1251937,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcteacher": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCTeacher.gif",
+        "bytes": 1002765,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcvendor": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCVendor.gif",
+        "bytes": 1713966,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcwaiter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCWaiter.gif",
+        "bytes": 1333669,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcworker": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCWorker.gif",
+        "bytes": 708975,
+        "width": 256,
+        "height": 512
+      },
+      "tachine_npcyoung": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-gif/Tachine_NPCYoung.gif",
+        "bytes": 1601774,
+        "width": 256,
+        "height": 512
+      }
+    },
+    "spine-still": {
+      "tachie_coviellosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-still/Tachie_CovielloSub1.webp",
+        "bytes": 420210,
+        "width": 3416,
+        "height": 1448
+      },
+      "tachie_farrarsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-still/Tachie_FarrarSub1.webp",
+        "bytes": 512302,
+        "width": 3416,
+        "height": 2168
+      },
+      "tachie_mikololosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-still/Tachie_MikololoSub1.webp",
+        "bytes": 458416,
+        "width": 3412,
+        "height": 1492
+      },
+      "tachie_wuyuanluosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-still/Tachie_WuyuanLuoSub1.webp",
+        "bytes": 721222,
+        "width": 3408,
+        "height": 1576
+      }
+    },
+    "spine-anim": {
+      "tachie_coviellosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-anim/Tachie_CovielloSub1.webp",
+        "bytes": 3093598,
+        "width": 1024,
+        "height": 434
+      },
+      "tachie_farrarsub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-anim/Tachie_FarrarSub1.webp",
+        "bytes": 3389256,
+        "width": 1024,
+        "height": 650
+      },
+      "tachie_mikololosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-anim/Tachie_MikololoSub1.webp",
+        "bytes": 3570480,
+        "width": 1024,
+        "height": 448
+      },
+      "tachie_wuyuanluosub1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/spine-anim/Tachie_WuyuanLuoSub1.webp",
+        "bytes": 5720382,
+        "width": 1024,
+        "height": 474
       }
     }
   }

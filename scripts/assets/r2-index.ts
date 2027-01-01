@@ -205,7 +205,14 @@ export const LIBRARY_PREFIXES = [
   'icons', 'voice', 'bgm', 'ambient', 'audio', 'scenes', 'cg', 'skins', 'tachie', 'photos',
   // Portraits (head: AVG, battle and monster heads; roles/role: list cards) and
   // the art of the game's own menus and events.
-  'head', 'roles', 'role', 'other', 'activity', 'ui'
+  'head', 'roles', 'role', 'other', 'activity', 'ui',
+  // Rendered spine idle GIFs. Mapped entities take theirs from the splash registry;
+  // indexed here too so art.ts can fall back for the few Tidemarks with no table row.
+  'spine-gif',
+  // The four Tidemarks with no table row (upcoming.ts) ship no FullArt-T or idle
+  // WebP, so their landscape splash is rendered from the spine: a still frame
+  // (spine-still) for the default view and an animated WebP (spine-anim) for the toggle.
+  'spine-still', 'spine-anim'
 ];
 const AUDIO_EXT = /\.(?:mp3|m4a|ogg|wav)$/i;
 const IMAGE_EXT = /\.(?:png|webp|jpe?g|gif)$/i;
@@ -230,7 +237,7 @@ export function buildLibrary(snapshot: Snapshot) {
     const prefix = libraryPrefix(object.key);
     if (!prefix || object.size === 0 || object.key.endsWith('/')) continue;
     const audio = AUDIO_EXT.test(object.key);
-    if (!audio && !['PNG', 'WebP', 'Animated WebP'].includes(object.format!)) continue;
+    if (!audio && !['PNG', 'WebP', 'Animated WebP', 'GIF'].includes(object.format!)) continue;
     const rel = object.key.slice(prefix.length + 1);
     const entry: LibraryEntry = { path: publicUrl(object.key), bytes: object.size };
     if (!audio) Object.assign(entry, { width: object.width, height: object.height });
@@ -266,9 +273,10 @@ export function buildRegistries(snapshot: Snapshot, { heroes, subCards, skills }
   const unmapped: { objectKey: string; reason: string }[] = [];
   for (const object of snapshot.objects) {
     if (object.key.endsWith('/') || object.size === 0) continue;
-    // Indexed by buildLibrary(); a photo also stands in for splash art that is missing.
+    // Indexed by buildLibrary(); a photo also stands in for splash art that is
+    // missing, and a spine GIF is both a splash slot and an art.ts fallback.
     const prefix = libraryPrefix(object.key);
-    if ((prefix && prefix !== 'photos') || packageOf(object.key)) continue;
+    if ((prefix && prefix !== 'photos' && prefix !== 'spine-gif') || packageOf(object.key)) continue;
     if (!['PNG', 'WebP', 'Animated WebP', 'GIF'].includes(object.format!)) {
       // e.g. an upload that stored only zero bytes: never link a broken file.
       unmapped.push({ objectKey: object.key, reason: `not a readable image (format: ${object.format ?? 'unknown'})` });
